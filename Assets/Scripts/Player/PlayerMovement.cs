@@ -1,15 +1,23 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Photon.Pun;
+using Photon.Realtime;
 
-[RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider))]
-public class PlayerMovement : MonoBehaviour
+[RequireComponent(typeof(Rigidbody), typeof(Collider), typeof(Animator))]
+[RequireComponent(typeof(PhotonView), typeof(PhotonTransformView), typeof(PhotonAnimatorView))]
+public class PlayerMovement : MonoBehaviourPunCallbacks
 {
+    [Header("Network Identity")]
+    [HideInInspector] public int id;
+    public Player photonPlayer;
+
     [Header("Movement Settings")]
     [SerializeField] private float moveSpeed = 5.0f;
     [SerializeField] private float jumpForce = 5.0f;
 
     [Header("Camera & Look Settings")]
-    [SerializeField] private Transform cameraTransform; 
+    [SerializeField] private Transform cameraTransform;
+    [SerializeField] private Camera playerCamera;
     [SerializeField] private float mouseSensitivity = 0.1f;
     [SerializeField] private float maxPitch = 80.0f;
     [SerializeField] private float minPitch = -80.0f;
@@ -19,30 +27,57 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform groundCheck;
     [SerializeField] private float groundDistance = 0.2f;
 
+    [Header("Animation Settings")]
+    [SerializeField] private float animationDampTime = 0.1f;
+
+    private Animator _anim;
     private Rigidbody rb;
     private Vector2 moveInput;
     private Vector2 lookInput;
     private float cameraPitch = 0.0f;
     private bool isGrounded;
+    private bool wasGrounded;
+
+    // Hashes for optimal parameter updates
+    private static readonly int HorizontalHash = Animator.StringToHash("Horizontal");
+    private static readonly int VerticalHash = Animator.StringToHash("Vertical");
+    private static readonly int IsJumpHash = Animator.StringToHash("IsJump");
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        _anim = GetComponent<Animator>();
     }
 
     private void Start()
     {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-
-        if (cameraTransform == null && Camera.main != null)
+        if (photonView.IsMine)
         {
-            cameraTransform = Camera.main.transform;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+
+            if (playerCamera != null) playerCamera.enabled = true;
         }
+        else
+        {
+            if (playerCamera != null) playerCamera.enabled = false;
+            rb.isKinematic = true; // Disable physics simulation for non-owned network proxies
+        }
+    }
+
+    [PunRPC]
+    public void InitializePlayer(Player player)
+    {
+        photonPlayer = player;
+        id = player.ActorNumber;
     }
 
     private void Update()
     {
+        if (!photonView.IsMine) return;
+
+        // Ground check handling
+        wasGrounded = isGrounded;
         if (groundCheck != null)
         {
             isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundLayer);
@@ -52,39 +87,56 @@ public class PlayerMovement : MonoBehaviour
             isGrounded = Physics.Raycast(transform.position, Vector3.down, 1.1f, groundLayer);
         }
 
+        // Reset jump animation flag on land
+        if (isGrounded && !wasGrounded && _anim != null)
+        {
+            _anim.SetBool(IsJumpHash, false);
+        }
+
         HandleLook();
     }
 
     private void FixedUpdate()
     {
+        if (!photonView.IsMine) return;
+
         HandleMovement();
     }
 
-
+    #region Input System Callbacks
     public void OnMove(InputAction.CallbackContext context)
     {
+        if (!photonView.IsMine) return;
         moveInput = context.ReadValue<Vector2>();
     }
 
     public void OnLook(InputAction.CallbackContext context)
     {
+        if (!photonView.IsMine) return;
         lookInput = context.ReadValue<Vector2>();
     }
 
     public void OnJump(InputAction.CallbackContext context)
     {
+        if (!photonView.IsMine) return;
+
         if (context.performed && isGrounded)
         {
             rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+
+            if (_anim != null)
+            {
+                _anim.SetBool(IsJumpHash, true);
+            }
         }
     }
-
+    #endregion
 
     private void HandleLook()
     {
-        float mouseX = lookInput.x * mouseSensitivity;
-        float mouseY = lookInput.y * mouseSensitivity;
+        float mouseX = (lookInput.x * mouseSensitivity) * PlayerPrefs.GetInt("sens");
+        float mouseY = lookInput.y * mouseSensitivity * PlayerPrefs.GetInt("sens");
 
         transform.Rotate(Vector3.up * mouseX);
 
@@ -110,7 +162,13 @@ public class PlayerMovement : MonoBehaviour
         right.Normalize();
 
         Vector3 moveDirection = (forward * moveInput.y + right * moveInput.x) * moveSpeed;
-
         rb.linearVelocity = new Vector3(moveDirection.x, rb.linearVelocity.y, moveDirection.z);
+
+        // --- Update Blend Tree & Jump Animator Parameters ---
+        if (_anim != null)
+        {
+            _anim.SetFloat(HorizontalHash, moveInput.x, animationDampTime, Time.fixedDeltaTime);
+            _anim.SetFloat(VerticalHash, moveInput.y, animationDampTime, Time.fixedDeltaTime);
+        }
     }
 }
