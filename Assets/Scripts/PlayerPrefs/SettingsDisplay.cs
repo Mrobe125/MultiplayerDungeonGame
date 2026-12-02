@@ -12,6 +12,11 @@ public class SettingsDisplay : MonoBehaviour
     public Slider volSlider;
     public TMP_Dropdown dropdown;
 
+    private void OnEnable()
+    {
+        postProcessing = GameObject.FindGameObjectWithTag("PP");
+    }
+
     private void Start()
     {
         UpdateMouseSensitivityUI(PlayerPrefs.GetInt("sens", 2));
