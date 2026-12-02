@@ -315,6 +315,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1944150113005366259, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+      propertyPath: m_ActionEvents.Array.data[3].m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1944150113005366259, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+      propertyPath: m_ActionEvents.Array.data[3].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1944150113005366259, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+      propertyPath: m_ActionEvents.Array.data[3].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3205323808742729870, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.15
@@ -364,7 +376,22 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7688161552879397747, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+    - {fileID: 476426554290016866, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+    - {fileID: 3095953592751774602, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+    - {fileID: 7520149318607788403, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+    - {fileID: 4588647216444590487, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+    - {fileID: 4136807627791342450, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+    - {fileID: 841509088453954366, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+    - {fileID: 1221625986013254150, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+    - {fileID: 6005480175588824821, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+    - {fileID: 6000948611714919504, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+    - {fileID: 3285305787595000525, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+    - {fileID: 132693213324062183, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+    - {fileID: 878761288208659738, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+    - {fileID: 6857371010269934239, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
+    - {fileID: 3465185044556004906, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3231065740911776895, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
@@ -428,7 +455,22 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1221625986013254150, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
+    - {fileID: 6005480175588824821, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
+    - {fileID: 6000948611714919504, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
+    - {fileID: 3285305787595000525, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
+    - {fileID: 132693213324062183, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
+    - {fileID: 878761288208659738, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
+    - {fileID: 6857371010269934239, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
+    - {fileID: 3465185044556004906, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
+    - {fileID: 7688161552879397747, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
+    - {fileID: 476426554290016866, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
+    - {fileID: 3095953592751774602, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
+    - {fileID: 7520149318607788403, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
+    - {fileID: 4588647216444590487, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
+    - {fileID: 4136807627791342450, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
+    - {fileID: 2335373792041898903, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3231065740911776895, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
