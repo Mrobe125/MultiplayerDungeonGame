@@ -2044,6 +2044,7 @@ GameObject:
   - component: {fileID: 7204328878978671600}
   - component: {fileID: 6033305358925243194}
   - component: {fileID: 5543116598092797523}
+  - component: {fileID: 7204328878978671601}
   m_Layer: 9
   m_Name: FemaleWizard
   m_TagString: Untagged
@@ -6204,6 +6205,50 @@ MonoBehaviour:
   sceneViewId: 1
   InstantiationId: 0
   isRuntimeInstantiated: 0
+--- !u!114 &7204328878978671601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1586752478354526800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02375d2721cbb4d48886edc5066770ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.DungeonPlayer
+  classDefinition: {fileID: 11400000, guid: 0045ac4778bdb4c41bf8148e72be2626, type: 2}
+  mainAbilities:
+  - {fileID: 11400000, guid: 3cb0225a5daf7294eaf2efe7eacf7868, type: 2}
+  - {fileID: 11400000, guid: 5a67d2f56025a9b45911c26e1e308bee, type: 2}
+  specialAbility: {fileID: 11400000, guid: df1df39139d14ff42ac3499debcd7d02, type: 2}
+  level: 1
+  unspentStatPoints: 0
+  strength: 0
+  dexterity: 0
+  intelligence: 0
+  constitution: 0
+  wisdom: 0
+  currentHP: 0
+  currentMP: 0
+  equippedWeapon: {fileID: 0}
+  inventory:
+    healthPotions: 0
+    manaPotions: 0
+    keys: 0
+    reviveCrystals: 0
+    warriorSpellScrolls: 0
+    wizardThrowingKnives: 0
+    redCrystals: 0
+    weapons:
+    - {fileID: 11400000, guid: bc9e0ce197761404794501d893eb5959, type: 2}
+  isTaunting: 0
+  berserkTimeRemaining: 0
+  shieldValue: 0
+  cooldownRemaining:
+  - 0
+  - 0
+  - 0
 --- !u!4 &7223531003919523703
 Transform:
   m_ObjectHideFlags: 0
@@ -6390,6 +6435,7 @@ GameObject:
   - component: {fileID: 2063994194378374117}
   - component: {fileID: 3234911072541195055}
   - component: {fileID: 3725380777821343302}
+  - component: {fileID: 8454124256238321653}
   m_Layer: 9
   m_Name: WarriorPlayer
   m_TagString: Untagged
@@ -6948,6 +6994,50 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.5, y: 1.64, z: 0.29}
   m_Center: {x: 0, y: 0.82, z: 0}
+--- !u!114 &8454124256238321653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7591780077297355333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02375d2721cbb4d48886edc5066770ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.DungeonPlayer
+  classDefinition: {fileID: 11400000, guid: 962119bf56919004d8218a6453d63472, type: 2}
+  mainAbilities:
+  - {fileID: 11400000, guid: fb71e1586a5e3bc49ab7610bac7e2362, type: 2}
+  - {fileID: 11400000, guid: a708d3fa256c2874a944e16f4f9b45c5, type: 2}
+  specialAbility: {fileID: 11400000, guid: 053f1900a45ee354aa3de27741d06f8a, type: 2}
+  level: 1
+  unspentStatPoints: 0
+  strength: 0
+  dexterity: 0
+  intelligence: 0
+  constitution: 0
+  wisdom: 0
+  currentHP: 0
+  currentMP: 0
+  equippedWeapon: {fileID: 0}
+  inventory:
+    healthPotions: 0
+    manaPotions: 0
+    keys: 0
+    reviveCrystals: 0
+    warriorSpellScrolls: 0
+    wizardThrowingKnives: 0
+    redCrystals: 0
+    weapons:
+    - {fileID: 11400000, guid: 2c1dc0b57223dda42beb7af3fe6e532d, type: 2}
+  isTaunting: 0
+  berserkTimeRemaining: 0
+  shieldValue: 0
+  cooldownRemaining:
+  - 0
+  - 0
+  - 0
 --- !u!1 &8462587182150919764
 GameObject:
   m_ObjectHideFlags: 0
