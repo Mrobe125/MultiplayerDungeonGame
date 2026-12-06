@@ -135,8 +135,11 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
 
     private void HandleLook()
     {
-        float mouseX = (lookInput.x * mouseSensitivity) * PlayerPrefs.GetInt("sens");
-        float mouseY = lookInput.y * mouseSensitivity * PlayerPrefs.GetInt("sens");
+        int sensSetting = PlayerPrefs.GetInt("sens", 1);
+        if (sensSetting <= 0) sensSetting = 1;
+
+        float mouseX = lookInput.x * mouseSensitivity * sensSetting;
+        float mouseY = lookInput.y * mouseSensitivity * sensSetting;
 
         transform.Rotate(Vector3.up * mouseX);
 
