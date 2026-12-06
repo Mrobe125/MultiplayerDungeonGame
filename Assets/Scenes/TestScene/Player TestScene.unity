@@ -506,8 +506,83 @@ PrefabInstance:
     - {fileID: 1687034376212094, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
     - {fileID: 1282045906186184, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1283291039809076, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 599315403}
+    - targetCorrespondingSourceObject: {fileID: 1283291039809076, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 599315404}
+    - targetCorrespondingSourceObject: {fileID: 1283291039809076, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 599315405}
   m_SourcePrefab: {fileID: 100100000, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
+--- !u!1 &599315399 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1283291039809076, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
+  m_PrefabInstance: {fileID: 599315398}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &599315403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 599315399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51c6ab4203e50584d90e607ff887854a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthTest
+  maxHealth: 100
+--- !u!65 &599315404
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 599315399}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 0.35}
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!54 &599315405
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 599315399}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 112
+  m_CollisionDetection: 0
 --- !u!1001 &622246120
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3403,6 +3478,7 @@ GameObject:
   - component: {fileID: 6033305358925243194}
   - component: {fileID: 5543116598092797523}
   - component: {fileID: 7204328878978671601}
+  - component: {fileID: 7204328878978671602}
   m_Layer: 9
   m_Name: FemaleWizard
   m_TagString: Untagged
@@ -7637,6 +7713,28 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+--- !u!114 &7204328878978671602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1586752478354526800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f45046cac0938844b877b5ab771a061a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponAttack
+  player: {fileID: 7204328878978671601}
+  rayOrigin: {fileID: 1030530571044073970}
+  animator: {fileID: 3192735878372510694}
+  attackAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  fallbackRange: 2.5
+  attackAnimationDuration: 0.35
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 1024
+  isAttackingBoolName: IsAttacking
 --- !u!4 &7223531003919523703
 Transform:
   m_ObjectHideFlags: 0
@@ -7824,6 +7922,7 @@ GameObject:
   - component: {fileID: 3234911072541195055}
   - component: {fileID: 3725380777821343302}
   - component: {fileID: 8454124256238321653}
+  - component: {fileID: 8454124256238321654}
   m_Layer: 9
   m_Name: WarriorPlayer
   m_TagString: Untagged
@@ -7858,7 +7957,7 @@ Transform:
   m_GameObject: {fileID: 7591780077297355333}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.29, y: 0.11134, z: -5.13}
+  m_LocalPosition: {x: 0.29, y: 0.057, z: 3.767}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8426,6 +8525,28 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+--- !u!114 &8454124256238321654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7591780077297355333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f45046cac0938844b877b5ab771a061a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponAttack
+  player: {fileID: 8454124256238321653}
+  rayOrigin: {fileID: 8147859591443229159}
+  animator: {fileID: 5985509737090864115}
+  attackAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  fallbackRange: 2.5
+  attackAnimationDuration: 0.35
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 1024
+  isAttackingBoolName: IsAttacking
 --- !u!1 &8462587182150919764
 GameObject:
   m_ObjectHideFlags: 0
