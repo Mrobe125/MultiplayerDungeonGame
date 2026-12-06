@@ -28,6 +28,10 @@ namespace DungeonGame
         [SerializeField] private float shieldValue;
         [SerializeField] private float[] cooldownRemaining = new float[3];
 
+        [Header("Class Ability Behaviors")]
+        [SerializeField] private WarriorAbilityBehavior warriorAbilities;
+        [SerializeField] private WizardAbilityBehavior wizardAbilities;
+
         public event Action<string> CombatLog;
         public PlayerClass Class => classDefinition != null ? classDefinition.playerClass : PlayerClass.Warrior;
         public int Level => level;
@@ -58,6 +62,9 @@ namespace DungeonGame
             if (classDefinition != null && strength == 0 && dexterity == 0 && intelligence == 0 &&
                 constitution == 0 && wisdom == 0)
                 ApplyClassDefaults();
+
+            if (warriorAbilities == null) warriorAbilities = GetComponent<WarriorAbilityBehavior>();
+            if (wizardAbilities == null) wizardAbilities = GetComponent<WizardAbilityBehavior>();
 
             if (currentHP <= 0) currentHP = MaxHP;
             if (currentMP <= 0) currentMP = MaxMP;
@@ -207,6 +214,11 @@ namespace DungeonGame
             currentMP -= ability.manaCost;
             cooldownRemaining[slot] = ability.cooldownSeconds;
 
+            if (ability.requiredClass == PlayerClass.Warrior && warriorAbilities != null)
+                warriorAbilities.Execute(ability);
+            else if (ability.requiredClass == PlayerClass.Wizard && wizardAbilities != null)
+                wizardAbilities.Execute(ability);
+
             switch (ability.effect)
             {
                 case AbilityEffect.Taunt:
@@ -224,7 +236,7 @@ namespace DungeonGame
                     break;
                 case AbilityEffect.Charge:
                 case AbilityEffect.Blink:
-                    Log($"{ability.displayName} activated. Connect movement to your character controller.");
+                    Log($"{ability.displayName} activated.");
                     break;
             }
 

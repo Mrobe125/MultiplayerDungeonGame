@@ -245,7 +245,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 414092, guid: b43bfa1513653534694fade06a14b8b2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.127
       objectReference: {fileID: 0}
     - target: {fileID: 414092, guid: b43bfa1513653534694fade06a14b8b2, type: 3}
       propertyPath: m_LocalPosition.y
@@ -253,7 +253,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 414092, guid: b43bfa1513653534694fade06a14b8b2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 414092, guid: b43bfa1513653534694fade06a14b8b2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -743,6 +743,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1283291039809076, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 599315405}
+    - targetCorrespondingSourceObject: {fileID: 1283291039809076, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 599315406}
   m_SourcePrefab: {fileID: 100100000, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
 --- !u!1 &599315399 stripped
 GameObject:
@@ -815,6 +818,22 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &599315406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 599315399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e08f6d109ed43b42b7aebee03e83088, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.TauntTarget
+  targetRenderer: {fileID: 164815880}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  tauntedColor: {r: 1, g: 0, b: 0, a: 1}
+  defaultTauntDuration: 5
 --- !u!1001 &622246120
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1140,13 +1159,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4933758990339224, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1212973921}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1293082480778088, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 622246125}
   m_SourcePrefab: {fileID: 100100000, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
+--- !u!1 &622246121 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1293082480778088, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
+  m_PrefabInstance: {fileID: 622246120}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &622246124 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4933758990339224, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
   m_PrefabInstance: {fileID: 622246120}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &622246125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 622246121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e08f6d109ed43b42b7aebee03e83088, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.TauntTarget
+  targetRenderer: {fileID: 1212973923}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  tauntedColor: {r: 1, g: 0, b: 0, a: 1}
+  defaultTauntDuration: 5
 --- !u!1001 &640775561
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1472,13 +1515,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4187693004400480, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
       insertIndex: -1
       addedObject: {fileID: 925611345}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1042931328060984, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 640775566}
   m_SourcePrefab: {fileID: 100100000, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
+--- !u!1 &640775562 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1042931328060984, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
+  m_PrefabInstance: {fileID: 640775561}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &640775565 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4187693004400480, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
   m_PrefabInstance: {fileID: 640775561}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &640775566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 640775562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e08f6d109ed43b42b7aebee03e83088, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.TauntTarget
+  targetRenderer: {fileID: 925611347}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  tauntedColor: {r: 1, g: 0, b: 0, a: 1}
+  defaultTauntDuration: 5
 --- !u!1 &681753384
 GameObject:
   m_ObjectHideFlags: 0
@@ -1836,13 +1903,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4946351356562766, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
       insertIndex: -1
       addedObject: {fileID: 516643864}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1877307886535162, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 733551212}
   m_SourcePrefab: {fileID: 100100000, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
+--- !u!1 &733551208 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1877307886535162, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
+  m_PrefabInstance: {fileID: 733551207}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &733551211 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4946351356562766, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
   m_PrefabInstance: {fileID: 733551207}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &733551212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 733551208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e08f6d109ed43b42b7aebee03e83088, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.TauntTarget
+  targetRenderer: {fileID: 516643866}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  tauntedColor: {r: 1, g: 0, b: 0, a: 1}
+  defaultTauntDuration: 5
 --- !u!1 &925611344
 GameObject:
   m_ObjectHideFlags: 0
@@ -2439,13 +2530,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4850821539215138, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2029570025}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1423417334750076, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1098419851}
   m_SourcePrefab: {fileID: 100100000, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
+--- !u!1 &1098419847 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1423417334750076, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
+  m_PrefabInstance: {fileID: 1098419846}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1098419850 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4850821539215138, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
   m_PrefabInstance: {fileID: 1098419846}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1098419851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1098419847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e08f6d109ed43b42b7aebee03e83088, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.TauntTarget
+  targetRenderer: {fileID: 2029570027}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  tauntedColor: {r: 1, g: 0, b: 0, a: 1}
+  defaultTauntDuration: 5
 --- !u!1001 &1152110272
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8410,6 +8525,8 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  warriorAbilities: {fileID: 0}
+  wizardAbilities: {fileID: 0}
 --- !u!114 &7204328878978671602
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8636,6 +8753,7 @@ GameObject:
   - component: {fileID: 8454124256238321653}
   - component: {fileID: 8454124256238321654}
   - component: {fileID: 8454124256238321655}
+  - component: {fileID: 8454124256238321656}
   m_Layer: 9
   m_Name: WarriorPlayer
   m_TagString: Untagged
@@ -9238,6 +9356,8 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  warriorAbilities: {fileID: 0}
+  wizardAbilities: {fileID: 0}
 --- !u!114 &8454124256238321654
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9275,6 +9395,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.PlayerAbilityInput
   player: {fileID: 8454124256238321653}
+--- !u!114 &8454124256238321656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7591780077297355333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18adec7a1b1b764aa2dc0aceb183ad2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.WarriorAbilityBehavior
+  player: {fileID: 8454124256238321653}
+  rb: {fileID: 2127716641750780761}
+  movementReference: {fileID: 7635853066318591668}
+  chargeDistance: 6
+  chargeDuration: 0.2
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  skinOffset: 0.25
+  tauntRadius: 10
+  defaultTauntDuration: 5
+  berserkAttackSpeedMultiplier: 1.35
 --- !u!1 &8462587182150919764
 GameObject:
   m_ObjectHideFlags: 0
