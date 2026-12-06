@@ -172,6 +172,33 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""OnMainAbilityOne"",
+                    ""type"": ""Button"",
+                    ""id"": ""f90c7840-dcde-4952-b569-2e2f151ab3f9"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""OnMainAbilityTwo"",
+                    ""type"": ""Button"",
+                    ""id"": ""28087694-01b8-4473-b48a-0bebb262aad5"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""OnSpecialAbility"",
+                    ""type"": ""Button"",
+                    ""id"": ""2c8fedd5-e377-4054-98b5-9997931f366f"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -557,6 +584,39 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": ""Keyboard&Mouse"",
                     ""action"": ""Crouch"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e79c4e18-ed49-4b1c-9760-156d8257904e"",
+                    ""path"": ""<Keyboard>/z"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OnMainAbilityOne"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""174d9cd0-739b-4a84-a183-1c52bea04c82"",
+                    ""path"": ""<Keyboard>/x"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OnMainAbilityTwo"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8415891f-d4a6-4c02-a441-3e66b11ef89b"",
+                    ""path"": ""<Keyboard>/c"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OnSpecialAbility"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1153,6 +1213,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_Previous = m_Player.FindAction("Previous", throwIfNotFound: true);
         m_Player_Next = m_Player.FindAction("Next", throwIfNotFound: true);
         m_Player_Sprint = m_Player.FindAction("Sprint", throwIfNotFound: true);
+        m_Player_OnMainAbilityOne = m_Player.FindAction("OnMainAbilityOne", throwIfNotFound: true);
+        m_Player_OnMainAbilityTwo = m_Player.FindAction("OnMainAbilityTwo", throwIfNotFound: true);
+        m_Player_OnSpecialAbility = m_Player.FindAction("OnSpecialAbility", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1255,6 +1318,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Previous;
     private readonly InputAction m_Player_Next;
     private readonly InputAction m_Player_Sprint;
+    private readonly InputAction m_Player_OnMainAbilityOne;
+    private readonly InputAction m_Player_OnMainAbilityTwo;
+    private readonly InputAction m_Player_OnSpecialAbility;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1302,6 +1368,18 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Sprint".
         /// </summary>
         public InputAction @Sprint => m_Wrapper.m_Player_Sprint;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/OnMainAbilityOne".
+        /// </summary>
+        public InputAction @OnMainAbilityOne => m_Wrapper.m_Player_OnMainAbilityOne;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/OnMainAbilityTwo".
+        /// </summary>
+        public InputAction @OnMainAbilityTwo => m_Wrapper.m_Player_OnMainAbilityTwo;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/OnSpecialAbility".
+        /// </summary>
+        public InputAction @OnSpecialAbility => m_Wrapper.m_Player_OnSpecialAbility;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1355,6 +1433,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Sprint.started += instance.OnSprint;
             @Sprint.performed += instance.OnSprint;
             @Sprint.canceled += instance.OnSprint;
+            @OnMainAbilityOne.started += instance.OnOnMainAbilityOne;
+            @OnMainAbilityOne.performed += instance.OnOnMainAbilityOne;
+            @OnMainAbilityOne.canceled += instance.OnOnMainAbilityOne;
+            @OnMainAbilityTwo.started += instance.OnOnMainAbilityTwo;
+            @OnMainAbilityTwo.performed += instance.OnOnMainAbilityTwo;
+            @OnMainAbilityTwo.canceled += instance.OnOnMainAbilityTwo;
+            @OnSpecialAbility.started += instance.OnOnSpecialAbility;
+            @OnSpecialAbility.performed += instance.OnOnSpecialAbility;
+            @OnSpecialAbility.canceled += instance.OnOnSpecialAbility;
         }
 
         /// <summary>
@@ -1393,6 +1480,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Sprint.started -= instance.OnSprint;
             @Sprint.performed -= instance.OnSprint;
             @Sprint.canceled -= instance.OnSprint;
+            @OnMainAbilityOne.started -= instance.OnOnMainAbilityOne;
+            @OnMainAbilityOne.performed -= instance.OnOnMainAbilityOne;
+            @OnMainAbilityOne.canceled -= instance.OnOnMainAbilityOne;
+            @OnMainAbilityTwo.started -= instance.OnOnMainAbilityTwo;
+            @OnMainAbilityTwo.performed -= instance.OnOnMainAbilityTwo;
+            @OnMainAbilityTwo.canceled -= instance.OnOnMainAbilityTwo;
+            @OnSpecialAbility.started -= instance.OnOnSpecialAbility;
+            @OnSpecialAbility.performed -= instance.OnOnSpecialAbility;
+            @OnSpecialAbility.canceled -= instance.OnOnSpecialAbility;
         }
 
         /// <summary>
@@ -1756,6 +1852,27 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnSprint(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "OnMainAbilityOne" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOnMainAbilityOne(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "OnMainAbilityTwo" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOnMainAbilityTwo(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "OnSpecialAbility" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOnSpecialAbility(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
