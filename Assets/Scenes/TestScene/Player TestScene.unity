@@ -137,11 +137,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 414092, guid: b43bfa1513653534694fade06a14b8b2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 414092, guid: b43bfa1513653534694fade06a14b8b2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.359
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 414092, guid: b43bfa1513653534694fade06a14b8b2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -178,9 +178,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 174694, guid: b43bfa1513653534694fade06a14b8b2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1016462988}
-    - targetCorrespondingSourceObject: {fileID: 174694, guid: b43bfa1513653534694fade06a14b8b2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1016462987}
   m_SourcePrefab: {fileID: 100100000, guid: b43bfa1513653534694fade06a14b8b2, type: 3}
 --- !u!4 &336781144 stripped
 Transform:
@@ -509,45 +506,8 @@ PrefabInstance:
     - {fileID: 1687034376212094, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
     - {fileID: 1282045906186184, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1283291039809076, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 599315400}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
---- !u!1 &599315399 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1283291039809076, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
-  m_PrefabInstance: {fileID: 599315398}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &599315400
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 599315399}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4d54ed2d63b7c04f99afd7726d6668c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyHealth
-  maxHealth: 50
-  currentHealth: 50
-  onDeath:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 599315400}
-        m_TargetAssemblyTypeName: DungeonGame.EnemyHealth, Assembly-CSharp
-        m_MethodName: ResetHealth
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1001 &622246120
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -870,45 +830,8 @@ PrefabInstance:
     - {fileID: 1238716932616128, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
     - {fileID: 1819133490763688, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1293082480778088, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 622246122}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
---- !u!1 &622246121 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1293082480778088, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
-  m_PrefabInstance: {fileID: 622246120}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &622246122
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 622246121}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4d54ed2d63b7c04f99afd7726d6668c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyHealth
-  maxHealth: 50
-  currentHealth: 50
-  onDeath:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 622246122}
-        m_TargetAssemblyTypeName: DungeonGame.EnemyHealth, Assembly-CSharp
-        m_MethodName: ResetHealth
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1001 &640775561
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1231,45 +1154,8 @@ PrefabInstance:
     - {fileID: 1199683783249450, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
     - {fileID: 1968476048571234, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1042931328060984, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 640775563}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
---- !u!1 &640775562 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1042931328060984, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
-  m_PrefabInstance: {fileID: 640775561}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &640775563
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 640775562}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4d54ed2d63b7c04f99afd7726d6668c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyHealth
-  maxHealth: 50
-  currentHealth: 50
-  onDeath:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 640775563}
-        m_TargetAssemblyTypeName: DungeonGame.EnemyHealth, Assembly-CSharp
-        m_MethodName: ResetHealth
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1 &681753384
 GameObject:
   m_ObjectHideFlags: 0
@@ -1294,8 +1180,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 681753384}
   serializedVersion: 2
-  m_LocalRotation: {x: -1, y: 0.000000064663666, z: 0.00000004097819, w: -0.00000009085092}
-  m_LocalPosition: {x: 0.1386, y: 0.0145, z: -0.028}
+  m_LocalRotation: {x: -1, y: 0.0000000603226, z: 0.00000013038512, w: 0.0000000017978692}
+  m_LocalPosition: {x: 0, y: -0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1624,45 +1510,8 @@ PrefabInstance:
     - {fileID: 1592718752394514, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
     - {fileID: 1671847473701370, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1877307886535162, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 733551209}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
---- !u!1 &733551208 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1877307886535162, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
-  m_PrefabInstance: {fileID: 733551207}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &733551209
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 733551208}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4d54ed2d63b7c04f99afd7726d6668c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyHealth
-  maxHealth: 50
-  currentHealth: 50
-  onDeath:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 733551209}
-        m_TargetAssemblyTypeName: DungeonGame.EnemyHealth, Assembly-CSharp
-        m_MethodName: ResetHealth
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1 &973929506
 GameObject:
   m_ObjectHideFlags: 0
@@ -1795,22 +1644,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 174694, guid: b43bfa1513653534694fade06a14b8b2, type: 3}
   m_PrefabInstance: {fileID: 336781143}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1016462987
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1016462983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: efc631dd3c13e09448814af506e5fd4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.WeaponHitbox
-  enemyLayers:
-    serializedVersion: 2
-    m_Bits: 1024
-  onlyHitLockedTarget: 0
 --- !u!54 &1016462988
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1833,10 +1666,10 @@ Rigidbody:
     m_Bits: 512
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 112
+  m_Constraints: 126
   m_CollisionDetection: 0
 --- !u!1001 &1098419846
 PrefabInstance:
@@ -2160,45 +1993,8 @@ PrefabInstance:
     - {fileID: 1275744629949358, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
     - {fileID: 1984016332928706, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1423417334750076, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1098419848}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
---- !u!1 &1098419847 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1423417334750076, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
-  m_PrefabInstance: {fileID: 1098419846}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1098419848
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1098419847}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4d54ed2d63b7c04f99afd7726d6668c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyHealth
-  maxHealth: 50
-  currentHealth: 50
-  onDeath:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1098419848}
-        m_TargetAssemblyTypeName: DungeonGame.EnemyHealth, Assembly-CSharp
-        m_MethodName: ResetHealth
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1001 &1152110272
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2217,15 +2013,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 458016, guid: e6138525164fc714a9e749b7608ec9b3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.13
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 458016, guid: e6138525164fc714a9e749b7608ec9b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.012
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 458016, guid: e6138525164fc714a9e749b7608ec9b3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.016
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 458016, guid: e6138525164fc714a9e749b7608ec9b3, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2264,9 +2060,6 @@ PrefabInstance:
       addedObject: {fileID: 1152110277}
     - targetCorrespondingSourceObject: {fileID: 155340, guid: e6138525164fc714a9e749b7608ec9b3, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1152110276}
-    - targetCorrespondingSourceObject: {fileID: 155340, guid: e6138525164fc714a9e749b7608ec9b3, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1152110275}
   m_SourcePrefab: {fileID: 100100000, guid: e6138525164fc714a9e749b7608ec9b3, type: 3}
 --- !u!4 &1152110273 stripped
@@ -2300,22 +2093,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.073464975, y: 1.6927618, z: 0.24926327}
   m_Center: {x: 0.00000017787306, y: 0.5165276, z: -0.038021263}
---- !u!114 &1152110276
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1152110274}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: efc631dd3c13e09448814af506e5fd4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.WeaponHitbox
-  enemyLayers:
-    serializedVersion: 2
-    m_Bits: 1024
-  onlyHitLockedTarget: 0
 --- !u!54 &1152110277
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2341,7 +2118,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 112
+  m_Constraints: 126
   m_CollisionDetection: 0
 --- !u!1 &1264567638
 GameObject:
@@ -2367,13 +2144,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1264567638}
   serializedVersion: 2
-  m_LocalRotation: {x: -1, y: 0.000000064663666, z: 0.00000004097819, w: -0.00000009085092}
+  m_LocalRotation: {x: -0.9974337, y: 0.056519315, z: 0.043879792, w: 0.0024863405}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1152110273}
-  m_Father: {fileID: 7310092617719958164}
+  m_Father: {fileID: 7456841912165356917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1312627124
 GameObject:
@@ -3626,9 +3403,6 @@ GameObject:
   - component: {fileID: 6033305358925243194}
   - component: {fileID: 5543116598092797523}
   - component: {fileID: 7204328878978671601}
-  - component: {fileID: 7204328878978671604}
-  - component: {fileID: 7204328878978671603}
-  - component: {fileID: 7204328878978671602}
   m_Layer: 9
   m_Name: FemaleWizard
   m_TagString: Untagged
@@ -3789,8 +3563,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1738999750384209248}
-  - {fileID: 2071455199389602930}
   - {fileID: 681753385}
+  - {fileID: 2071455199389602930}
   - {fileID: 7368062014822246187}
   m_Father: {fileID: 420646694112758976}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -4154,7 +3928,7 @@ MonoBehaviour:
     m_ActionName: 'Player/Look[/Mouse/delta,/Pen/delta]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7204328878978671602}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: DungeonGame.PlayerWeaponController, Assembly-CSharp
         m_MethodName: SendMessage
         m_Mode: 5
@@ -7207,7 +6981,7 @@ Transform:
   m_GameObject: {fileID: 7342148301793480109}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalPosition: {x: 1.04, y: 0, z: -4.88}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7406,7 +7180,7 @@ MonoBehaviour:
     m_ActionName: 'Player/Look[/Mouse/delta,/Pen/delta]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8454124256238321656}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: DungeonGame.PlayerCombatInput, Assembly-CSharp
         m_MethodName: Animation_BeginWeaponDamage
         m_Mode: 1
@@ -7863,56 +7637,6 @@ MonoBehaviour:
   - 0
   - 0
   - 0
---- !u!114 &7204328878978671602
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1586752478354526800}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd1bdc2721595334294205a37ea918b2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.PlayerWeaponController
-  player: {fileID: 7204328878978671601}
-  enemyTargeting: {fileID: 7204328878978671603}
-  weaponSocket: {fileID: 681753385}
---- !u!114 &7204328878978671603
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1586752478354526800}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b357010cae8eed045898f5ec47d29f5a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyTargeting
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 1024
-  targetRange: 15
-  searchOrigin: {fileID: 0}
---- !u!114 &7204328878978671604
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1586752478354526800}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0b08551feac66eb4ea4c49f7e7489efa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.PlayerCombatInput
-  attackActionName: Attack
-  nextTargetActionName: TargetNext
-  animator: {fileID: 3192735878372510694}
-  weaponController: {fileID: 7204328878978671602}
-  enemyTargeting: {fileID: 7204328878978671603}
-  attackingBoolName: IsAttacking
 --- !u!4 &7223531003919523703
 Transform:
   m_ObjectHideFlags: 0
@@ -7942,7 +7666,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7456841912165356917}
-  - {fileID: 1264567639}
   - {fileID: 7197144448419515495}
   - {fileID: 1810078045378182974}
   m_Father: {fileID: 8829380503475852501}
@@ -8026,6 +7749,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4278999605603734606}
+  - {fileID: 1264567639}
   m_Father: {fileID: 7310092617719958164}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &7514334425128802404
@@ -8100,9 +7824,6 @@ GameObject:
   - component: {fileID: 3234911072541195055}
   - component: {fileID: 3725380777821343302}
   - component: {fileID: 8454124256238321653}
-  - component: {fileID: 8454124256238321656}
-  - component: {fileID: 8454124256238321655}
-  - component: {fileID: 8454124256238321654}
   m_Layer: 9
   m_Name: WarriorPlayer
   m_TagString: Untagged
@@ -8137,7 +7858,7 @@ Transform:
   m_GameObject: {fileID: 7591780077297355333}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.21703, y: 0.11134, z: 0.431}
+  m_LocalPosition: {x: 0.29, y: 0.11134, z: -5.13}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8705,56 +8426,6 @@ MonoBehaviour:
   - 0
   - 0
   - 0
---- !u!114 &8454124256238321654
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7591780077297355333}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b357010cae8eed045898f5ec47d29f5a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyTargeting
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 1024
-  targetRange: 15
-  searchOrigin: {fileID: 7635853066318591668}
---- !u!114 &8454124256238321655
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7591780077297355333}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd1bdc2721595334294205a37ea918b2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.PlayerWeaponController
-  player: {fileID: 8454124256238321653}
-  enemyTargeting: {fileID: 8454124256238321654}
-  weaponSocket: {fileID: 1264567639}
---- !u!114 &8454124256238321656
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7591780077297355333}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0b08551feac66eb4ea4c49f7e7489efa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.PlayerCombatInput
-  attackActionName: Attack
-  nextTargetActionName: TargetNext
-  animator: {fileID: 5985509737090864115}
-  weaponController: {fileID: 8454124256238321655}
-  enemyTargeting: {fileID: 8454124256238321654}
-  attackingBoolName: IsAttacking
 --- !u!1 &8462587182150919764
 GameObject:
   m_ObjectHideFlags: 0
