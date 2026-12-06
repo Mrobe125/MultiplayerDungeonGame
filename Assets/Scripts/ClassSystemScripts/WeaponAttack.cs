@@ -10,9 +10,6 @@ public class WeaponAttack : MonoBehaviour
     [SerializeField] private Transform rayOrigin;
     [SerializeField] private Animator animator;
 
-    [Header("Input")]
-    [SerializeField] private InputActionReference attackAction;
-
     [Header("Attack Settings")]
     [SerializeField] private float fallbackRange = 2.5f;
     [SerializeField] private float attackAnimationDuration = 0.35f;
@@ -44,23 +41,14 @@ public class WeaponAttack : MonoBehaviour
         _isAttackingHash = Animator.StringToHash(isAttackingBoolName);
     }
 
-    private void OnEnable()
-    {
-        if (attackAction == null || attackAction.action == null) return;
-        attackAction.action.Enable();
-        attackAction.action.performed += OnAttackPerformed;
-    }
-
     private void OnDisable()
     {
-        if (attackAction == null || attackAction.action == null) return;
-        attackAction.action.performed -= OnAttackPerformed;
-        attackAction.action.Disable();
         SetAttacking(false);
     }
 
-    private void OnAttackPerformed(InputAction.CallbackContext context)
+    public void OnAttackPerformed(InputAction.CallbackContext context)
     {
+        if (!context.performed) return;
         if (player == null || rayOrigin == null || IsAttacking) return;
 
         StartAttackAnimation();
