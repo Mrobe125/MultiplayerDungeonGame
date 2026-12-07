@@ -7,8 +7,15 @@ namespace DungeonGame
     {
         [Header("References")]
         [SerializeField] private DungeonPlayer player;
-        [SerializeField] private CharacterController characterController;
+        [SerializeField] private Rigidbody rb;
         [SerializeField] private Transform movementReference;
+        [SerializeField] private Transform spellSpawnPoint;
+
+        [Header("Basic Spell Projectile")]
+        [SerializeField] private MagicProjectile defaultProjectilePrefab;
+        [SerializeField] private float projectileSpeed = 22f;
+        [SerializeField] private float projectileLifeSeconds = 4f;
+        [SerializeField] private LayerMask projectileHitLayers = ~0;
 
         [Header("Blink")]
         [SerializeField] private float blinkDistance = 5f;
@@ -29,11 +36,14 @@ namespace DungeonGame
             if (player == null)
                 player = GetComponent<DungeonPlayer>();
 
-            if (characterController == null)
-                characterController = GetComponent<CharacterController>();
+            if (rb == null)
+                rb = GetComponent<Rigidbody>();
 
             if (movementReference == null)
                 movementReference = Camera.main != null ? Camera.main.transform : transform;
+
+            if (spellSpawnPoint == null)
+                spellSpawnPoint = movementReference != null ? movementReference : transform;
 
             if (shieldVisual != null)
                 shieldVisual.SetActive(false);
@@ -69,10 +79,70 @@ namespace DungeonGame
             }
         }
 
+        public void FireBasicSpellProjectile()
+        {
+            if (player == null) return;
+
+            MagicProjectile prefabToSpawn = defaultProjectilePrefab;
+            WeaponDefinition weapon = player.EquippedWeapon;
+
+            if (weapon != null && weapon.weaponPrefab != null)
+            {
+                MagicProjectile weaponProj = weapon.weaponPrefab.GetComponent<MagicProjectile>()
+                    ?? weapon.weaponPrefab.GetComponentInChildren<MagicProjectile>();
+                if (weaponProj != null)
+                    prefabToSpawn = weaponProj;
+            }
+
+            if (prefabToSpawn == null)
+            {
+                Debug.LogWarning($"[{name}] No MagicProjectile prefab assigned on WizardAbilityBehavior or EquippedWeapon.", this);
+                return;
+            }
+
+            Vector3 spawnPos = spellSpawnPoint != null ? spellSpawnPoint.position : transform.position + Vector3.up;
+            Vector3 aimDir = GetAimDirection(spawnPos);
+
+            MagicProjectile instance = Instantiate(prefabToSpawn, spawnPos, Quaternion.LookRotation(aimDir));
+            int damage = Mathf.Max(1, player.BasicAttack());
+            DamageType primaryType = GetPrimaryDamageType(weapon);
+
+            instance.Initialize(
+                damage: damage,
+                damageType: primaryType,
+                direction: aimDir,
+                speed: projectileSpeed,
+                lifeSeconds: projectileLifeSeconds,
+                hitLayers: projectileHitLayers,
+                ownerRoot: transform.root
+            );
+        }
+
         public void SetShieldVisualActive(bool active)
         {
             if (shieldVisual != null)
                 shieldVisual.SetActive(active);
+        }
+
+        private DamageType GetPrimaryDamageType(WeaponDefinition weapon)
+        {
+            if (weapon != null && weapon.damage != null && weapon.damage.Length > 0)
+                return weapon.damage[0].type;
+
+            return DamageType.Arcane;
+        }
+
+        private Vector3 GetAimDirection(Vector3 spawnPos)
+        {
+            Transform origin = movementReference != null ? movementReference : transform;
+            Vector3 fwd = origin.forward;
+            if (Physics.Raycast(origin.position, fwd, out RaycastHit hit, 100f, projectileHitLayers, QueryTriggerInteraction.Ignore))
+            {
+                Vector3 toHit = hit.point - spawnPos;
+                if (toHit.sqrMagnitude > 0.001f)
+                    return toHit.normalized;
+            }
+            return fwd.sqrMagnitude > 0.001f ? fwd.normalized : transform.forward;
         }
 
         private Vector3 GetInputWorldDirection()
@@ -97,7 +167,8 @@ namespace DungeonGame
 
         private float GetClearDistance(Vector3 direction, float desiredDistance)
         {
-            Vector3 origin = transform.position + Vector3.up * 0.5f;
+            Vector3 startPos = rb != null ? rb.position : transform.position;
+            Vector3 origin = startPos + Vector3.up * 0.5f;
             if (Physics.Raycast(origin, direction, out RaycastHit hit, desiredDistance, obstacleLayers, QueryTriggerInteraction.Ignore))
             {
                 return Mathf.Max(0f, hit.distance - skinOffset);
@@ -111,8 +182,8 @@ namespace DungeonGame
             float clearDist = GetClearDistance(dir, distance);
             Vector3 delta = dir * clearDist;
 
-            if (characterController != null && characterController.enabled)
-                characterController.Move(delta);
+            if (rb != null)
+                rb.MovePosition(rb.position + delta);
             else
                 transform.position += delta;
         }

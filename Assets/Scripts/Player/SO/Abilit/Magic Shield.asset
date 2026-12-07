@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.AbilityDefinition
   displayName: Magic Shield
   requiredClass: 1
-  effect: 2
+  effect: 3
   manaCost: 5
   cooldownSeconds: 3.5
   durationSeconds: 0
