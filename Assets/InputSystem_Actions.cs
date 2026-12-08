@@ -199,6 +199,24 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""OnHealthUse"",
+                    ""type"": ""Button"",
+                    ""id"": ""ee3053cf-90bc-4b33-81ef-f8d599e352b4"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""OnManaUse"",
+                    ""type"": ""Button"",
+                    ""id"": ""b04a9adc-2a22-4a83-aa9b-5b5b3ed5d0cf"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -617,6 +635,28 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""OnSpecialAbility"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f352826f-adb6-4801-8555-3c4d61f5f47e"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OnHealthUse"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""74dd0565-5cce-45eb-8bc3-49b4ac7c1c7f"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OnManaUse"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1216,6 +1256,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_OnMainAbilityOne = m_Player.FindAction("OnMainAbilityOne", throwIfNotFound: true);
         m_Player_OnMainAbilityTwo = m_Player.FindAction("OnMainAbilityTwo", throwIfNotFound: true);
         m_Player_OnSpecialAbility = m_Player.FindAction("OnSpecialAbility", throwIfNotFound: true);
+        m_Player_OnHealthUse = m_Player.FindAction("OnHealthUse", throwIfNotFound: true);
+        m_Player_OnManaUse = m_Player.FindAction("OnManaUse", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1321,6 +1363,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_OnMainAbilityOne;
     private readonly InputAction m_Player_OnMainAbilityTwo;
     private readonly InputAction m_Player_OnSpecialAbility;
+    private readonly InputAction m_Player_OnHealthUse;
+    private readonly InputAction m_Player_OnManaUse;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1380,6 +1424,14 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/OnSpecialAbility".
         /// </summary>
         public InputAction @OnSpecialAbility => m_Wrapper.m_Player_OnSpecialAbility;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/OnHealthUse".
+        /// </summary>
+        public InputAction @OnHealthUse => m_Wrapper.m_Player_OnHealthUse;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/OnManaUse".
+        /// </summary>
+        public InputAction @OnManaUse => m_Wrapper.m_Player_OnManaUse;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1442,6 +1494,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @OnSpecialAbility.started += instance.OnOnSpecialAbility;
             @OnSpecialAbility.performed += instance.OnOnSpecialAbility;
             @OnSpecialAbility.canceled += instance.OnOnSpecialAbility;
+            @OnHealthUse.started += instance.OnOnHealthUse;
+            @OnHealthUse.performed += instance.OnOnHealthUse;
+            @OnHealthUse.canceled += instance.OnOnHealthUse;
+            @OnManaUse.started += instance.OnOnManaUse;
+            @OnManaUse.performed += instance.OnOnManaUse;
+            @OnManaUse.canceled += instance.OnOnManaUse;
         }
 
         /// <summary>
@@ -1489,6 +1547,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @OnSpecialAbility.started -= instance.OnOnSpecialAbility;
             @OnSpecialAbility.performed -= instance.OnOnSpecialAbility;
             @OnSpecialAbility.canceled -= instance.OnOnSpecialAbility;
+            @OnHealthUse.started -= instance.OnOnHealthUse;
+            @OnHealthUse.performed -= instance.OnOnHealthUse;
+            @OnHealthUse.canceled -= instance.OnOnHealthUse;
+            @OnManaUse.started -= instance.OnOnManaUse;
+            @OnManaUse.performed -= instance.OnOnManaUse;
+            @OnManaUse.canceled -= instance.OnOnManaUse;
         }
 
         /// <summary>
@@ -1873,6 +1937,20 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnOnSpecialAbility(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "OnHealthUse" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOnHealthUse(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "OnManaUse" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOnManaUse(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

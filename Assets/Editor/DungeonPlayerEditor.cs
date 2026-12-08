@@ -25,9 +25,9 @@ namespace DungeonGame.Editor
             {
                 DrawLiveStats();
                 DrawStatButtons();
-                DrawEquipmentControls();
+               // DrawEquipmentControls();
                 DrawCombatButtons();
-                DrawInventoryControls();
+                //DrawInventoryControls();
             }
 
             if (!Application.isPlaying)
@@ -75,50 +75,50 @@ namespace DungeonGame.Editor
             }
         }
 
-        private void DrawEquipmentControls()
-        {
-            EditorGUILayout.Space(6);
-            EditorGUILayout.LabelField("Equipment Swap / Drop", EditorStyles.boldLabel);
-            weaponToAdd = (WeaponDefinition)EditorGUILayout.ObjectField("Weapon", weaponToAdd, typeof(WeaponDefinition), false);
-            using (new EditorGUILayout.HorizontalScope())
-            {
-                if (GUILayout.Button("Add Weapon to Inventory") && weaponToAdd != null)
-                {
-                    Undo.RecordObject(player, "Add Weapon");
-                    player.AddWeaponToInventory(weaponToAdd);
-                }
-                if (GUILayout.Button("Equip Selected") && weaponToAdd != null)
-                {
-                    Undo.RecordObject(player, "Equip Weapon");
-                    player.EquipWeapon(weaponToAdd);
-                }
-            }
-            if (GUILayout.Button("Unequip Current Weapon"))
-            {
-                Undo.RecordObject(player, "Unequip Weapon");
-                player.UnequipWeapon();
-            }
+        //private void DrawEquipmentControls()
+        //{
+        //    EditorGUILayout.Space(6);
+        //    EditorGUILayout.LabelField("Equipment Swap / Drop", EditorStyles.boldLabel);
+        //    weaponToAdd = (WeaponDefinition)EditorGUILayout.ObjectField("Weapon", weaponToAdd, typeof(WeaponDefinition), false);
+        //    using (new EditorGUILayout.HorizontalScope())
+        //    {
+        //        if (GUILayout.Button("Add Weapon to Inventory") && weaponToAdd != null)
+        //        {
+        //            Undo.RecordObject(player, "Add Weapon");
+        //            player.AddWeaponToInventory(weaponToAdd);
+        //        }
+        //        if (GUILayout.Button("Equip Selected") && weaponToAdd != null)
+        //        {
+        //            Undo.RecordObject(player, "Equip Weapon");
+        //            player.EquipWeapon(weaponToAdd);
+        //        }
+        //    }
+        //    if (GUILayout.Button("Unequip Current Weapon"))
+        //    {
+        //        Undo.RecordObject(player, "Unequip Weapon");
+        //        player.UnequipWeapon();
+        //    }
 
-            EditorGUILayout.LabelField("Inventory Weapons", EditorStyles.miniBoldLabel);
-            foreach (WeaponDefinition weapon in player.Inventory.weapons.ToArray())
-            {
-                if (weapon == null) continue;
-                using (new EditorGUILayout.HorizontalScope())
-                {
-                    EditorGUILayout.LabelField(weapon.displayName);
-                    if (GUILayout.Button("Equip", GUILayout.Width(65)))
-                    {
-                        Undo.RecordObject(player, "Equip Inventory Weapon");
-                        player.EquipWeapon(weapon);
-                    }
-                    if (GUILayout.Button("Drop", GUILayout.Width(55)))
-                    {
-                        Undo.RecordObject(player, "Drop Weapon");
-                        player.Inventory.weapons.Remove(weapon);
-                    }
-                }
-            }
-        }
+        //    EditorGUILayout.LabelField("Inventory Weapons", EditorStyles.miniBoldLabel);
+        //    foreach (WeaponDefinition weapon in player.Inventory.weapons.ToArray())
+        //    {
+        //        if (weapon == null) continue;
+        //        using (new EditorGUILayout.HorizontalScope())
+        //        {
+        //            EditorGUILayout.LabelField(weapon.displayName);
+        //            if (GUILayout.Button("Equip", GUILayout.Width(65)))
+        //            {
+        //                Undo.RecordObject(player, "Equip Inventory Weapon");
+        //                player.EquipWeapon(weapon);
+        //            }
+        //            if (GUILayout.Button("Drop", GUILayout.Width(55)))
+        //            {
+        //                Undo.RecordObject(player, "Drop Weapon");
+        //                player.Inventory.weapons.Remove(weapon);
+        //            }
+        //        }
+        //    }
+        //}
 
         private void DrawCombatButtons()
         {
@@ -147,20 +147,20 @@ namespace DungeonGame.Editor
             if (GUILayout.Button("Gain Level (+2 Stat Points)")) player.GainExperienceLevel();
         }
 
-        private void DrawInventoryControls()
-        {
-            EditorGUILayout.Space(6);
-            EditorGUILayout.LabelField("Inventory Debug", EditorStyles.boldLabel);
-            EditorGUILayout.LabelField("Health Potions", player.Inventory.healthPotions.ToString());
-            EditorGUILayout.LabelField("Mana Potions", player.Inventory.manaPotions.ToString());
-            EditorGUILayout.LabelField("Keys", player.Inventory.keys.ToString());
-            EditorGUILayout.LabelField("Revive Crystals", player.Inventory.reviveCrystals.ToString());
-            EditorGUILayout.LabelField("Red Crystals", player.Inventory.redCrystals.ToString());
+        //private void DrawInventoryControls()
+        //{
+        //    EditorGUILayout.Space(6);
+        //    EditorGUILayout.LabelField("Inventory Debug", EditorStyles.boldLabel);
+        //    EditorGUILayout.LabelField("Health Potions", player.Inventory.healthPotions.ToString());
+        //    EditorGUILayout.LabelField("Mana Potions", player.Inventory.manaPotions.ToString());
+        //    EditorGUILayout.LabelField("Keys", player.Inventory.keys.ToString());
+        //    EditorGUILayout.LabelField("Revive Crystals", player.Inventory.reviveCrystals.ToString());
+        //    EditorGUILayout.LabelField("Red Crystals", player.Inventory.redCrystals.ToString());
 
-            reviveTarget = (DungeonPlayer)EditorGUILayout.ObjectField("Fallen Teammate", reviveTarget, typeof(DungeonPlayer), true);
-            if (GUILayout.Button("Revive Teammate With Crystal") && reviveTarget != null)
-                player.ReviveWithCrystal(reviveTarget);
-        }
+        //    reviveTarget = (DungeonPlayer)EditorGUILayout.ObjectField("Fallen Teammate", reviveTarget, typeof(DungeonPlayer), true);
+        //    if (GUILayout.Button("Revive Teammate With Crystal") && reviveTarget != null)
+        //        player.ReviveWithCrystal(reviveTarget);
+        //}
     }
 }
 #endif

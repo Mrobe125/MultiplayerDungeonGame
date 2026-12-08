@@ -1,3 +1,4 @@
+using DungeonGame;
 using UnityEngine;
 
 public class EnemyHealthTest : MonoBehaviour, IDamageable
@@ -15,7 +16,19 @@ public class EnemyHealthTest : MonoBehaviour, IDamageable
         if (_currentHealth <= 0f)
         {
             Debug.Log($"[{name}] Defeated!", this);
+            Die();
             gameObject.SetActive(false);
+            
         }
+    }
+
+    private void Die()
+    {
+        EnemyDeathDrop drop = GetComponent<EnemyDeathDrop>();
+
+        if (drop != null)
+            drop.DropItem();
+
+        Destroy(gameObject);
     }
 }

@@ -20,7 +20,7 @@ namespace DungeonGame
         [SerializeField] private int currentHP;
         [SerializeField] private int currentMP;
         [SerializeField] private WeaponDefinition equippedWeapon;
-        [SerializeField] private PlayerInventory inventory = new PlayerInventory();
+        [SerializeField] private PlayerInventory inventory;
 
         [Header("Runtime Effects")]
         [SerializeField] private bool isTaunting;
@@ -68,6 +68,9 @@ namespace DungeonGame
 
             if (currentHP <= 0) currentHP = MaxHP;
             if (currentMP <= 0) currentMP = MaxMP;
+
+            if (inventory == null)
+                inventory = GetComponent<PlayerInventory>();
             EnsureCooldownArray();
         }
 
@@ -132,38 +135,49 @@ namespace DungeonGame
 
         public bool EquipWeapon(WeaponDefinition weapon)
         {
-            if (weapon == null) return false;
+            if (weapon == null || inventory == null)
+                return false;
+
             if (weapon.requiredClass != Class)
             {
                 Log($"Cannot equip {weapon.displayName}: class requirement is {weapon.requiredClass}.");
                 return false;
             }
 
-            if (equippedWeapon != null && !inventory.weapons.Contains(equippedWeapon))
-                inventory.weapons.Add(equippedWeapon);
+            if (equippedWeapon != null)
+                inventory.AddWeapon(equippedWeapon);
 
-            inventory.weapons.Remove(weapon);
+            inventory.RemoveWeapon(weapon);
+
             equippedWeapon = weapon;
+
             currentHP = Mathf.Min(currentHP, MaxHP);
             currentMP = Mathf.Min(currentMP, MaxMP);
+
             Log($"Equipped {weapon.displayName}.");
+
             return true;
         }
 
         public void UnequipWeapon()
         {
-            if (equippedWeapon == null) return;
-            inventory.weapons.Add(equippedWeapon);
+            if (equippedWeapon == null || inventory == null)
+                return;
+
+            inventory.AddWeapon(equippedWeapon);
+
             Log($"Unequipped {equippedWeapon.displayName}.");
+
             equippedWeapon = null;
+
             currentHP = Mathf.Min(currentHP, MaxHP);
             currentMP = Mathf.Min(currentMP, MaxMP);
         }
 
         public void AddWeaponToInventory(WeaponDefinition weapon)
         {
-            if (weapon != null && !inventory.weapons.Contains(weapon))
-                inventory.weapons.Add(weapon);
+            if (inventory != null)
+                inventory.AddWeapon(weapon);
         }
 
         public int BasicAttack()
@@ -266,11 +280,22 @@ namespace DungeonGame
 
         public bool ReviveWithCrystal(DungeonPlayer fallenPlayer)
         {
-            if (fallenPlayer == null || fallenPlayer.currentHP > 0 || inventory.reviveCrystals <= 0) return false;
-            inventory.reviveCrystals--;
-            fallenPlayer.currentHP = Mathf.Max(1, fallenPlayer.MaxHP / 2);
-            fallenPlayer.currentMP = Mathf.Max(0, fallenPlayer.MaxMP / 2);
+            if (fallenPlayer == null ||
+                fallenPlayer.CurrentHP > 0 ||
+                inventory == null)
+                return false;
+
+            if (!inventory.TryUseReviveCrystal())
+                return false;
+
+            fallenPlayer.currentHP =
+                Mathf.Max(1, fallenPlayer.MaxHP / 2);
+
+            fallenPlayer.currentMP =
+                fallenPlayer.MaxMP / 2;
+
             Log($"Revived {fallenPlayer.name} with a Revive Crystal.");
+
             return true;
         }
 

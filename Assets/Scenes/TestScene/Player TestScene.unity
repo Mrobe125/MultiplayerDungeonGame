@@ -573,6 +573,7 @@ GameObject:
   - component: {fileID: 437803804}
   - component: {fileID: 437141884}
   - component: {fileID: 64251634689418404}
+  - component: {fileID: 64251634689418405}
   m_Layer: 0
   m_Name: ManaPotion
   m_TagString: Untagged
@@ -707,6 +708,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 516643863}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &570050044
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 570050045}
+  m_Layer: 10
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &570050045
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 570050044}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.091, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 599315402}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &579031636
 GameObject:
   m_ObjectHideFlags: 0
@@ -1063,6 +1095,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4041436395057980, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 164815878}
+    - targetCorrespondingSourceObject: {fileID: 4041436395057980, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 570050045}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1283291039809076, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
       insertIndex: -1
@@ -1076,6 +1111,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1283291039809076, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 599315406}
+    - targetCorrespondingSourceObject: {fileID: 1283291039809076, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 599315408}
   m_SourcePrefab: {fileID: 100100000, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
 --- !u!1 &599315399 stripped
 GameObject:
@@ -1164,6 +1202,23 @@ MonoBehaviour:
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   tauntedColor: {r: 1, g: 0, b: 0, a: 1}
   defaultTauntDuration: 5
+--- !u!114 &599315408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 599315399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9db56abcf8a192540b563f57dce2f917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyDeathDrop
+  pickupPrefab: {fileID: 64561009327662215}
+  dropPoint: {fileID: 570050045}
+  possibleDrops:
+  - {fileID: 11400000, guid: cb088ed0261c25f448fe82c2c1ecdeaf, type: 2}
+  dropChance: 1
 --- !u!1001 &622246120
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1502,6 +1557,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1293082480778088, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 622246128}
+    - targetCorrespondingSourceObject: {fileID: 1293082480778088, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 622246130}
   m_SourcePrefab: {fileID: 100100000, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
 --- !u!1 &622246121 stripped
 GameObject:
@@ -1590,6 +1648,22 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &622246130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 622246121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9db56abcf8a192540b563f57dce2f917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyDeathDrop
+  pickupPrefab: {fileID: 0}
+  dropPoint: {fileID: 0}
+  possibleDrops: []
+  dropChance: 0.5
 --- !u!1001 &640775561
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1928,6 +2002,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1042931328060984, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
       insertIndex: -1
       addedObject: {fileID: 640775569}
+    - targetCorrespondingSourceObject: {fileID: 1042931328060984, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 640775571}
   m_SourcePrefab: {fileID: 100100000, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
 --- !u!1 &640775562 stripped
 GameObject:
@@ -2016,6 +2093,22 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &640775571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 640775562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9db56abcf8a192540b563f57dce2f917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyDeathDrop
+  pickupPrefab: {fileID: 0}
+  dropPoint: {fileID: 0}
+  possibleDrops: []
+  dropChance: 0.5
 --- !u!1 &681753384
 GameObject:
   m_ObjectHideFlags: 0
@@ -2477,6 +2570,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1877307886535162, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
       insertIndex: -1
       addedObject: {fileID: 733551215}
+    - targetCorrespondingSourceObject: {fileID: 1877307886535162, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 733551218}
+    - targetCorrespondingSourceObject: {fileID: 1877307886535162, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 733551217}
   m_SourcePrefab: {fileID: 100100000, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
 --- !u!1 &733551208 stripped
 GameObject:
@@ -2565,6 +2664,38 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &733551217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 733551208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9db56abcf8a192540b563f57dce2f917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyDeathDrop
+  pickupPrefab: {fileID: 0}
+  dropPoint: {fileID: 0}
+  possibleDrops: []
+  dropChance: 0.5
+--- !u!114 &733551218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 733551208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9db56abcf8a192540b563f57dce2f917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyDeathDrop
+  pickupPrefab: {fileID: 0}
+  dropPoint: {fileID: 0}
+  possibleDrops: []
+  dropChance: 0.5
 --- !u!1 &772331128
 GameObject:
   m_ObjectHideFlags: 0
@@ -2577,6 +2708,7 @@ GameObject:
   - component: {fileID: 775664260}
   - component: {fileID: 774744292}
   - component: {fileID: 64251633814818108}
+  - component: {fileID: 64251633814818109}
   m_Layer: 0
   m_Name: HealthPotion
   m_TagString: Untagged
@@ -2768,6 +2900,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 925611344}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &937177314
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 937177315}
+  m_Layer: 7
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &937177315
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 937177314}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.185, z: 0.601}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5062823932191949920}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &944139121
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3324,6 +3487,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1423417334750076, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1098419854}
+    - targetCorrespondingSourceObject: {fileID: 1423417334750076, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1098419856}
   m_SourcePrefab: {fileID: 100100000, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
 --- !u!1 &1098419847 stripped
 GameObject:
@@ -3412,6 +3578,22 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &1098419856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1098419847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9db56abcf8a192540b563f57dce2f917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyDeathDrop
+  pickupPrefab: {fileID: 0}
+  dropPoint: {fileID: 0}
+  possibleDrops: []
+  dropChance: 0.5
 --- !u!1001 &1152110272
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4153,6 +4335,7 @@ GameObject:
   - component: {fileID: 1752646786}
   - component: {fileID: 1751608968}
   - component: {fileID: 64561009327662214}
+  - component: {fileID: 64561009327662215}
   m_Layer: 0
   m_Name: reviveJewel
   m_TagString: Untagged
@@ -4217,6 +4400,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1749466466}
   m_Mesh: {fileID: 4300000, guid: 0eb76cb0380c0f846869393b6230da7f, type: 3}
+--- !u!1 &1795164270
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1795164271}
+  m_Layer: 7
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 7422848464349959988, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1795164271
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1795164270}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.247, z: 0.673}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1625190787769043735}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1821863326 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6579131593434931416, guid: 3efb8dd09d1751c49a9c04820c01eefe, type: 3}
@@ -4652,6 +4866,19 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 43391835293887274, guid: 9998c838900d9e34eb4c6c564f2cc3d8, type: 2}
+--- !u!114 &64251633814818109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 772331128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1ac98c2e2e00164782c216817fbfc3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.ItemPickup
+  item: {fileID: 11400000, guid: 80d4715e314908a47802ca8a8eff8562, type: 2}
 --- !u!64 &64251634689418404
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4674,6 +4901,19 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 43391835293887274, guid: 9998c838900d9e34eb4c6c564f2cc3d8, type: 2}
+--- !u!114 &64251634689418405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439042016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1ac98c2e2e00164782c216817fbfc3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.ItemPickup
+  item: {fileID: 11400000, guid: c6060023038018544a072b9648eabb03, type: 2}
 --- !u!64 &64342792417136390
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4740,6 +4980,19 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 43219909844965038, guid: b11108ddd3d73824f9024437884ab84d, type: 2}
+--- !u!114 &64561009327662215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1749466466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1ac98c2e2e00164782c216817fbfc3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.ItemPickup
+  item: {fileID: 11400000, guid: cb088ed0261c25f448fe82c2c1ecdeaf, type: 2}
 --- !u!64 &64729073852106555
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5850,6 +6103,9 @@ GameObject:
   - component: {fileID: 7204328878978671603}
   - component: {fileID: 7204328878978671604}
   - component: {fileID: 7204328878978671605}
+  - component: {fileID: 7204328878978671607}
+  - component: {fileID: 7204328878978671606}
+  - component: {fileID: 7204328878978671608}
   m_Layer: 9
   m_Name: FemaleWizard
   m_TagString: Untagged
@@ -5902,7 +6158,7 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
@@ -6054,6 +6310,7 @@ GameObject:
   - component: {fileID: 1625190787765729609}
   - component: {fileID: 1625190787766761439}
   - component: {fileID: 1615552031641463953}
+  - component: {fileID: 1625190787769043736}
   m_Layer: 7
   m_Name: Chest
   m_TagString: Untagged
@@ -6075,8 +6332,28 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1625190787769058521}
+  - {fileID: 1795164271}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 52.941, z: 0}
+--- !u!114 &1625190787769043736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1625190787768799955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 670e4368a4a159d43b4b01a1b7875fa3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChestInteract
+  requiresKey: 1
+  opened: 0
+  pickupPrefab: {fileID: 64251634689418405}
+  possibleDrops:
+  - {fileID: 11400000, guid: c6060023038018544a072b9648eabb03, type: 2}
+  dropPoints:
+  - {fileID: 1795164271}
 --- !u!4 &1625190787769058521
 Transform:
   m_ObjectHideFlags: 0
@@ -6741,6 +7018,38 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 2c8fedd5-e377-4054-98b5-9997931f366f
     m_ActionName: 'Player/OnSpecialAbility[/Keyboard/c]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7204328878978671606}
+        m_TargetAssemblyTypeName: DungeonGame.PotionController, Assembly-CSharp
+        m_MethodName: OnHealthPotionUse
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: ee3053cf-90bc-4b33-81ef-f8d599e352b4
+    m_ActionName: 'Player/OnHealthUse[/Keyboard/1]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7204328878978671606}
+        m_TargetAssemblyTypeName: DungeonGame.PotionController, Assembly-CSharp
+        m_MethodName: OnManaPotionUse
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: b04a9adc-2a22-4a83-aa9b-5b5b3ed5d0cf
+    m_ActionName: 'Player/OnManaUse[/Keyboard/2]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -7533,6 +7842,7 @@ GameObject:
   - component: {fileID: 3343298713984336406}
   - component: {fileID: 3343298713985434604}
   - component: {fileID: 3350788366394567556}
+  - component: {fileID: 3350788366394567557}
   m_Layer: 7
   m_Name: Chest
   m_TagString: Untagged
@@ -7574,13 +7884,33 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 43862928417577270, guid: d487063872abfd245b894576be57e191, type: 2}
+--- !u!114 &3350788366394567557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3343298713987460356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 670e4368a4a159d43b4b01a1b7875fa3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.ChestInteract
+  requiresKey: 1
+  opened: 0
+  pickupPrefab: {fileID: 0}
+  possibleDrops: []
+  dropPoints:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!64 &3351218552196354420
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -9071,6 +9401,7 @@ GameObject:
   - component: {fileID: 5062823932190624648}
   - component: {fileID: 5062823932189958602}
   - component: {fileID: 5089450844289571492}
+  - component: {fileID: 5089450844289571493}
   m_Layer: 7
   m_Name: Chest
   m_TagString: Untagged
@@ -9092,6 +9423,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5062823932191956396}
+  - {fileID: 937177315}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 42.463, z: 0}
 --- !u!4 &5062823932191956396
@@ -9222,13 +9554,32 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 43655439950163236, guid: 1cb60c29f2577af429a5f69f5bacde1d, type: 2}
+--- !u!114 &5089450844289571493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5062823932191650984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 670e4368a4a159d43b4b01a1b7875fa3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.ChestInteract
+  requiresKey: 0
+  opened: 0
+  pickupPrefab: {fileID: 64251633814818109}
+  possibleDrops:
+  - {fileID: 11400000, guid: 80d4715e314908a47802ca8a8eff8562, type: 2}
+  dropPoints:
+  - {fileID: 937177315}
 --- !u!64 &5091106981170262740
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -10327,6 +10678,7 @@ GameObject:
   - component: {fileID: 7023048020421039551}
   - component: {fileID: 5085153038019338613}
   - component: {fileID: 2016623061}
+  - component: {fileID: 7023048020421039552}
   m_Layer: 0
   m_Name: ChestKey
   m_TagString: Untagged
@@ -10770,6 +11122,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6742710865831362720}
   m_Mesh: {fileID: 684466682968981513, guid: 04933c45a0a5dfe44bb714276bc692e0, type: 3}
+--- !u!114 &7023048020421039552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6742710865831362720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1ac98c2e2e00164782c216817fbfc3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.ItemPickup
+  item: {fileID: 11400000, guid: aed0977245f00cd4fa86dad84335d60f, type: 2}
 --- !u!1 &7024824504762036101
 GameObject:
   m_ObjectHideFlags: 0
@@ -10936,16 +11301,7 @@ MonoBehaviour:
   currentHP: 0
   currentMP: 0
   equippedWeapon: {fileID: 11400000, guid: bc9e0ce197761404794501d893eb5959, type: 2}
-  inventory:
-    healthPotions: 0
-    manaPotions: 0
-    keys: 0
-    reviveCrystals: 0
-    warriorSpellScrolls: 0
-    wizardThrowingKnives: 0
-    redCrystals: 0
-    weapons:
-    - {fileID: 11400000, guid: bc9e0ce197761404794501d893eb5959, type: 2}
+  inventory: {fileID: 0}
   isTaunting: 0
   berserkTimeRemaining: 0
   shieldValue: 0
@@ -11015,6 +11371,51 @@ MonoBehaviour:
   firingPoint: {fileID: 579031637}
   fireRate: 0.5
   intelligenceMultiplier: 0.5
+--- !u!114 &7204328878978671606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1586752478354526800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 389a60f6f38a0884887102def72761e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.PotionController
+  player: {fileID: 7204328878978671601}
+  inventory: {fileID: 7204328878978671607}
+  healthRestoreAmount: 50
+  manaRestoreAmount: 40
+--- !u!114 &7204328878978671607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1586752478354526800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06bff39de2ac508488cca745960fa658, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.PlayerInventory
+  weapons: []
+  healthPotions: 0
+  manaPotions: 0
+  keys: 0
+  reviveCrystals: 0
+--- !u!114 &7204328878978671608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1586752478354526800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8380e37e16b6b2049bd6011a1bf7c795, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.PlayerChestInteractor
 --- !u!4 &7223531003919523703
 Transform:
   m_ObjectHideFlags: 0
@@ -11790,16 +12191,7 @@ MonoBehaviour:
   currentHP: 0
   currentMP: 0
   equippedWeapon: {fileID: 11400000, guid: 2c1dc0b57223dda42beb7af3fe6e532d, type: 2}
-  inventory:
-    healthPotions: 0
-    manaPotions: 0
-    keys: 0
-    reviveCrystals: 0
-    warriorSpellScrolls: 0
-    wizardThrowingKnives: 0
-    redCrystals: 0
-    weapons:
-    - {fileID: 11400000, guid: 2c1dc0b57223dda42beb7af3fe6e532d, type: 2}
+  inventory: {fileID: 0}
   isTaunting: 0
   berserkTimeRemaining: 0
   shieldValue: 0
