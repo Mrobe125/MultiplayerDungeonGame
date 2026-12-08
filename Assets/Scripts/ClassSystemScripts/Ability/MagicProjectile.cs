@@ -2,22 +2,24 @@ using UnityEngine;
 
 namespace DungeonGame
 {
+    [RequireComponent(typeof(Collider))]
     public class MagicProjectile : MonoBehaviour
     {
         [Header("Impact & Visuals")]
         [SerializeField] private GameObject hitVfxPrefab;
-        [SerializeField] private bool destroyOnAnyNonCasterHit = true;
+        [SerializeField] private bool logDamageEvents = true;
 
         private int _damage;
         private DamageType _damageType;
         private Vector3 _direction = Vector3.forward;
-        private float _speed = 22f;
-        private LayerMask _hitLayers = ~0;
+        private float _speed = 24f;
+        private LayerMask _enemyLayerMask = ~0;
         private Transform _ownerRoot;
         private bool _initialized;
         private bool _consumed;
 
         public DamageType Type => _damageType;
+        public int Damage => _damage;
 
         public void Initialize(
             int damage,
@@ -25,14 +27,14 @@ namespace DungeonGame
             Vector3 direction,
             float speed,
             float lifeSeconds,
-            LayerMask hitLayers,
+            LayerMask enemyLayerMask,
             Transform ownerRoot)
         {
-            _damage = Mathf.Max(0, damage);
+            _damage = Mathf.Max(1, damage);
             _damageType = damageType;
             _direction = direction.sqrMagnitude > 0.0001f ? direction.normalized : transform.forward;
             _speed = Mathf.Max(0f, speed);
-            _hitLayers = hitLayers;
+            _enemyLayerMask = enemyLayerMask;
             _ownerRoot = ownerRoot;
             _initialized = true;
 
@@ -48,7 +50,7 @@ namespace DungeonGame
 
         private void OnTriggerEnter(Collider other)
         {
-            HandleHit(other.gameObject, other.ClosestPoint(transform.position), transform.up);
+            HandleHit(other.gameObject, other.ClosestPoint(transform.position), -_direction);
         }
 
         private void OnCollisionEnter(Collision collision)
@@ -66,34 +68,38 @@ namespace DungeonGame
             if (_ownerRoot != null && hitObj.transform.root == _ownerRoot)
                 return;
 
-            int layerMaskBit = 1 << hitObj.layer;
-            if ((_hitLayers.value & layerMaskBit) == 0)
+            int layerBit = 1 << hitObj.layer;
+            if ((_enemyLayerMask.value & layerBit) == 0)
                 return;
+
+            _consumed = true;
 
             IDamageable floatDamageable = hitObj.GetComponent<IDamageable>()
                 ?? hitObj.GetComponentInParent<IDamageable>();
             IDungeonDamageable intDamageable = hitObj.GetComponent<IDungeonDamageable>()
                 ?? hitObj.GetComponentInParent<IDungeonDamageable>();
 
-            bool dealtDamage = false;
             if (floatDamageable != null)
             {
                 floatDamageable.TakeDamage(_damage);
-                dealtDamage = true;
+                if (logDamageEvents)
+                    Debug.Log($"[{name}] Hit '{hitObj.name}' for {_damage} ({_damageType}) damage.", this);
             }
             else if (intDamageable != null)
             {
                 intDamageable.TakeDamage(_damage);
-                dealtDamage = true;
+                if (logDamageEvents)
+                    Debug.Log($"[{name}] Hit '{hitObj.name}' for {_damage} ({_damageType}) damage.", this);
+            }
+            else if (logDamageEvents)
+            {
+                Debug.LogWarning($"[{name}] Hit enemy '{hitObj.name}' on enemy layer, but no IDamageable/IDungeonDamageable found.", this);
             }
 
-            if (dealtDamage || destroyOnAnyNonCasterHit)
-            {
-                _consumed = true;
-                if (hitVfxPrefab != null)
-                    Instantiate(hitVfxPrefab, hitPoint, Quaternion.LookRotation(hitNormal));
-                Destroy(gameObject);
-            }
+            if (hitVfxPrefab != null)
+                Instantiate(hitVfxPrefab, hitPoint, Quaternion.LookRotation(hitNormal));
+
+            Destroy(gameObject);
         }
     }
 }

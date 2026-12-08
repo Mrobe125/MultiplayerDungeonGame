@@ -59,9 +59,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 174694, guid: b43bfa1513653534694fade06a14b8b2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7444685715029577577}
-    - targetCorrespondingSourceObject: {fileID: 174694, guid: b43bfa1513653534694fade06a14b8b2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1741103414765245770}
   m_SourcePrefab: {fileID: 100100000, guid: b43bfa1513653534694fade06a14b8b2, type: 3}
 --- !u!1 &6579131593434716978 stripped
 GameObject:
@@ -95,17 +92,3 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
---- !u!114 &1741103414765245770
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6579131593434716978}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc4e5149141f12949a79425c5062c493, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.MagicProjectile
-  hitVfxPrefab: {fileID: 2702352074649098961, guid: d9ed79713ac88604b856b2b8a81fb3a5, type: 3}
-  destroyOnAnyNonCasterHit: 1

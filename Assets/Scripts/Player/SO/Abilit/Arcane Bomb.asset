@@ -15,8 +15,8 @@ MonoBehaviour:
   displayName: Arcane Bomb
   requiredClass: 1
   effect: 5
-  manaCost: 5
+  manaCost: 85
   cooldownSeconds: 90
   durationSeconds: 3.5
-  powerMultiplier: 1
+  powerMultiplier: 2
   description: 

@@ -113,7 +113,7 @@ namespace DungeonGame
                 direction: aimDir,
                 speed: projectileSpeed,
                 lifeSeconds: projectileLifeSeconds,
-                hitLayers: projectileHitLayers,
+                enemyLayerMask: projectileHitLayers,
                 ownerRoot: transform.root
             );
         }
