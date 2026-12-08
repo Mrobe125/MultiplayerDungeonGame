@@ -19,11 +19,11 @@ namespace DungeonGame
             ChestInteract chest =
                 other.GetComponentInParent<ChestInteract>();
 
-            if (chest != null && !chest.IsOpened)
-            {
-                nearbyChest = chest;
-                Debug.Log("Press Interact to open chest.");
-            }
+            //if (chest != null && !chest.IsOpened)
+            //{
+            //    nearbyChest = chest;
+            //    Debug.Log("Press Interact to open chest.");
+            //}
         }
 
         private void OnTriggerExit(Collider other)

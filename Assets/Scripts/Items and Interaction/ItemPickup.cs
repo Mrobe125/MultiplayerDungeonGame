@@ -3,25 +3,23 @@ using UnityEngine;
 
 namespace DungeonGame
 {
+    [RequireComponent(typeof(Collider))]
     public class ItemPickup : MonoBehaviour
     {
-        [Header("Item")]
-        [SerializeField] private ItemDefinition item;
+        [Header("Item Data")]
+        [SerializeField] private ItemDefinition itemDefinition;
 
-        public void Initialize(ItemDefinition newItem)
-        {
-            item = newItem;
-        }
+        public ItemDefinition Item => itemDefinition;
 
         private void OnTriggerEnter(Collider other)
         {
             PlayerInventory inventory =
                 other.GetComponentInParent<PlayerInventory>();
 
-            if (inventory == null)
+            if (inventory == null || itemDefinition == null)
                 return;
 
-            if (inventory.TryAddItem(item))
+            if (inventory.TryAddItem(itemDefinition))
             {
                 Destroy(gameObject);
             }

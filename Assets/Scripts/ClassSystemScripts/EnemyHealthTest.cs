@@ -17,7 +17,7 @@ public class EnemyHealthTest : MonoBehaviour, IDamageable
         {
             Debug.Log($"[{name}] Defeated!", this);
             Die();
-            gameObject.SetActive(false);
+            
             
         }
     }

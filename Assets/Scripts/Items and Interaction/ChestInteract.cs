@@ -3,31 +3,46 @@ using UnityEngine;
 
 namespace DungeonGame
 {
-    public class ChestInteract : MonoBehaviour
+    public class ChestInteract : MonoBehaviour, IInteractable
     {
         [Header("Chest Settings")]
         [SerializeField] private bool requiresKey = true;
         [SerializeField] private bool opened;
 
-        [Header("Loot")]
-        [SerializeField] private ItemPickup pickupPrefab;
-        [SerializeField] private ItemDefinition[] possibleDrops;
+        [Header("Loot Prefabs")]
+        [SerializeField] private GameObject[] possibleItemPrefabs;
 
         [Header("Drop Points")]
         [SerializeField] private Transform[] dropPoints = new Transform[3];
-
-        public bool IsOpened => opened;
 
         public bool Interact(DungeonPlayer player)
         {
             if (opened || player == null)
                 return false;
 
-            PlayerInventory inventory =
-                player.GetComponent<PlayerInventory>();
+            PlayerInventory inventory = player.Inventory;
 
             if (inventory == null)
                 return false;
+
+            // Validate loot setup before consuming a key.
+            if (possibleItemPrefabs == null ||
+                possibleItemPrefabs.Length == 0 ||
+                dropPoints == null ||
+                dropPoints.Length == 0)
+            {
+                Debug.LogWarning("Chest loot is not configured.");
+                return false;
+            }
+
+            foreach (Transform point in dropPoints)
+            {
+                if (point == null)
+                {
+                    Debug.LogWarning("A chest drop point is missing.");
+                    return false;
+                }
+            }
 
             if (requiresKey && !inventory.TryUseKey())
             {
@@ -35,18 +50,10 @@ namespace DungeonGame
                 return false;
             }
 
-            if (pickupPrefab == null || possibleDrops == null ||
-                possibleDrops.Length == 0)
-            {
-                Debug.LogWarning("Chest has no loot configured.");
-                return false;
-            }
-
             opened = true;
-
             SpawnLoot();
 
-            Debug.Log($"{name} opened!");
+            Debug.Log("Chest opened!");
             return true;
         }
 
@@ -54,22 +61,19 @@ namespace DungeonGame
         {
             foreach (Transform point in dropPoints)
             {
-                if (point == null)
+                GameObject selectedPrefab =
+                    possibleItemPrefabs[
+                        Random.Range(0, possibleItemPrefabs.Length)
+                    ];
+
+                if (selectedPrefab == null)
                     continue;
 
-                ItemDefinition selectedItem =
-                    possibleDrops[Random.Range(0, possibleDrops.Length)];
-
-                if (selectedItem == null)
-                    continue;
-
-                ItemPickup pickup = Instantiate(
-                    pickupPrefab,
+                Instantiate(
+                    selectedPrefab,
                     point.position,
                     point.rotation
                 );
-
-                pickup.Initialize(selectedItem);
             }
         }
     }
