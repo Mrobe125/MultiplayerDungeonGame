@@ -1,18 +1,37 @@
 
+using DungeonGame;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class EnemyBase : MonoBehaviour, IDamageable
+public class EnemyBase : MonoBehaviour
 {
     public enum State { Idle, Patrol, Pursuit, Attack }
     public State currentState = State.Idle;
 
     [Header("Enemy Stats")]
-    public float maxHP = 100f;
-    public float hp = 100f;
+    /// <summary>
+    /// The maximum health of the enemy.
+    /// </summary>
+    //public float maxHP = 100f;
+    /// <summary>
+    /// The current health of the enemy.
+    /// </summary>
+    //public float hp = 100f;
+    /// <summary>
+    /// The attack damage of the enemy.
+    /// </summary>
     public float atk = 10f;
+    /// <summary>
+    /// The movement speed of the enemy.
+    /// </summary>
     public float speed = 3.5f;
+    /// <summary>
+    /// The range within which the enemy can attack.
+    /// </summary>
     public float attackRange = 2f;
+    /// <summary>
+    /// The cooldown period between attacks.
+    /// </summary>
     public float attackCooldown = 1.5f;
 
     [Header("Detection & Movement")]
@@ -266,11 +285,35 @@ public class EnemyBase : MonoBehaviour, IDamageable
             StartIdle();
     }
 
-    public void TakeDamage(float damage)
-    {
-        hp -= damage;
+    //public void TakeDamage(float damage)
+    //{
+    //    hp -= damage;
 
-        if (hp <= 0) Destroy(gameObject);
+    //    if (hp <= 0) Destroy(gameObject);
         
-    }
+    //}
+
+    //public void TakeDamage(float amount)
+    //{
+    //    hp -= amount;
+    //    Debug.Log($"[{name}] Hit! Took {amount} dmg. Remaining HP: {hp}/{maxHP}", this);
+
+    //    if (hp <= 0)
+    //    {
+    //        Debug.Log($"[{name}] Defeated!", this);
+    //        Die();
+
+
+    //    }
+    //}
+
+    //private void Die()
+    //{
+    //    EnemyDeathDrop drop = GetComponent<EnemyDeathDrop>();
+
+    //    if (drop != null)
+    //        drop.DropItem();
+
+    //    Destroy(gameObject);
+    //}
 }
