@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace DungeonGame
@@ -135,6 +136,7 @@ namespace DungeonGame
             Log($"Level up! Level {level}. {unspentStatPoints} stat points available.");
         }
 
+
         public bool EquipWeapon(WeaponDefinition weapon)
         {
             if (weapon == null || inventory == null)
@@ -146,10 +148,14 @@ namespace DungeonGame
                 return false;
             }
 
-            if (equippedWeapon != null)
-                inventory.AddWeapon(equippedWeapon);
+            if (!inventory.Weapons.Contains(weapon))
+            {
+                Log($"You do not own {weapon.displayName}.");
+                return false;
+            }
 
-            inventory.RemoveWeapon(weapon);
+            if (equippedWeapon == weapon)
+                return false;
 
             equippedWeapon = weapon;
 
@@ -163,10 +169,8 @@ namespace DungeonGame
 
         public void UnequipWeapon()
         {
-            if (equippedWeapon == null || inventory == null)
+            if (equippedWeapon == null)
                 return;
-
-            inventory.AddWeapon(equippedWeapon);
 
             Log($"Unequipped {equippedWeapon.displayName}.");
 
@@ -175,6 +179,7 @@ namespace DungeonGame
             currentHP = Mathf.Min(currentHP, MaxHP);
             currentMP = Mathf.Min(currentMP, MaxMP);
         }
+
 
         public void AddWeaponToInventory(WeaponDefinition weapon)
         {

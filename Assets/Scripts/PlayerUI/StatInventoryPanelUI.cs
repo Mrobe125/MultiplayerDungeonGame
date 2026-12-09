@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
@@ -52,6 +53,16 @@ namespace DungeonGame
         private WeaponAttack _weaponAttack;
         private WizardRangedAttack _wizardRangedAttack;
         private WizardAbilityBehavior _wizardAbilityBehavior;
+
+        [Header("Weapon Inventory List")]
+        [SerializeField] private Transform weaponListContent;
+        [SerializeField] private WeaponInventoryItemUI weaponEntryPrefab;
+
+        private readonly List<WeaponInventoryItemUI> weaponEntries =
+            new List<WeaponInventoryItemUI>();
+
+        private readonly List<WeaponDefinition> displayedWeapons =
+            new List<WeaponDefinition>();
 
         private float _refreshTimer;
         private bool _movementLockedByPanel;
@@ -181,6 +192,7 @@ namespace DungeonGame
 
             RefreshStatsPanel();
             RefreshWeaponPanel();
+            RefreshWeaponInventory();
         }
 
         private void RefreshStatsPanel()
@@ -274,6 +286,66 @@ namespace DungeonGame
             }
 
             return sb.ToString();
+        }
+
+        private void RefreshWeaponInventory()
+        {
+            if (player == null || player.Inventory == null ||
+                weaponListContent == null || weaponEntryPrefab == null)
+                return;
+
+            IReadOnlyList<WeaponDefinition> weapons = player.Inventory.Weapons;
+
+            // Check whether the displayed weapon list has changed.
+            bool rebuild = displayedWeapons.Count != weapons.Count;
+
+            if (!rebuild)
+            {
+                for (int i = 0; i < weapons.Count; i++)
+                {
+                    if (displayedWeapons[i] != weapons[i])
+                    {
+                        rebuild = true;
+                        break;
+                    }
+                }
+            }
+
+            // Rebuild the entries only when the inventory changes.
+            if (rebuild)
+            {
+                foreach (WeaponInventoryItemUI entry in weaponEntries)
+                {
+                    if (entry != null)
+                        Destroy(entry.gameObject);
+                }
+
+                weaponEntries.Clear();
+                displayedWeapons.Clear();
+
+                for (int i = 0; i < weapons.Count; i++)
+                {
+                    WeaponDefinition weapon = weapons[i];
+
+                    if (weapon == null)
+                        continue;
+
+                    WeaponInventoryItemUI entry =
+                        Instantiate(weaponEntryPrefab, weaponListContent);
+
+                    entry.Setup(player, weapon);
+
+                    weaponEntries.Add(entry);
+                    displayedWeapons.Add(weapon);
+                }
+            }
+
+            // Update button states and displayed information.
+            foreach (WeaponInventoryItemUI entry in weaponEntries)
+            {
+                if (entry != null)
+                    entry.RefreshUI();
+            }
         }
 
         private void SpendStat(StatType stat)
