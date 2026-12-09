@@ -13,56 +13,63 @@ namespace DungeonGame
 
         public string GetInteractionPrompt(DungeonPlayer player)
         {
-            if (itemDefinition == null)
+            if (itemDefinition == null || player == null)
                 return "";
 
-            return "Collect Item";
+            switch (itemDefinition.itemType)
+            {
+                case InventoryItemType.WarriorWeapon:
+                case InventoryItemType.WizardWeapon:
+                    return "Swap Weapon";
+
+                default:
+                    return "Collect Item";
+            }
         }
 
         public bool Interact(DungeonPlayer player)
         {
-            Debug.Log($"Attempting to collect item: {gameObject.name}");
-
-            // Check player.
-            if (player == null)
-            {
-                Debug.LogError("Pickup failed: DungeonPlayer is missing.");
+            if (player == null || itemDefinition == null)
                 return false;
+
+            bool successful;
+
+            switch (itemDefinition.itemType)
+            {
+                case InventoryItemType.WarriorWeapon:
+                case InventoryItemType.WizardWeapon:
+
+                    if (itemDefinition.weapon == null)
+                    {
+                        Debug.LogError(
+                            $"{itemDefinition.itemName} has no WeaponDefinition.",
+                            this
+                        );
+
+                        return false;
+                    }
+
+                    // Swap the player's currently equipped weapon.
+                    successful = player.EquipWeapon(itemDefinition.weapon);
+
+                    break;
+
+                default:
+
+                    if (player.Inventory == null)
+                        return false;
+
+                    successful = player.Inventory.TryAddItem(itemDefinition);
+
+                    break;
             }
 
-            // Check item definition.
-            if (itemDefinition == null)
-            {
-                Debug.LogError("Pickup failed: ItemDefinition is missing.", this);
+            if (!successful)
                 return false;
-            }
 
-            // Get inventory.
-            PlayerInventory inventory = player.Inventory;
+            Debug.Log($"Successfully interacted with {itemDefinition.itemName}!");
 
-            if (inventory == null)
-            {
-                Debug.LogError("Pickup failed: PlayerInventory is missing.");
-                return false;
-            }
-
-            Debug.Log($"Adding {itemDefinition.itemName} to inventory.");
-
-            // Attempt to add item.
-            if (!inventory.TryAddItem(itemDefinition))
-            {
-                Debug.LogWarning(
-                    $"Could not collect {itemDefinition.itemName}."
-                );
-
-                return false;
-            }
-
-            Debug.Log($"Successfully collected {itemDefinition.itemName}!");
-
-            // Remove pickup from world.
-            Destroy(gameObject);
-
+            // Do not destroy the pickup.
             return true;
         }
     }

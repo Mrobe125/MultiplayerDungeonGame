@@ -1,16 +1,10 @@
 
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace DungeonGame
 {
     public class PlayerInventory : MonoBehaviour
     {
-        [Header("Weapons")]
-        [SerializeField]
-        private List<WeaponDefinition> weapons =
-            new List<WeaponDefinition>();
-
         [Header("Consumables")]
         [SerializeField, Min(0)] private int healthPotions;
         [SerializeField, Min(0)] private int manaPotions;
@@ -18,8 +12,6 @@ namespace DungeonGame
         [SerializeField, Min(0)] private int reviveCrystals;
 
         private DungeonPlayer player;
-
-        public IReadOnlyList<WeaponDefinition> Weapons => weapons;
 
         public int HealthPotions => healthPotions;
         public int ManaPotions => manaPotions;
@@ -40,41 +32,16 @@ namespace DungeonGame
             }
 
             if (player == null)
-            {
                 player = GetComponent<DungeonPlayer>();
 
-                if (player == null)
-                {
-                    Debug.LogError("Inventory: DungeonPlayer component not found.");
-                    return false;
-                }
+            if (player == null)
+            {
+                Debug.LogError("Inventory: DungeonPlayer component not found.");
+                return false;
             }
 
             switch (item.itemType)
             {
-                case InventoryItemType.WarriorWeapon:
-                case InventoryItemType.WizardWeapon:
-
-                    if (item.weapon == null)
-                    {
-                        Debug.LogError($"Inventory: {item.itemName} has no WeaponDefinition.");
-                        return false;
-                    }
-
-                    if (item.weapon.requiredClass != player.Class)
-                    {
-                        Debug.LogWarning(
-                            $"Cannot collect {item.itemName}. " +
-                            $"Required class: {item.weapon.requiredClass}. " +
-                            $"Player class: {player.Class}."
-                        );
-
-                        return false;
-                    }
-
-                    AddWeapon(item.weapon);
-                    break;
-
                 case InventoryItemType.HealthPotion:
                     healthPotions += item.amount;
                     break;
@@ -91,6 +58,13 @@ namespace DungeonGame
                     reviveCrystals += item.amount;
                     break;
 
+                case InventoryItemType.WarriorWeapon:
+                case InventoryItemType.WizardWeapon:
+                    Debug.LogWarning(
+                        "Weapons must be equipped through a weapon pickup, not added to inventory."
+                    );
+                    return false;
+
                 default:
                     Debug.LogError($"Unknown item type: {item.itemType}");
                     return false;
@@ -101,22 +75,10 @@ namespace DungeonGame
                 $"HP Potions: {healthPotions} | " +
                 $"MP Potions: {manaPotions} | " +
                 $"Keys: {keys} | " +
-                $"Revive Crystals: {reviveCrystals} | " +
-                $"Weapons: {weapons.Count}"
+                $"Revive Crystals: {reviveCrystals}"
             );
 
             return true;
-        }
-
-        public void AddWeapon(WeaponDefinition weapon)
-        {
-            if (weapon != null && !weapons.Contains(weapon))
-                weapons.Add(weapon);
-        }
-
-        public bool RemoveWeapon(WeaponDefinition weapon)
-        {
-            return weapon != null && weapons.Remove(weapon);
         }
 
         public bool TryUseHealthPotion()

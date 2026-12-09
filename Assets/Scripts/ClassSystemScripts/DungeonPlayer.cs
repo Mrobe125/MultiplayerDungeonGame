@@ -330,12 +330,12 @@ namespace DungeonGame
         }
 
         // =====================================================
-        // WEAPONS
+        // WEAPON EQUIPMENT
         // =====================================================
 
         public bool EquipWeapon(WeaponDefinition weapon)
         {
-            if (IsDead || weapon == null || inventory == null)
+            if (IsDead || weapon == null)
                 return false;
 
             if (weapon.requiredClass != Class)
@@ -344,24 +344,30 @@ namespace DungeonGame
                     $"Cannot equip {weapon.displayName}: " +
                     $"class requirement is {weapon.requiredClass}."
                 );
-                return false;
-            }
 
-            if (!inventory.Weapons.Contains(weapon))
-            {
-                Log($"You do not own {weapon.displayName}.");
                 return false;
             }
 
             if (equippedWeapon == weapon)
+            {
+                Log($"{weapon.displayName} is already equipped.");
                 return false;
+            }
 
+            WeaponDefinition previousWeapon = equippedWeapon;
+
+            // Replace the currently equipped weapon.
             equippedWeapon = weapon;
 
             currentHP = Mathf.Min(currentHP, MaxHP);
             currentMP = Mathf.Min(currentMP, MaxMP);
 
-            Log($"Equipped {weapon.displayName}.");
+            Log(
+                previousWeapon != null
+                    ? $"Swapped {previousWeapon.displayName} for {weapon.displayName}."
+                    : $"Equipped {weapon.displayName}."
+            );
+
             return true;
         }
 
@@ -376,12 +382,6 @@ namespace DungeonGame
 
             currentHP = Mathf.Min(currentHP, MaxHP);
             currentMP = Mathf.Min(currentMP, MaxMP);
-        }
-
-        public void AddWeaponToInventory(WeaponDefinition weapon)
-        {
-            if (inventory != null)
-                inventory.AddWeapon(weapon);
         }
 
         // =====================================================
