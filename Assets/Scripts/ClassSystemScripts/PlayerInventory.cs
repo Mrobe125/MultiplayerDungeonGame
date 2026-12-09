@@ -33,8 +33,22 @@ namespace DungeonGame
 
         public bool TryAddItem(ItemDefinition item)
         {
-            if (item == null || player == null)
+            if (item == null)
+            {
+                Debug.LogError("Inventory: ItemDefinition is null.");
                 return false;
+            }
+
+            if (player == null)
+            {
+                player = GetComponent<DungeonPlayer>();
+
+                if (player == null)
+                {
+                    Debug.LogError("Inventory: DungeonPlayer component not found.");
+                    return false;
+                }
+            }
 
             switch (item.itemType)
             {
@@ -42,11 +56,19 @@ namespace DungeonGame
                 case InventoryItemType.WizardWeapon:
 
                     if (item.weapon == null)
+                    {
+                        Debug.LogError($"Inventory: {item.itemName} has no WeaponDefinition.");
                         return false;
+                    }
 
                     if (item.weapon.requiredClass != player.Class)
                     {
-                        Debug.Log("This weapon belongs to another class.");
+                        Debug.LogWarning(
+                            $"Cannot collect {item.itemName}. " +
+                            $"Required class: {item.weapon.requiredClass}. " +
+                            $"Player class: {player.Class}."
+                        );
+
                         return false;
                     }
 
@@ -70,10 +92,19 @@ namespace DungeonGame
                     break;
 
                 default:
+                    Debug.LogError($"Unknown item type: {item.itemType}");
                     return false;
             }
 
-            Debug.Log($"Picked up {item.itemName}.");
+            Debug.Log(
+                $"Inventory updated: {item.itemName} | " +
+                $"HP Potions: {healthPotions} | " +
+                $"MP Potions: {manaPotions} | " +
+                $"Keys: {keys} | " +
+                $"Revive Crystals: {reviveCrystals} | " +
+                $"Weapons: {weapons.Count}"
+            );
+
             return true;
         }
 

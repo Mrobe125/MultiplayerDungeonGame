@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8841208505597783359}
   - component: {fileID: 8967259847126973070}
   - component: {fileID: 7798152362757077612}
-  m_Layer: 7
+  m_Layer: 12
   m_Name: ChestKey
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107,7 +107,7 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5

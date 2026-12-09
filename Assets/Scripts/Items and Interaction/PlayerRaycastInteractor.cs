@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 namespace DungeonGame
 {
@@ -9,10 +10,13 @@ namespace DungeonGame
         [Header("References")]
         [SerializeField] private DungeonPlayer player;
         [SerializeField] private Camera playerCamera;
+        [SerializeField] private TMP_Text interactionPrompt;
 
         [Header("Raycast Settings")]
         [SerializeField] private float interactDistance = 3f;
         [SerializeField] private LayerMask interactableLayers;
+
+        private IInteractable currentInteractable;
 
         private void Awake()
         {
@@ -21,21 +25,24 @@ namespace DungeonGame
 
             if (playerCamera == null)
                 playerCamera = Camera.main;
+
+            UpdatePrompt("");
         }
 
-        // Connect this method to the Interact Input Action.
-        public void OnInteract(InputAction.CallbackContext context)
+        private void Update()
         {
-            if (!context.performed)
-                return;
-
-            TryInteract();
+            CheckForInteractable();
         }
 
-        private void TryInteract()
+        private void CheckForInteractable()
         {
+            currentInteractable = null;
+
             if (playerCamera == null || player == null)
+            {
+                UpdatePrompt("");
                 return;
+            }
 
             Ray ray = new Ray(
                 playerCamera.transform.position,
@@ -49,6 +56,7 @@ namespace DungeonGame
                 interactableLayers,
                 QueryTriggerInteraction.Ignore))
             {
+                UpdatePrompt("");
                 return;
             }
 
@@ -59,10 +67,59 @@ namespace DungeonGame
             {
                 if (component is IInteractable interactable)
                 {
-                    interactable.Interact(player);
+                    currentInteractable = interactable;
+
+                    UpdatePrompt(
+                        interactable.GetInteractionPrompt(player)
+                    );
+
                     return;
                 }
             }
+
+            UpdatePrompt("");
+        }
+
+        // Connect to the Interact Input Action.
+        public void OnInteract(InputAction.CallbackContext context)
+        {
+            Debug.Log($"Interact event received: {context.phase}");
+
+            if (!context.performed)
+                return;
+
+            Debug.Log("Interact button performed!");
+
+            if (currentInteractable == null)
+            {
+                Debug.LogWarning("No interactable object detected!");
+                return;
+            }
+
+            Debug.Log($"Interacting with: {currentInteractable}");
+
+            bool success = currentInteractable.Interact(player);
+
+            Debug.Log($"Interaction result: {success}");
+
+            CheckForInteractable();
+        }
+
+        private void UpdatePrompt(string message)
+        {
+            if (interactionPrompt != null)
+            {
+                interactionPrompt.text = message;
+                interactionPrompt.gameObject.SetActive(
+                    !string.IsNullOrEmpty(message)
+                );
+            }
+        }
+
+        private void OnDisable()
+        {
+            currentInteractable = null;
+            UpdatePrompt("");
         }
 
         private void OnDrawGizmosSelected()
@@ -75,6 +132,7 @@ namespace DungeonGame
                 return;
 
             Gizmos.color = Color.yellow;
+
             Gizmos.DrawRay(
                 cam.transform.position,
                 cam.transform.forward * interactDistance

@@ -15,6 +15,16 @@ namespace DungeonGame
         [Header("Drop Points")]
         [SerializeField] private Transform[] dropPoints = new Transform[3];
 
+        public bool IsOpened => opened;
+
+        public string GetInteractionPrompt(DungeonPlayer player)
+        {
+            if (opened)
+                return "";
+
+            return "Open Chest";
+        }
+
         public bool Interact(DungeonPlayer player)
         {
             if (opened || player == null)
@@ -25,7 +35,7 @@ namespace DungeonGame
             if (inventory == null)
                 return false;
 
-            // Validate loot setup before consuming a key.
+            // Check loot configuration.
             if (possibleItemPrefabs == null ||
                 possibleItemPrefabs.Length == 0 ||
                 dropPoints == null ||
@@ -44,6 +54,7 @@ namespace DungeonGame
                 }
             }
 
+            // Check for a key if required.
             if (requiresKey && !inventory.TryUseKey())
             {
                 Debug.Log("You need a key to open this chest.");
@@ -51,9 +62,11 @@ namespace DungeonGame
             }
 
             opened = true;
+
             SpawnLoot();
 
             Debug.Log("Chest opened!");
+
             return true;
         }
 
