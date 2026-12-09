@@ -11,16 +11,33 @@ public class DungeonRoom : MonoBehaviour
 {
     [Header("Room Settings")]
     public DungeonRoomType roomType = DungeonRoomType.Normal;
-
-    [Tooltip("Room dimensions measured in grid cells.")]
     public Vector2Int gridSize = Vector2Int.one;
 
     [Header("Door Connections")]
     public DungeonDoor[] doors;
 
     [Header("Overlap Detection")]
-    [Tooltip("BoxCollider covering the room's occupied floor area.")]
     public BoxCollider footprint;
+
+    [Header("Room Contents")]
+    public Transform enemySpawnPoint;
+    public Transform[] patrolPoints;
+    public GameObject[] enemyTypes;
+    public int maxEnemySpawn;
+
+    public void SpawnEnemiesInRoom()
+    {
+        int enemiesToSpawn = Random.Range(0, maxEnemySpawn + 1);
+
+        if (enemiesToSpawn == 0) return;
+
+        for (int i = 0; i < enemiesToSpawn; i++)
+        {
+            GameObject newEnemy = Instantiate(enemyTypes[Random.Range(0, enemyTypes.Length)], enemySpawnPoint.position, Quaternion.identity, null);
+            newEnemy.GetComponent<EnemyBase>().patrolPoints = patrolPoints;
+            newEnemy.transform.position = enemySpawnPoint.position;
+        }
+    }
 
     public void ResetDoors()
     {

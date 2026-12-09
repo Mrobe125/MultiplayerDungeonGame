@@ -37,10 +37,15 @@ public class DungeonGenerator : MonoBehaviour
             if (placedRooms.Count >= minRooms && TryPlaceAtAvailableDoor(endRoomPrefab))
             {
                 UpdateDoorWalls();
-                return;
+                break;
             }
 
             if (placedRooms.Count >= maxRooms - 1 || !TryPlaceRandomNormalRoom()) break;
+        }
+
+        foreach (DungeonRoom room in placedRooms)
+        {
+            room.SpawnEnemiesInRoom();
         }
 
         if (placedRooms.Count < maxRooms && placedRooms.Count >= minRooms && TryPlaceAtAvailableDoor(endRoomPrefab))
