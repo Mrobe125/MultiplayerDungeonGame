@@ -1,3 +1,4 @@
+
 using System.Text;
 using TMPro;
 using UnityEngine;
@@ -7,8 +8,9 @@ namespace DungeonGame
 {
     public class PlayerHudUI : MonoBehaviour
     {
-        [Header("Player Reference")]
+        [Header("Player References")]
         [SerializeField] private DungeonPlayer player;
+        [SerializeField] private PlayerInventory inventory;
 
         [Header("HP & MP (Top-Left)")]
         [SerializeField] private Slider hpSlider;
@@ -16,28 +18,27 @@ namespace DungeonGame
         [SerializeField] private Slider mpSlider;
         [SerializeField] private TMP_Text mpText;
 
-        [Header("Potions (Bottom-Left: 1 & 2)")]
+        [Header("Consumables (Bottom-Left)")]
         [SerializeField] private Image healthPotionIcon;
         [SerializeField] private TMP_Text healthPotionCountText;
-        [SerializeField] private int healthPotionCount = 1;
 
         [SerializeField] private Image manaPotionIcon;
         [SerializeField] private TMP_Text manaPotionCountText;
-        [SerializeField] private int manaPotionCount = 2;
 
-        [Header("Abilities (Bottom-Left: Z, X, C)")]
+        [SerializeField] private Image reviveJewelIcon;
+        [SerializeField] private TMP_Text reviveJewelCountText;
+
+        [Header("Abilities (Z, X, C)")]
         [SerializeField] private Image abilityZIcon;
-        [SerializeField] private TMP_Text abilityZCooldownText;
-
         [SerializeField] private Image abilityXIcon;
-        [SerializeField] private TMP_Text abilityXCooldownText;
-
         [SerializeField] private Image abilityCIcon;
-        [SerializeField] private TMP_Text abilityCCooldownText;
 
         [Header("Cooldown Alpha")]
-        [SerializeField, Range(0f, 1f)] private float cooldownAlpha = 0.35f;
-        [SerializeField, Range(0f, 1f)] private float readyAlpha = 1f;
+        [SerializeField, Range(0f, 1f)]
+        private float cooldownAlpha = 0.35f;
+
+        [SerializeField, Range(0f, 1f)]
+        private float readyAlpha = 1f;
 
         [Header("Weapon (Bottom-Right)")]
         [SerializeField] private Image weaponIcon;
@@ -47,7 +48,7 @@ namespace DungeonGame
         [Header("Refresh")]
         [SerializeField] private float refreshInterval = 0.05f;
 
-        private float _refreshTimer;
+        private float refreshTimer;
 
         private void Awake()
         {
@@ -56,6 +57,9 @@ namespace DungeonGame
 
             if (player == null)
                 player = FindFirstObjectByType<DungeonPlayer>();
+
+            if (inventory == null && player != null)
+                inventory = player.GetComponent<PlayerInventory>();
         }
 
         private void OnEnable()
@@ -74,28 +78,13 @@ namespace DungeonGame
 
         private void Update()
         {
-            _refreshTimer += Time.deltaTime;
-            if (_refreshTimer >= refreshInterval)
+            refreshTimer += Time.deltaTime;
+
+            if (refreshTimer >= Mathf.Max(0.01f, refreshInterval))
             {
-                _refreshTimer = 0f;
+                refreshTimer = 0f;
                 RefreshAll();
             }
-            else
-            {
-                RefreshCooldownsOnly();
-            }
-        }
-
-        public void SetHealthPotionCount(int count)
-        {
-            healthPotionCount = Mathf.Max(0, count);
-            RefreshPotions();
-        }
-
-        public void SetManaPotionCount(int count)
-        {
-            manaPotionCount = Mathf.Max(0, count);
-            RefreshPotions();
         }
 
         public void RefreshAll()
@@ -103,23 +92,22 @@ namespace DungeonGame
             if (player == null) return;
 
             RefreshVitals();
-            RefreshPotions();
+            RefreshConsumables();
             RefreshAbilities();
             RefreshWeapon();
         }
 
         private void RefreshVitals()
         {
-            if (player == null) return;
-
             int hp = player.CurrentHP;
             int maxHp = Mathf.Max(1, player.MaxHP);
+
             int mp = player.CurrentMP;
             int maxMp = Mathf.Max(0, player.MaxMP);
 
             if (hpSlider != null)
             {
-                hpSlider.minValue = 0f;
+                hpSlider.minValue = 0;
                 hpSlider.maxValue = maxHp;
                 hpSlider.value = Mathf.Clamp(hp, 0, maxHp);
             }
@@ -129,8 +117,8 @@ namespace DungeonGame
 
             if (mpSlider != null)
             {
-                mpSlider.minValue = 0f;
-                mpSlider.maxValue = maxMp;
+                mpSlider.minValue = 0;
+                mpSlider.maxValue = Mathf.Max(1, maxMp);
                 mpSlider.value = Mathf.Clamp(mp, 0, maxMp);
             }
 
@@ -138,21 +126,41 @@ namespace DungeonGame
                 mpText.text = $"{mp}/{maxMp}";
         }
 
-        private void RefreshPotions()
+        private void RefreshConsumables()
         {
-            if (healthPotionCountText != null)
-                healthPotionCountText.text = healthPotionCount.ToString();
+            if (inventory == null && player != null)
+                inventory = player.GetComponent<PlayerInventory>();
 
+            if (inventory == null) return;
+
+            // Health Potions
+            if (healthPotionCountText != null)
+                healthPotionCountText.text =
+                    inventory.HealthPotions.ToString();
+
+            // Mana Potions
             if (manaPotionCountText != null)
-                manaPotionCountText.text = manaPotionCount.ToString();
+                manaPotionCountText.text =
+                    inventory.ManaPotions.ToString();
+
+            // Revive Jewels / Crystals
+            if (reviveJewelCountText != null)
+                reviveJewelCountText.text =
+                    inventory.ReviveCrystals.ToString();
         }
 
         private void RefreshAbilities()
         {
-            AbilityDefinition main0 = (player.MainAbilities != null && player.MainAbilities.Count > 0)
-                ? player.MainAbilities[0] : null;
-            AbilityDefinition main1 = (player.MainAbilities != null && player.MainAbilities.Count > 1)
-                ? player.MainAbilities[1] : null;
+            AbilityDefinition main0 =
+                player.MainAbilities != null &&
+                player.MainAbilities.Count > 0
+                    ? player.MainAbilities[0] : null;
+
+            AbilityDefinition main1 =
+                player.MainAbilities != null &&
+                player.MainAbilities.Count > 1
+                    ? player.MainAbilities[1] : null;
+
             AbilityDefinition special = player.SpecialAbility;
 
             UpdateAbilitySlotIcon(abilityZIcon, main0);
@@ -166,51 +174,66 @@ namespace DungeonGame
         {
             if (player == null) return;
 
-            AbilityDefinition main0 = (player.MainAbilities != null && player.MainAbilities.Count > 0)
-                ? player.MainAbilities[0] : null;
-            AbilityDefinition main1 = (player.MainAbilities != null && player.MainAbilities.Count > 1)
-                ? player.MainAbilities[1] : null;
+            AbilityDefinition main0 =
+                player.MainAbilities != null &&
+                player.MainAbilities.Count > 0
+                    ? player.MainAbilities[0] : null;
+
+            AbilityDefinition main1 =
+                player.MainAbilities != null &&
+                player.MainAbilities.Count > 1
+                    ? player.MainAbilities[1] : null;
+
             AbilityDefinition special = player.SpecialAbility;
 
-            UpdateCooldownVisual(0, main0, abilityZIcon, abilityZCooldownText);
-            UpdateCooldownVisual(1, main1, abilityXIcon, abilityXCooldownText);
-            UpdateCooldownVisual(2, special, abilityCIcon, abilityCCooldownText);
+            UpdateCooldownVisual(0, main0, abilityZIcon);
+            UpdateCooldownVisual(1, main1, abilityXIcon);
+            UpdateCooldownVisual(2, special, abilityCIcon);
         }
 
-        private void UpdateAbilitySlotIcon(Image iconImage, AbilityDefinition ability)
+        private void UpdateAbilitySlotIcon(
+            Image iconImage,
+            AbilityDefinition ability)
         {
             if (iconImage == null) return;
+
             iconImage.enabled = ability != null;
         }
 
-        private void UpdateCooldownVisual(int slot, AbilityDefinition ability, Image iconImage, TMP_Text cdText)
+        private void UpdateCooldownVisual(
+            int slot,
+            AbilityDefinition ability,
+            Image iconImage)
         {
+            if (iconImage == null) return;
+
             float remaining = player.GetCooldownRemaining(slot);
-            float total = ability != null ? Mathf.Max(0.01f, ability.cooldownSeconds) : 1f;
+
+            float total = ability != null
+                ? Mathf.Max(0.01f, ability.cooldownSeconds)
+                : 1f;
+
             bool onCooldown = remaining > 0.01f;
 
-            if (iconImage != null)
+            Color color = iconImage.color;
+
+            if (onCooldown)
             {
-                Color c = iconImage.color;
-                if (onCooldown)
-                {
-                    // Interpolates from cooldownAlpha toward readyAlpha as cooldown finishes
-                    float progress = 1f - Mathf.Clamp01(remaining / total);
-                    c.a = Mathf.Lerp(cooldownAlpha, readyAlpha, progress);
-                }
-                else
-                {
-                    c.a = readyAlpha;
-                }
-                iconImage.color = c;
+                float progress =
+                    1f - Mathf.Clamp01(remaining / total);
+
+                color.a = Mathf.Lerp(
+                    cooldownAlpha,
+                    readyAlpha,
+                    progress
+                );
+            }
+            else
+            {
+                color.a = readyAlpha;
             }
 
-            if (cdText != null)
-            {
-                cdText.enabled = onCooldown;
-                if (onCooldown)
-                    cdText.text = remaining >= 1f ? $"{remaining:0}" : $"{remaining:0.0}";
-            }
+            iconImage.color = color;
         }
 
         private void RefreshWeapon()
@@ -220,14 +243,15 @@ namespace DungeonGame
             if (weaponIcon != null)
             {
                 Sprite sprite = ExtractWeaponSprite(weapon);
+
                 weaponIcon.sprite = sprite;
-                weaponIcon.enabled = sprite != null || !hideWeaponIconWhenNone;
+
+                weaponIcon.enabled =
+                    sprite != null || !hideWeaponIconWhenNone;
             }
 
             if (weaponDamageText != null)
-            {
                 weaponDamageText.text = FormatWeaponDamage(weapon);
-            }
         }
 
         private Sprite ExtractWeaponSprite(WeaponDefinition weapon)
@@ -235,11 +259,15 @@ namespace DungeonGame
             if (weapon == null || weapon.weaponPrefab == null)
                 return null;
 
-            SpriteRenderer sr = weapon.weaponPrefab.GetComponentInChildren<SpriteRenderer>();
+            SpriteRenderer sr =
+                weapon.weaponPrefab.GetComponentInChildren<SpriteRenderer>();
+
             if (sr != null && sr.sprite != null)
                 return sr.sprite;
 
-            Image uiImg = weapon.weaponPrefab.GetComponentInChildren<Image>();
+            Image uiImg =
+                weapon.weaponPrefab.GetComponentInChildren<Image>();
+
             if (uiImg != null && uiImg.sprite != null)
                 return uiImg.sprite;
 
@@ -255,9 +283,11 @@ namespace DungeonGame
                 return $"{weapon.displayName}\nDMG: None";
 
             StringBuilder sb = new StringBuilder();
+
             for (int i = 0; i < weapon.damage.Length; i++)
             {
                 DamageRange dmg = weapon.damage[i];
+
                 int min = Mathf.Max(0, dmg.minimum);
                 int max = Mathf.Max(min, dmg.maximum);
 
@@ -270,7 +300,7 @@ namespace DungeonGame
             return sb.ToString();
         }
 
-        private void HandleCombatLog(string _)
+        private void HandleCombatLog(string message)
         {
             if (isActiveAndEnabled)
                 RefreshAll();
