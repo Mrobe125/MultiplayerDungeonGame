@@ -343,13 +343,19 @@ namespace DungeonGame
                 return false;
             }
 
-            if (photonView != null && PhotonNetwork.IsConnected && !photonView.IsMine)
+            if (photonView != null && PhotonNetwork.InRoom && !photonView.IsMine)
                 return false;
 
-            if (fallenPlayer == null || fallenPlayer == this || !fallenPlayer.IsDead || inventory == null)
+            if (fallenPlayer == null || fallenPlayer == this)
                 return false;
 
-            if (!inventory.TryUseReviveCrystal())
+            if (!fallenPlayer.IsDead)
+            {
+                Log("Target player is not downed.");
+                return false;
+            }
+
+            if (inventory == null || !inventory.TryUseReviveCrystal())
             {
                 Log("No Revive Crystals remaining.");
                 return false;
@@ -358,22 +364,40 @@ namespace DungeonGame
             int revivedHp = fallenPlayer.MaxHP;
             int revivedMp = fallenPlayer.MaxMP;
 
-            if (PhotonNetwork.IsConnected && fallenPlayer.photonView != null)
+            if (PhotonNetwork.InRoom)
             {
-                fallenPlayer.photonView.RPC(
+                PhotonView targetView = fallenPlayer.photonView;
+
+                if (targetView == null || targetView.ViewID == 0)
+                {
+                    Log("Revive failed: Target PhotonView is invalid.");
+                    return false;
+                }
+
+                Debug.Log(
+                    $"Sending revive RPC to {fallenPlayer.name}. " +
+                    $"ViewID: {targetView.ViewID}, HP: {revivedHp}, MP: {revivedMp}"
+                );
+
+                targetView.RPC(
                     nameof(RpcApplyRevive),
-                    RpcTarget.AllBuffered,
-                    photonView != null ? photonView.ViewID : -1,
+                    RpcTarget.All,
+                    photonView.ViewID,
                     revivedHp,
                     revivedMp
                 );
             }
             else
             {
-                fallenPlayer.ApplyReviveInternal(name, revivedHp, revivedMp);
+                fallenPlayer.ApplyReviveInternal(
+                    name,
+                    revivedHp,
+                    revivedMp
+                );
             }
 
-            Log($"Revived {fallenPlayer.name} to full HP and MP with a Revive Crystal.");
+            Log($"Revive request sent for {fallenPlayer.name}.");
+
             return true;
         }
 
@@ -387,26 +411,58 @@ namespace DungeonGame
         }
 
         [PunRPC]
-        private void RpcApplyRevive(int rescuerViewId, int revivedHp, int revivedMp)
+        private void RpcApplyRevive(
+            int rescuerViewId,
+            int revivedHp,
+            int revivedMp)
         {
             string rescuerName = "a teammate";
+
             PhotonView rescuerView = PhotonView.Find(rescuerViewId);
+
             if (rescuerView != null)
                 rescuerName = rescuerView.name;
 
-            ApplyReviveInternal(rescuerName, revivedHp, revivedMp);
+            Debug.Log(
+                $"[{name}] Received Revive RPC! " +
+                $"HP: {revivedHp}, MP: {revivedMp}"
+            );
+
+            ApplyReviveInternal(
+                rescuerName,
+                revivedHp,
+                revivedMp
+            );
+
+            Debug.Log(
+                $"[{name}] Revive RPC completed. " +
+                $"Current HP: {currentHP}/{MaxHP}, " +
+                $"Current MP: {currentMP}/{MaxMP}"
+            );
         }
 
-        private void ApplyReviveInternal(string rescuerName, int revivedHp, int revivedMp)
+        private void ApplyReviveInternal(
+            string rescuerName,
+            int revivedHp,
+            int revivedMp)
         {
+            Debug.Log($"[{name}] Applying revive...");
+
             currentHP = Mathf.Clamp(revivedHp, 1, MaxHP);
             currentMP = Mathf.Clamp(revivedMp, 0, MaxMP);
+
             berserkTimeRemaining = 0f;
             isTaunting = false;
             shieldValue = 0f;
 
             SyncDeathState(force: true);
-            Log($"Revived by {rescuerName} to full vitals! HP {currentHP}/{MaxHP}, MP {currentMP}/{MaxMP}.");
+
+            Debug.Log(
+                $"[{name}] Successfully revived by {rescuerName}. " +
+                $"HP: {currentHP}/{MaxHP}, MP: {currentMP}/{MaxMP}"
+            );
+
+            Log($"Revived by {rescuerName}!");
         }
 
         private void SyncDeathState(bool force)

@@ -16639,7 +16639,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7591780077297355333}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 9000000, guid: b6ef2f4d0154b2747860a3332fa05f97, type: 3}
   m_Controller: {fileID: 9100000, guid: 86915c741c9a695489c94b0bde68b9ae, type: 2}
   m_CullingMode: 1
@@ -18995,11 +18995,11 @@ MonoBehaviour:
   specialAbility: {fileID: 11400000, guid: 053f1900a45ee354aa3de27741d06f8a, type: 2}
   level: 1
   unspentStatPoints: 0
-  strength: 0
-  dexterity: 0
-  intelligence: 0
-  constitution: 0
-  wisdom: 0
+  strength: 20
+  dexterity: 20
+  intelligence: 20
+  constitution: 20
+  wisdom: 20
   currentHP: 0
   currentMP: 0
   equippedWeapon: {fileID: 11400000, guid: 2c1dc0b57223dda42beb7af3fe6e532d, type: 2}
@@ -19011,11 +19011,11 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  warriorAbilities: {fileID: 0}
+  warriorAbilities: {fileID: 8454124256238321656}
   wizardAbilities: {fileID: 0}
-  playerMovement: {fileID: 0}
-  abilityInput: {fileID: 0}
-  weaponAttack: {fileID: 0}
+  playerMovement: {fileID: 2250187836599531333}
+  abilityInput: {fileID: 8454124256238321655}
+  weaponAttack: {fileID: 8454124256238321654}
   wizardRangedAttack: {fileID: 0}
 --- !u!114 &8454124256238321654
 MonoBehaviour:
