@@ -17934,8 +17934,8 @@ MonoBehaviour:
   - 0
   warriorAbilities: {fileID: 0}
   wizardAbilities: {fileID: 7204328878978671604}
-  playerMovement: {fileID: 0}
-  abilityInput: {fileID: 0}
+  playerMovement: {fileID: 6945791782581170000}
+  abilityInput: {fileID: 7204328878978671603}
   weaponAttack: {fileID: 0}
   wizardRangedAttack: {fileID: 0}
 --- !u!114 &7204328878978671603
@@ -18355,7 +18355,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &7615195596000072170
 GameObject:
   m_ObjectHideFlags: 0
