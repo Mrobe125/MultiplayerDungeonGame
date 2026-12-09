@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Water Staff
   requiredClass: 1
   description: A Flowing Staff of River
-  weaponPrefab: {fileID: 0}
+  weaponPrefab: {fileID: 6579131593434716978, guid: 3efb8dd09d1751c49a9c04820c01eefe, type: 3}
   damage:
   - type: 0
     minimum: 1
@@ -27,3 +27,4 @@ MonoBehaviour:
   - stat: 2
     amount: 5
   resistanceModifiers: []
+  pickupPrefab: {fileID: 6579131593434716978, guid: 3efb8dd09d1751c49a9c04820c01eefe, type: 3}

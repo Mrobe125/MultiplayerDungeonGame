@@ -32,6 +32,8 @@ namespace DungeonGame
         [SerializeField] private WarriorAbilityBehavior warriorAbilities;
         [SerializeField] private WizardAbilityBehavior wizardAbilities;
 
+
+
         public event Action<string> CombatLog;
         public PlayerClass Class => classDefinition != null ? classDefinition.playerClass : PlayerClass.Warrior;
         public int Level => level;

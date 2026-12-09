@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: A Light Staff
   requiredClass: 1
   description: A Staff Fast as the Wind
-  weaponPrefab: {fileID: 0}
+  weaponPrefab: {fileID: 6579131593434716978, guid: 3efb8dd09d1751c49a9c04820c01eefe, type: 3}
   damage:
   - type: 4
     minimum: 1
@@ -27,3 +27,4 @@ MonoBehaviour:
   - stat: 2
     amount: 5
   resistanceModifiers: []
+  pickupPrefab: {fileID: 4529269748675750595, guid: 1c3eb511521b9f74fa8ff00ef34151be, type: 3}

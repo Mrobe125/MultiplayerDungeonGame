@@ -11,5 +11,7 @@ namespace DungeonGame
         [Header("Damage Components")] public DamageRange[] damage = new DamageRange[0];
         [Header("Stat Modifiers")] public StatModifier[] statModifiers = new StatModifier[0];
         [Header("Damage Resistance Modifiers")] public DamageResistance[] resistanceModifiers = new DamageResistance[0];
+
+
     }
 }
