@@ -46,6 +46,11 @@ MonoBehaviour:
   - RPC_SetJump
   - RpcApplyRevive
   - RpcSetDeadState
+  - RPC_Initialize
+  - RpcApplyDamage
+  - RpcApplyExperience
+  - RpcDestroySceneEnemy
+  - RpcReceiveEnemyDamage
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 0

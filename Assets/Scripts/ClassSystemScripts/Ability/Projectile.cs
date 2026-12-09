@@ -1,8 +1,11 @@
 
+using System.Collections;
+using Photon.Pun;
 using UnityEngine;
 
 namespace DungeonGame
 {
+    [RequireComponent(typeof(PhotonView))]
     public class Projectile : MonoBehaviour
     {
         [Header("Projectile Settings")]
@@ -13,6 +16,16 @@ namespace DungeonGame
         private DamageType damageType;
         private GameObject owner;
 
+        private PhotonView projectilePhotonView;
+
+        private bool initialized;
+        private bool hasHit;
+
+        private void Awake()
+        {
+            projectilePhotonView = GetComponent<PhotonView>();
+        }
+
         public void Initialize(
             int projectileDamage,
             DamageType type,
@@ -22,34 +35,111 @@ namespace DungeonGame
             damageType = type;
             owner = projectileOwner;
 
-            Destroy(gameObject, lifetime);
+            initialized = true;
+
+            StartCoroutine(LifetimeRoutine());
+        }
+
+        [PunRPC]
+        public void RPC_Initialize(
+            int projectileDamage,
+            int type,
+            int attackerViewID)
+        {
+            GameObject projectileOwner = null;
+
+            PhotonView attackerView = PhotonView.Find(attackerViewID);
+
+            if (attackerView != null)
+                projectileOwner = attackerView.gameObject;
+
+            Initialize(
+                projectileDamage,
+                (DamageType)type,
+                projectileOwner
+            );
         }
 
         private void Update()
         {
-            transform.position += transform.forward * speed * Time.deltaTime;
+            if (!initialized || hasHit)
+                return;
+
+            transform.position +=
+                transform.forward * speed * Time.deltaTime;
+        }
+
+        private IEnumerator LifetimeRoutine()
+        {
+            yield return new WaitForSeconds(lifetime);
+
+            if (PhotonNetwork.InRoom)
+            {
+                // Only the projectile owner destroys it.
+                if (projectilePhotonView != null &&
+                    projectilePhotonView.IsMine)
+                {
+                    PhotonNetwork.Destroy(gameObject);
+                }
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
         }
 
         private void OnTriggerEnter(Collider other)
         {
-            // Prevent hitting the player who fired it.
-            if (owner != null && other.transform.root.gameObject == owner)
+            if (!initialized || hasHit)
                 return;
 
-            // Look for a target with a health component.
-            EnemyHealthTest enemy = other.GetComponentInParent<EnemyHealthTest>();
+            // Only one client processes the projectile collision.
+            if (PhotonNetwork.InRoom &&
+                (projectilePhotonView == null ||
+                 !projectilePhotonView.IsMine))
+            {
+                return;
+            }
+
+            // Ignore the player who fired the projectile.
+            if (owner != null &&
+                other.transform.root.gameObject == owner.transform.root.gameObject)
+            {
+                return;
+            }
+
+            hasHit = true;
+
+            EnemyHealthTest enemy =
+                other.GetComponentInParent<EnemyHealthTest>();
 
             if (enemy != null)
             {
-                enemy.TakeDamage(damage);
+                enemy.TakeDamage(damage, owner);
 
                 Debug.Log(
-                    $"Projectile hit {other.name} for {damage} {damageType} damage."
+                    $"Projectile hit {other.name} for " +
+                    $"{damage} {damageType} damage."
                 );
             }
 
-            // Destroy projectile on collision.
-            Destroy(gameObject);
+            DestroyProjectile();
+        }
+
+        private void DestroyProjectile()
+        {
+            if (PhotonNetwork.InRoom)
+            {
+                if (projectilePhotonView != null &&
+                    projectilePhotonView.IsMine)
+                {
+                    PhotonNetwork.Destroy(gameObject);
+                }
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
         }
     }
 }

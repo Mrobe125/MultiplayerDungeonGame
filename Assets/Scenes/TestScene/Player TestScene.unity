@@ -450,6 +450,10 @@ PrefabInstance:
       value: Goblin
       objectReference: {fileID: 0}
     - target: {fileID: 8871406214556602171, guid: 6dab387114d2e004d8de0ef372e4976b, type: 3}
+      propertyPath: attackRange
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8871406214556602171, guid: 6dab387114d2e004d8de0ef372e4976b, type: 3}
       propertyPath: 'patrolPoints.Array.data[0]'
       value: 
       objectReference: {fileID: 616033619}
@@ -1429,6 +1433,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &274543074 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6579131593434716978, guid: 3efb8dd09d1751c49a9c04820c01eefe, type: 3}
+  m_PrefabInstance: {fileID: 2037864058}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &278495245
 GameObject:
   m_ObjectHideFlags: 0
@@ -3163,6 +3172,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1283291039809076, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 599315408}
+    - targetCorrespondingSourceObject: {fileID: 1283291039809076, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 599315410}
   m_SourcePrefab: {fileID: 100100000, guid: 9877270705d01b540aeaa38895b9f95b, type: 3}
 --- !u!1 &599315399 stripped
 GameObject:
@@ -3187,6 +3199,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthTest
   maxHealth: 100
+  experienceReward: 50
 --- !u!65 &599315404
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3268,6 +3281,28 @@ MonoBehaviour:
   - {fileID: 2083031738773091366, guid: 48e3117df5b6a6b43ac428dceeb5d6ba, type: 3}
   dropChance: 1
   dropPoint: {fileID: 570050045}
+--- !u!114 &599315410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 599315399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents: []
+  sceneViewId: 10
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
 --- !u!1 &616033618
 GameObject:
   m_ObjectHideFlags: 0
@@ -3640,6 +3675,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1293082480778088, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 622246130}
+    - targetCorrespondingSourceObject: {fileID: 1293082480778088, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 622246132}
   m_SourcePrefab: {fileID: 100100000, guid: beba2944035d3c54abd09d3d023aa9a8, type: 3}
 --- !u!1 &622246121 stripped
 GameObject:
@@ -3680,6 +3718,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthTest
   maxHealth: 100
+  experienceReward: 50
 --- !u!65 &622246128
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3743,6 +3782,28 @@ MonoBehaviour:
   possibleDropPrefabs: []
   dropChance: 0.5
   dropPoint: {fileID: 0}
+--- !u!114 &622246132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 622246121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents: []
+  sceneViewId: 9
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
 --- !u!1001 &640775561
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4084,6 +4145,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1042931328060984, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
       insertIndex: -1
       addedObject: {fileID: 640775571}
+    - targetCorrespondingSourceObject: {fileID: 1042931328060984, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 640775573}
   m_SourcePrefab: {fileID: 100100000, guid: 7161ed0803b6af44eba14325b62837de, type: 3}
 --- !u!1 &640775562 stripped
 GameObject:
@@ -4124,6 +4188,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthTest
   maxHealth: 100
+  experienceReward: 50
 --- !u!65 &640775569
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4187,6 +4252,28 @@ MonoBehaviour:
   possibleDropPrefabs: []
   dropChance: 0.5
   dropPoint: {fileID: 0}
+--- !u!114 &640775573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 640775562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents: []
+  sceneViewId: 8
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
 --- !u!1 &681753384
 GameObject:
   m_ObjectHideFlags: 0
@@ -4700,6 +4787,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1877307886535162, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
       insertIndex: -1
       addedObject: {fileID: 733551217}
+    - targetCorrespondingSourceObject: {fileID: 1877307886535162, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 733551220}
   m_SourcePrefab: {fileID: 100100000, guid: fda5edc93819a5946901f75bc534ac54, type: 3}
 --- !u!1 &733551208 stripped
 GameObject:
@@ -4740,6 +4830,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthTest
   maxHealth: 100
+  experienceReward: 50
 --- !u!65 &733551215
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4818,6 +4909,28 @@ MonoBehaviour:
   possibleDropPrefabs: []
   dropChance: 0.5
   dropPoint: {fileID: 0}
+--- !u!114 &733551220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 733551208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents: []
+  sceneViewId: 3
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
 --- !u!1 &744437490
 GameObject:
   m_ObjectHideFlags: 0
@@ -6857,6 +6970,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1423417334750076, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1098419856}
+    - targetCorrespondingSourceObject: {fileID: 1423417334750076, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1098419858}
   m_SourcePrefab: {fileID: 100100000, guid: d2b11d59c34b8794a916e2e3adca29b6, type: 3}
 --- !u!1 &1098419847 stripped
 GameObject:
@@ -6897,6 +7013,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthTest
   maxHealth: 100
+  experienceReward: 50
 --- !u!65 &1098419854
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6960,6 +7077,28 @@ MonoBehaviour:
   possibleDropPrefabs: []
   dropChance: 0.5
   dropPoint: {fileID: 0}
+--- !u!114 &1098419858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1098419847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents: []
+  sceneViewId: 2
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
 --- !u!1 &1149537492
 GameObject:
   m_ObjectHideFlags: 0
@@ -8250,6 +8389,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthTest
   maxHealth: 100
+  experienceReward: 50
 --- !u!1 &1443643596
 GameObject:
   m_ObjectHideFlags: 0
@@ -9554,6 +9694,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6579131593434931416, guid: 3efb8dd09d1751c49a9c04820c01eefe, type: 3}
   m_PrefabInstance: {fileID: 2037864058}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1821863331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274543074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1ac98c2e2e00164782c216817fbfc3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.ItemPickup
+  itemDefinition: {fileID: 11400000, guid: 19bbad781c7177243a5d87a52ed0a369, type: 2}
 --- !u!1 &1822112224
 GameObject:
   m_ObjectHideFlags: 0
@@ -10719,7 +10872,10 @@ PrefabInstance:
     - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6579131593434716978, guid: 3efb8dd09d1751c49a9c04820c01eefe, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1821863331}
   m_SourcePrefab: {fileID: 100100000, guid: 3efb8dd09d1751c49a9c04820c01eefe, type: 3}
 --- !u!1 &2042490614
 GameObject:
@@ -18268,11 +18424,14 @@ MonoBehaviour:
   specialAbility: {fileID: 11400000, guid: df1df39139d14ff42ac3499debcd7d02, type: 2}
   level: 1
   unspentStatPoints: 0
-  strength: 0
-  dexterity: 0
-  intelligence: 0
-  constitution: 0
-  wisdom: 0
+  strength: 20
+  dexterity: 20
+  intelligence: 20
+  constitution: 20
+  wisdom: 20
+  currentExperience: 0
+  experienceToNextLevel: 100
+  experienceGrowthMultiplier: 1.25
   currentHP: 0
   currentMP: 0
   equippedWeapon: {fileID: 11400000, guid: bc9e0ce197761404794501d893eb5959, type: 2}
@@ -18289,7 +18448,7 @@ MonoBehaviour:
   playerMovement: {fileID: 6945791782581170000}
   abilityInput: {fileID: 7204328878978671603}
   weaponAttack: {fileID: 0}
-  wizardRangedAttack: {fileID: 0}
+  projectileShooter: {fileID: 7204328878978671605}
 --- !u!114 &7204328878978671603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19350,6 +19509,9 @@ MonoBehaviour:
   intelligence: 20
   constitution: 20
   wisdom: 20
+  currentExperience: 0
+  experienceToNextLevel: 100
+  experienceGrowthMultiplier: 1.25
   currentHP: 0
   currentMP: 0
   equippedWeapon: {fileID: 11400000, guid: 2c1dc0b57223dda42beb7af3fe6e532d, type: 2}
@@ -19366,7 +19528,7 @@ MonoBehaviour:
   playerMovement: {fileID: 2250187836599531333}
   abilityInput: {fileID: 8454124256238321655}
   weaponAttack: {fileID: 8454124256238321654}
-  wizardRangedAttack: {fileID: 0}
+  projectileShooter: {fileID: 0}
 --- !u!114 &8454124256238321654
 MonoBehaviour:
   m_ObjectHideFlags: 0

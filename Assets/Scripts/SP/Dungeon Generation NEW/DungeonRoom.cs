@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using DungeonGame;
 public enum DungeonRoomType
 {
     Start,
