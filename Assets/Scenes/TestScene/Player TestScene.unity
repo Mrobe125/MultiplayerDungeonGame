@@ -8711,17 +8711,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1623496881}
   m_CullTransparentMesh: 1
---- !u!114 &1647187115 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3270615963230246283, guid: cf53aad34d4669f4188e07e570c2b09a, type: 3}
-  m_PrefabInstance: {fileID: 7113842242693351955}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &1666692075
 GameObject:
   m_ObjectHideFlags: 0
@@ -9002,17 +8991,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1716102334 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6908121989091840737, guid: cf53aad34d4669f4188e07e570c2b09a, type: 3}
-  m_PrefabInstance: {fileID: 7113842242693351955}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &1753158742
 GameObject:
   m_ObjectHideFlags: 0
@@ -12096,7 +12074,6 @@ GameObject:
   - component: {fileID: 7204328878978671609}
   - component: {fileID: 7204328878978671610}
   - component: {fileID: 7204328878978671611}
-  - component: {fileID: 7204328878978671612}
   m_Layer: 9
   m_Name: FemaleWizard
   m_TagString: Player
@@ -18088,23 +18065,6 @@ MonoBehaviour:
   weaponDamageText: {fileID: 1666692077}
   hideWeaponIconWhenNone: 1
   refreshInterval: 0.05
---- !u!114 &7204328878978671612
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1586752478354526800}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 154ffeccc5f09254ba378a84dd81b87d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.WeaponInventoryItemUI
-  weaponNameText: {fileID: 541845551}
-  weaponDescriptionText: {fileID: 138827538}
-  weaponDamageText: {fileID: 1791889410}
-  equipButton: {fileID: 1647187115}
-  unequipButton: {fileID: 1716102334}
 --- !u!4 &7223531003919523703
 Transform:
   m_ObjectHideFlags: 0
