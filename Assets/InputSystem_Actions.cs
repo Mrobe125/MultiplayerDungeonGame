@@ -217,6 +217,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PlayerUI Panel"",
+                    ""type"": ""Button"",
+                    ""id"": ""99d8bbb8-2956-44bd-bf69-e917acb87094"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -657,6 +666,17 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""OnManaUse"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""723d4d2e-401f-4631-a275-bd5258e61cfe"",
+                    ""path"": ""<Keyboard>/tab"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PlayerUI Panel"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1258,6 +1278,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_OnSpecialAbility = m_Player.FindAction("OnSpecialAbility", throwIfNotFound: true);
         m_Player_OnHealthUse = m_Player.FindAction("OnHealthUse", throwIfNotFound: true);
         m_Player_OnManaUse = m_Player.FindAction("OnManaUse", throwIfNotFound: true);
+        m_Player_PlayerUIPanel = m_Player.FindAction("PlayerUI Panel", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1365,6 +1386,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_OnSpecialAbility;
     private readonly InputAction m_Player_OnHealthUse;
     private readonly InputAction m_Player_OnManaUse;
+    private readonly InputAction m_Player_PlayerUIPanel;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1433,6 +1455,10 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @OnManaUse => m_Wrapper.m_Player_OnManaUse;
         /// <summary>
+        /// Provides access to the underlying input action "Player/PlayerUIPanel".
+        /// </summary>
+        public InputAction @PlayerUIPanel => m_Wrapper.m_Player_PlayerUIPanel;
+        /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
         public InputActionMap Get() { return m_Wrapper.m_Player; }
@@ -1500,6 +1526,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @OnManaUse.started += instance.OnOnManaUse;
             @OnManaUse.performed += instance.OnOnManaUse;
             @OnManaUse.canceled += instance.OnOnManaUse;
+            @PlayerUIPanel.started += instance.OnPlayerUIPanel;
+            @PlayerUIPanel.performed += instance.OnPlayerUIPanel;
+            @PlayerUIPanel.canceled += instance.OnPlayerUIPanel;
         }
 
         /// <summary>
@@ -1553,6 +1582,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @OnManaUse.started -= instance.OnOnManaUse;
             @OnManaUse.performed -= instance.OnOnManaUse;
             @OnManaUse.canceled -= instance.OnOnManaUse;
+            @PlayerUIPanel.started -= instance.OnPlayerUIPanel;
+            @PlayerUIPanel.performed -= instance.OnPlayerUIPanel;
+            @PlayerUIPanel.canceled -= instance.OnPlayerUIPanel;
         }
 
         /// <summary>
@@ -1951,6 +1983,13 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnOnManaUse(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PlayerUI Panel" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPlayerUIPanel(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
