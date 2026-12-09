@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Photon.Pun;
 using UnityEngine;
 
 namespace DungeonGame
 {
-    public class DungeonPlayer : MonoBehaviour
+    [RequireComponent(typeof(PhotonView))]
+    public class DungeonPlayer : MonoBehaviourPun
     {
         [Header("Class and Abilities")]
         [SerializeField] private PlayerClassDefinition classDefinition;
@@ -33,9 +35,20 @@ namespace DungeonGame
         [SerializeField] private WarriorAbilityBehavior warriorAbilities;
         [SerializeField] private WizardAbilityBehavior wizardAbilities;
 
+        [Header("Death & Control Components (Optional Auto-Find)")]
+        [SerializeField] private PlayerMovement playerMovement;
+        [SerializeField] private PlayerAbilityInput abilityInput;
+        [SerializeField] private WeaponAttack weaponAttack;
+        [SerializeField] private WizardRangedAttack wizardRangedAttack;
 
+        private Rigidbody _rb;
+        private bool _wasDead;
 
         public event Action<string> CombatLog;
+        public event Action<DungeonPlayer> PlayerDied;
+        public event Action<DungeonPlayer> PlayerRevived;
+
+        public bool IsDead => currentHP <= 0;
         public PlayerClass Class => classDefinition != null ? classDefinition.playerClass : PlayerClass.Warrior;
         public int Level => level;
         public int CurrentHP => currentHP;
@@ -62,23 +75,34 @@ namespace DungeonGame
 
         private void Awake()
         {
+            _rb = GetComponent<Rigidbody>();
+
             if (classDefinition != null && strength == 0 && dexterity == 0 && intelligence == 0 &&
                 constitution == 0 && wisdom == 0)
                 ApplyClassDefaults();
 
             if (warriorAbilities == null) warriorAbilities = GetComponent<WarriorAbilityBehavior>();
             if (wizardAbilities == null) wizardAbilities = GetComponent<WizardAbilityBehavior>();
+            if (playerMovement == null) playerMovement = GetComponent<PlayerMovement>();
+            if (abilityInput == null) abilityInput = GetComponentInChildren<PlayerAbilityInput>();
+            if (weaponAttack == null) weaponAttack = GetComponentInChildren<WeaponAttack>();
+            if (wizardRangedAttack == null) wizardRangedAttack = GetComponentInChildren<WizardRangedAttack>();
 
             if (currentHP <= 0) currentHP = MaxHP;
             if (currentMP <= 0) currentMP = MaxMP;
 
             if (inventory == null)
                 inventory = GetComponent<PlayerInventory>();
+
             EnsureCooldownArray();
+            SyncDeathState(force: true);
         }
 
         private void Update()
         {
+            SyncDeathState(force: false);
+            if (IsDead) return;
+
             for (int i = 0; i < cooldownRemaining.Length; i++)
                 cooldownRemaining[i] = Mathf.Max(0f, cooldownRemaining[i] - Time.deltaTime);
 
@@ -110,11 +134,12 @@ namespace DungeonGame
             wisdom = classDefinition.wisdom;
             currentHP = MaxHP;
             currentMP = MaxMP;
+            SyncDeathState(force: true);
         }
 
         public bool SpendStatPoint(StatType stat, int amount = 1)
         {
-            if (amount <= 0 || unspentStatPoints < amount) return false;
+            if (IsDead || amount <= 0 || unspentStatPoints < amount) return false;
             switch (stat)
             {
                 case StatType.Strength: strength += amount; break;
@@ -133,13 +158,13 @@ namespace DungeonGame
             unspentStatPoints += classDefinition != null ? classDefinition.statPointsPerLevel : 2;
             currentHP = MaxHP;
             currentMP = MaxMP;
+            SyncDeathState(force: false);
             Log($"Level up! Level {level}. {unspentStatPoints} stat points available.");
         }
 
-
         public bool EquipWeapon(WeaponDefinition weapon)
         {
-            if (weapon == null || inventory == null)
+            if (IsDead || weapon == null || inventory == null)
                 return false;
 
             if (weapon.requiredClass != Class)
@@ -163,23 +188,20 @@ namespace DungeonGame
             currentMP = Mathf.Min(currentMP, MaxMP);
 
             Log($"Equipped {weapon.displayName}.");
-
             return true;
         }
 
         public void UnequipWeapon()
         {
-            if (equippedWeapon == null)
+            if (IsDead || equippedWeapon == null)
                 return;
 
             Log($"Unequipped {equippedWeapon.displayName}.");
-
             equippedWeapon = null;
 
             currentHP = Mathf.Min(currentHP, MaxHP);
             currentMP = Mathf.Min(currentMP, MaxMP);
         }
-
 
         public void AddWeaponToInventory(WeaponDefinition weapon)
         {
@@ -189,6 +211,12 @@ namespace DungeonGame
 
         public int BasicAttack()
         {
+            if (IsDead)
+            {
+                Log("Cannot attack while downed.");
+                return 0;
+            }
+
             int total = 0;
             if (equippedWeapon == null)
             {
@@ -215,17 +243,20 @@ namespace DungeonGame
 
         public bool UseMainAbility(int slot)
         {
+            if (IsDead) return false;
             if (slot < 0 || slot >= 2 || mainAbilities == null || slot >= mainAbilities.Length) return false;
             return UseAbility(mainAbilities[slot], slot);
         }
 
         public bool UseSpecialAbility()
         {
+            if (IsDead) return false;
             return UseAbility(specialAbility, 2);
         }
 
         private bool UseAbility(AbilityDefinition ability, int slot)
         {
+            if (IsDead) return false;
             if (ability == null) { Log("No ability assigned to this slot."); return false; }
             if (ability.requiredClass != Class) { Log("This ability belongs to another class."); return false; }
             EnsureCooldownArray();
@@ -267,7 +298,7 @@ namespace DungeonGame
 
         public bool TryReceiveDamage(int amount)
         {
-            if (amount <= 0) return false;
+            if (IsDead || amount <= 0) return false;
             if (UnityEngine.Random.value < DodgeChance)
             {
                 Log("Dodged the incoming attack!");
@@ -279,31 +310,148 @@ namespace DungeonGame
             int remaining = amount - absorbed;
             currentHP = Mathf.Max(0, currentHP - remaining);
             Log($"Received {remaining} damage. HP {currentHP}/{MaxHP}.");
+
+            if (IsDead && PhotonNetwork.IsConnected && photonView != null)
+            {
+                photonView.RPC(nameof(RpcSetDeadState), RpcTarget.AllBuffered, true);
+            }
+            else
+            {
+                SyncDeathState(force: false);
+            }
+
             return true;
         }
 
-        public void Heal(int amount) => currentHP = Mathf.Clamp(currentHP + Mathf.Max(0, amount), 0, MaxHP);
-        public void RestoreMana(int amount) => currentMP = Mathf.Clamp(currentMP + Mathf.Max(0, amount), 0, MaxMP);
+        public void Heal(int amount)
+        {
+            if (IsDead || amount <= 0) return;
+            currentHP = Mathf.Clamp(currentHP + amount, 0, MaxHP);
+        }
+
+        public void RestoreMana(int amount)
+        {
+            if (IsDead || amount <= 0) return;
+            currentMP = Mathf.Clamp(currentMP + amount, 0, MaxMP);
+        }
 
         public bool ReviveWithCrystal(DungeonPlayer fallenPlayer)
         {
-            if (fallenPlayer == null ||
-                fallenPlayer.CurrentHP > 0 ||
-                inventory == null)
+            if (IsDead)
+            {
+                Log("Cannot revive another player while downed.");
+                return false;
+            }
+
+            if (photonView != null && PhotonNetwork.IsConnected && !photonView.IsMine)
+                return false;
+
+            if (fallenPlayer == null || fallenPlayer == this || !fallenPlayer.IsDead || inventory == null)
                 return false;
 
             if (!inventory.TryUseReviveCrystal())
+            {
+                Log("No Revive Crystals remaining.");
                 return false;
+            }
 
-            fallenPlayer.currentHP =
-                Mathf.Max(1, fallenPlayer.MaxHP / 2);
+            int revivedHp = fallenPlayer.MaxHP;
+            int revivedMp = fallenPlayer.MaxMP;
 
-            fallenPlayer.currentMP =
-                fallenPlayer.MaxMP / 2;
+            if (PhotonNetwork.IsConnected && fallenPlayer.photonView != null)
+            {
+                fallenPlayer.photonView.RPC(
+                    nameof(RpcApplyRevive),
+                    RpcTarget.AllBuffered,
+                    photonView != null ? photonView.ViewID : -1,
+                    revivedHp,
+                    revivedMp
+                );
+            }
+            else
+            {
+                fallenPlayer.ApplyReviveInternal(name, revivedHp, revivedMp);
+            }
 
-            Log($"Revived {fallenPlayer.name} with a Revive Crystal.");
-
+            Log($"Revived {fallenPlayer.name} to full HP and MP with a Revive Crystal.");
             return true;
+        }
+
+        [PunRPC]
+        private void RpcSetDeadState(bool dead)
+        {
+            if (dead)
+                currentHP = 0;
+
+            SyncDeathState(force: true);
+        }
+
+        [PunRPC]
+        private void RpcApplyRevive(int rescuerViewId, int revivedHp, int revivedMp)
+        {
+            string rescuerName = "a teammate";
+            PhotonView rescuerView = PhotonView.Find(rescuerViewId);
+            if (rescuerView != null)
+                rescuerName = rescuerView.name;
+
+            ApplyReviveInternal(rescuerName, revivedHp, revivedMp);
+        }
+
+        private void ApplyReviveInternal(string rescuerName, int revivedHp, int revivedMp)
+        {
+            currentHP = Mathf.Clamp(revivedHp, 1, MaxHP);
+            currentMP = Mathf.Clamp(revivedMp, 0, MaxMP);
+            berserkTimeRemaining = 0f;
+            isTaunting = false;
+            shieldValue = 0f;
+
+            SyncDeathState(force: true);
+            Log($"Revived by {rescuerName} to full vitals! HP {currentHP}/{MaxHP}, MP {currentMP}/{MaxMP}.");
+        }
+
+        private void SyncDeathState(bool force)
+        {
+            bool deadNow = IsDead;
+            if (!force && deadNow == _wasDead) return;
+
+            _wasDead = deadNow;
+
+            bool canAct = !deadNow && (photonView == null || !PhotonNetwork.IsConnected || photonView.IsMine);
+            SetControlsEnabled(canAct);
+
+            if (deadNow)
+            {
+                if (_rb != null && !_rb.isKinematic)
+                    _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y, 0f);
+
+                Log("Player is downed! Movement and attacks disabled.");
+                PlayerDied?.Invoke(this);
+            }
+            else
+            {
+                PlayerRevived?.Invoke(this);
+            }
+        }
+
+        private void SetControlsEnabled(bool enabledState)
+        {
+            if (playerMovement != null)
+                playerMovement.enabled = enabledState;
+
+            if (abilityInput != null)
+                abilityInput.enabled = enabledState;
+
+            if (weaponAttack != null)
+                weaponAttack.enabled = enabledState;
+
+            if (wizardRangedAttack != null)
+                wizardRangedAttack.enabled = enabledState;
+
+            if (warriorAbilities != null)
+                warriorAbilities.enabled = enabledState;
+
+            if (wizardAbilities != null)
+                wizardAbilities.enabled = enabledState;
         }
 
         public float GetCooldownRemaining(int slot)

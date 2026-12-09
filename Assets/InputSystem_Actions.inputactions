@@ -133,6 +133,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "OnJewelUse",
+                    "type": "Button",
+                    "id": "43467068-1c01-4fe9-9267-bbb4be061f49",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "PlayerUI Panel",
                     "type": "Button",
                     "id": "99d8bbb8-2956-44bd-bf69-e917acb87094",
@@ -580,6 +589,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "OnManaUse",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e25bf6aa-a248-47ef-a938-bb295dc126fc",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "OnJewelUse",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

@@ -12074,6 +12074,7 @@ GameObject:
   - component: {fileID: 7204328878978671609}
   - component: {fileID: 7204328878978671610}
   - component: {fileID: 7204328878978671611}
+  - component: {fileID: 7204328878978671612}
   m_Layer: 9
   m_Name: FemaleWizard
   m_TagString: Player
@@ -13106,6 +13107,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 99d8bbb8-2956-44bd-bf69-e917acb87094
     m_ActionName: 'Player/PlayerUI Panel[/Keyboard/tab]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7204328878978671612}
+        m_TargetAssemblyTypeName: DungeonGame.PlayerJewelReviveInput, Assembly-CSharp
+        m_MethodName: OnJewelUse
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 43467068-1c01-4fe9-9267-bbb4be061f49
+    m_ActionName: 'Player/OnJewelUse[/Keyboard/3]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -15379,7 +15396,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4862423238792808492
 Transform:
   m_ObjectHideFlags: 0
@@ -17393,17 +17410,69 @@ MonoBehaviour:
     m_ActionId: 2c8fedd5-e377-4054-98b5-9997931f366f
     m_ActionName: 'Player/OnSpecialAbility[/Keyboard/c]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: ee3053cf-90bc-4b33-81ef-f8d599e352b4
     m_ActionName: 'Player/OnHealthUse[/Keyboard/1]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: b04a9adc-2a22-4a83-aa9b-5b5b3ed5d0cf
     m_ActionName: 'Player/OnManaUse[/Keyboard/2]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 99d8bbb8-2956-44bd-bf69-e917acb87094
     m_ActionName: 'Player/PlayerUI Panel[/Keyboard/tab]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 43467068-1c01-4fe9-9267-bbb4be061f49
+    m_ActionName: 'Player/OnJewelUse[/Keyboard/3]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -17865,6 +17934,10 @@ MonoBehaviour:
   - 0
   warriorAbilities: {fileID: 0}
   wizardAbilities: {fileID: 7204328878978671604}
+  playerMovement: {fileID: 0}
+  abilityInput: {fileID: 0}
+  weaponAttack: {fileID: 0}
+  wizardRangedAttack: {fileID: 0}
 --- !u!114 &7204328878978671603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18065,6 +18138,27 @@ MonoBehaviour:
   weaponDamageText: {fileID: 1666692077}
   hideWeaponIconWhenNone: 1
   refreshInterval: 0.05
+--- !u!114 &7204328878978671612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1586752478354526800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d495624fef7590b4f9b7a92959deae01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.PlayerJewelReviveInput
+  player: {fileID: 7204328878978671601}
+  inventory: {fileID: 7204328878978671607}
+  reviveRadius: 5
+  reviveAllInRadius: 1
+  playerSearchLayers:
+    serializedVersion: 2
+    m_Bits: 512
+  drawRadiusGizmo: 1
+  radiusColor: {r: 0.2, g: 1, b: 0.8, a: 0.75}
 --- !u!4 &7223531003919523703
 Transform:
   m_ObjectHideFlags: 0
@@ -18261,7 +18355,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1 &7615195596000072170
 GameObject:
   m_ObjectHideFlags: 0
@@ -18289,7 +18383,7 @@ Transform:
   m_GameObject: {fileID: 7591780077297355333}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.29, y: 0.79700005, z: 1.01}
+  m_LocalPosition: {x: 2.602, y: 0.79700005, z: 0.03}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -18919,6 +19013,10 @@ MonoBehaviour:
   - 0
   warriorAbilities: {fileID: 0}
   wizardAbilities: {fileID: 0}
+  playerMovement: {fileID: 0}
+  abilityInput: {fileID: 0}
+  weaponAttack: {fileID: 0}
+  wizardRangedAttack: {fileID: 0}
 --- !u!114 &8454124256238321654
 MonoBehaviour:
   m_ObjectHideFlags: 0

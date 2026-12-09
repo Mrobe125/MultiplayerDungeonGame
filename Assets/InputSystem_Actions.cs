@@ -219,6 +219,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""OnJewelUse"",
+                    ""type"": ""Button"",
+                    ""id"": ""43467068-1c01-4fe9-9267-bbb4be061f49"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""PlayerUI Panel"",
                     ""type"": ""Button"",
                     ""id"": ""99d8bbb8-2956-44bd-bf69-e917acb87094"",
@@ -666,6 +675,17 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""OnManaUse"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e25bf6aa-a248-47ef-a938-bb295dc126fc"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OnJewelUse"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -1278,6 +1298,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_OnSpecialAbility = m_Player.FindAction("OnSpecialAbility", throwIfNotFound: true);
         m_Player_OnHealthUse = m_Player.FindAction("OnHealthUse", throwIfNotFound: true);
         m_Player_OnManaUse = m_Player.FindAction("OnManaUse", throwIfNotFound: true);
+        m_Player_OnJewelUse = m_Player.FindAction("OnJewelUse", throwIfNotFound: true);
         m_Player_PlayerUIPanel = m_Player.FindAction("PlayerUI Panel", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
@@ -1386,6 +1407,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_OnSpecialAbility;
     private readonly InputAction m_Player_OnHealthUse;
     private readonly InputAction m_Player_OnManaUse;
+    private readonly InputAction m_Player_OnJewelUse;
     private readonly InputAction m_Player_PlayerUIPanel;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
@@ -1454,6 +1476,10 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/OnManaUse".
         /// </summary>
         public InputAction @OnManaUse => m_Wrapper.m_Player_OnManaUse;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/OnJewelUse".
+        /// </summary>
+        public InputAction @OnJewelUse => m_Wrapper.m_Player_OnJewelUse;
         /// <summary>
         /// Provides access to the underlying input action "Player/PlayerUIPanel".
         /// </summary>
@@ -1526,6 +1552,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @OnManaUse.started += instance.OnOnManaUse;
             @OnManaUse.performed += instance.OnOnManaUse;
             @OnManaUse.canceled += instance.OnOnManaUse;
+            @OnJewelUse.started += instance.OnOnJewelUse;
+            @OnJewelUse.performed += instance.OnOnJewelUse;
+            @OnJewelUse.canceled += instance.OnOnJewelUse;
             @PlayerUIPanel.started += instance.OnPlayerUIPanel;
             @PlayerUIPanel.performed += instance.OnPlayerUIPanel;
             @PlayerUIPanel.canceled += instance.OnPlayerUIPanel;
@@ -1582,6 +1611,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @OnManaUse.started -= instance.OnOnManaUse;
             @OnManaUse.performed -= instance.OnOnManaUse;
             @OnManaUse.canceled -= instance.OnOnManaUse;
+            @OnJewelUse.started -= instance.OnOnJewelUse;
+            @OnJewelUse.performed -= instance.OnOnJewelUse;
+            @OnJewelUse.canceled -= instance.OnOnJewelUse;
             @PlayerUIPanel.started -= instance.OnPlayerUIPanel;
             @PlayerUIPanel.performed -= instance.OnPlayerUIPanel;
             @PlayerUIPanel.canceled -= instance.OnPlayerUIPanel;
@@ -1983,6 +2015,13 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnOnManaUse(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "OnJewelUse" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOnJewelUse(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "PlayerUI Panel" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

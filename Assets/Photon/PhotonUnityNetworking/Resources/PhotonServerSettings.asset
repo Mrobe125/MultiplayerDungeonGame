@@ -44,6 +44,8 @@ MonoBehaviour:
   - UpdateLobbyUI
   - InitializePlayer
   - RPC_SetJump
+  - RpcApplyRevive
+  - RpcSetDeadState
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 0

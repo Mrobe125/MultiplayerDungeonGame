@@ -25,7 +25,7 @@ namespace DungeonGame.Editor
             {
                 DrawLiveStats();
                 DrawStatButtons();
-               // DrawEquipmentControls();
+                // DrawEquipmentControls();
                 DrawCombatButtons();
                 //DrawInventoryControls();
             }
