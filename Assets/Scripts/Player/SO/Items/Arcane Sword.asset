@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41a4cc8aa647a634d8143e756872f516, type: 3}
+  m_Name: Arcane Sword
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.WeaponDefinition
+  displayName: Magic Sword
+  requiredClass: 0
+  description: A Strong Sword with Natural Arcane Powers
+  weaponPrefab: {fileID: 0}
+  damage:
+  - type: 5
+    minimum: 1
+    maximum: 5
+  - type: 0
+    minimum: 1
+    maximum: 3
+  statModifiers:
+  - stat: 0
+    amount: 5
+  resistanceModifiers: []

@@ -268,7 +268,8 @@ GameObject:
   - component: {fileID: 45627782}
   - component: {fileID: 44611492}
   - component: {fileID: 64115949806418090}
-  m_Layer: 0
+  - component: {fileID: 64115949806418091}
+  m_Layer: 12
   m_Name: staff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1098,7 +1099,8 @@ GameObject:
   - component: {fileID: 152253423}
   - component: {fileID: 151298571}
   - component: {fileID: 64187301226555813}
-  m_Layer: 0
+  - component: {fileID: 64187301226555814}
+  m_Layer: 12
   m_Name: staff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1790,7 +1792,8 @@ GameObject:
   - component: {fileID: 235695068}
   - component: {fileID: 236659888}
   - component: {fileID: 64471284484557410}
-  m_Layer: 0
+  - component: {fileID: 64471284484557411}
+  m_Layer: 12
   m_Name: Staff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4967,7 +4970,8 @@ GameObject:
   - component: {fileID: 692541004}
   - component: {fileID: 693233248}
   - component: {fileID: 64117120681088414}
-  m_Layer: 0
+  - component: {fileID: 64117120681088415}
+  m_Layer: 12
   m_Name: staff/wand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5806,8 +5810,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBase
   currentState: 0
-  maxHP: 100
-  hp: 100
   atk: 10
   speed: 2
   attackRange: 2
@@ -6331,55 +6333,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5062823932191949920}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &944139121
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 946072013}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 42b64fdb315e3054ea757d8d1c4bcfa7, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 0
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &944276791
 GameObject:
   m_ObjectHideFlags: 0
@@ -6505,8 +6458,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBase
   currentState: 0
-  maxHP: 100
-  hp: 100
   atk: 10
   speed: 2
   attackRange: 2
@@ -6613,48 +6564,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &944861861
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 946072013}
-  m_Mesh: {fileID: 4300000, guid: e3b692bf296e5c54ea61974b0cfd66c8, type: 3}
---- !u!1 &946072013
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 946141655}
-  - component: {fileID: 944861861}
-  - component: {fileID: 944139121}
-  - component: {fileID: 64184643879512455}
-  m_Layer: 0
-  m_Name: StatUpgradePillar
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &946141655
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 946072013}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.89760375, z: -0, w: 0.44080332}
-  m_LocalPosition: {x: -4.428324, y: 0.49, z: -7.510824}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -127.69, z: 0}
 --- !u!1 &973929506
 GameObject:
   m_ObjectHideFlags: 0
@@ -8822,7 +8731,8 @@ GameObject:
   - component: {fileID: 1366717439}
   - component: {fileID: 1365354063}
   - component: {fileID: 64729073852106555}
-  m_Layer: 0
+  - component: {fileID: 64729073852106556}
+  m_Layer: 12
   m_Name: sword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9452,7 +9362,8 @@ GameObject:
   - component: {fileID: 1617504400}
   - component: {fileID: 1618559074}
   - component: {fileID: 64994058653716484}
-  m_Layer: 0
+  - component: {fileID: 64994058653716485}
+  m_Layer: 12
   m_Name: staff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9803,7 +9714,8 @@ GameObject:
   - component: {fileID: 1702720710}
   - component: {fileID: 1701674094}
   - component: {fileID: 64342792417136390}
-  m_Layer: 0
+  - component: {fileID: 64342792417136391}
+  m_Layer: 12
   m_Name: sword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12064,6 +11976,19 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 43463438050351306, guid: 2644c2731b0d0cc4ea9a262d74674c01, type: 2}
+--- !u!114 &64115949806418091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 42552928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1ac98c2e2e00164782c216817fbfc3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.ItemPickup
+  itemDefinition: {fileID: 11400000, guid: 4f614c4902dca4248a3ca17d1dd0c8dc, type: 2}
 --- !u!64 &64117120681088414
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -12086,28 +12011,19 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 43203586099624828, guid: ecde33fb0b40d5746952ab834af37bae, type: 2}
---- !u!64 &64184643879512455
-MeshCollider:
+--- !u!114 &64117120681088415
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 946072013}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_GameObject: {fileID: 695718638}
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 43871289376955984, guid: 86f4d3f444eb35b4caa171b8c857ed36, type: 2}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1ac98c2e2e00164782c216817fbfc3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.ItemPickup
+  itemDefinition: {fileID: 11400000, guid: aa1bb8002bf6ed7469f3084831e52057, type: 2}
 --- !u!64 &64187301226555813
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -12130,6 +12046,19 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 43738678383600182, guid: 9636559348412bb4a99324e18a0aabba, type: 2}
+--- !u!114 &64187301226555814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 153178185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1ac98c2e2e00164782c216817fbfc3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.ItemPickup
+  itemDefinition: {fileID: 11400000, guid: 19bbad781c7177243a5d87a52ed0a369, type: 2}
 --- !u!64 &64342792417136390
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -12152,6 +12081,19 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 43647641934342548, guid: 6dfdb203528207642a9a93cda851ea15, type: 2}
+--- !u!114 &64342792417136391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1699739886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1ac98c2e2e00164782c216817fbfc3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.ItemPickup
+  itemDefinition: {fileID: 11400000, guid: 946fd020db8ed014d8a2a38bb7a6aa1b, type: 2}
 --- !u!64 &64471284484557410
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -12174,6 +12116,19 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 43793104729830202, guid: c86e9fcb670a5804ea5417d46ef76c61, type: 2}
+--- !u!114 &64471284484557411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 238913916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1ac98c2e2e00164782c216817fbfc3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.ItemPickup
+  itemDefinition: {fileID: 11400000, guid: 77038bb21a453ca4295de51653bf1aca, type: 2}
 --- !u!64 &64729073852106555
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -12196,6 +12151,19 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 43960247642864304, guid: 6039e5e605f06b047b3363ee05dd5b12, type: 2}
+--- !u!114 &64729073852106556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1363619951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1ac98c2e2e00164782c216817fbfc3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.ItemPickup
+  itemDefinition: {fileID: 11400000, guid: 3fbee085936e2f346bab198da89a9a54, type: 2}
 --- !u!64 &64994058653716484
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -12218,6 +12186,19 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 43527050073548270, guid: 6954fe3da110c3f478b960a37dc78f05, type: 2}
+--- !u!114 &64994058653716485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1616398600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1ac98c2e2e00164782c216817fbfc3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.ItemPickup
+  itemDefinition: {fileID: 11400000, guid: 91131357ce7f9b140a25f279880d7840, type: 2}
 --- !u!4 &89595159769309319
 Transform:
   m_ObjectHideFlags: 0
@@ -15881,7 +15862,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7212037341861742713, guid: c0176647e12cb5f4c901167d48251549, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.4209601
+      value: 1.6
       objectReference: {fileID: 0}
     - target: {fileID: 7212037341861742713, guid: c0176647e12cb5f4c901167d48251549, type: 3}
       propertyPath: m_LocalPosition.z
@@ -20446,7 +20427,6 @@ SceneRoots:
   - {fileID: 695409552}
   - {fileID: 42782218}
   - {fileID: 1616675832}
-  - {fileID: 946141655}
   - {fileID: 1625190787769043735}
   - {fileID: 5062823932191949920}
   - {fileID: 3343298713987289848}
