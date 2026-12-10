@@ -71,6 +71,11 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
     {
         isLocalPlayer = photonView.IsMine;
 
+        Debug.Log(
+        $"[PlayerMovement] {name} SetupPlayer | IsMine={isLocalPlayer}, " +
+        $"Actor={photonView.OwnerActorNr}, cameraTransform={(cameraTransform != null ? cameraTransform.name : "NULL")}"
+        );
+
         if (isLocalPlayer)
         {
             Cursor.lockState = CursorLockMode.Locked;
@@ -163,9 +168,13 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
     public void OnMove(InputAction.CallbackContext context)
     {
         if (!photonView.IsMine)
+        {
+            Debug.LogWarning($"[PlayerMovement] {name} OnMove ignored because photonView.IsMine is false.");
             return;
+        }
 
         moveInput = context.ReadValue<Vector2>();
+        Debug.Log($"[PlayerMovement] {name} OnMove | phase={context.phase}, moveInput={moveInput}");
     }
 
     public void OnLook(InputAction.CallbackContext context)
@@ -244,7 +253,10 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
     private void HandleMovement()
     {
         if (cameraTransform == null)
+        {
+            Debug.LogWarning($"[PlayerMovement] {name} HandleMovement stopped: cameraTransform is NULL.");
             return;
+        }
 
         Vector3 forward = cameraTransform.forward;
         Vector3 right = cameraTransform.right;
@@ -256,8 +268,7 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
         right.Normalize();
 
         Vector3 moveDirection =
-            (forward * moveInput.y + right * moveInput.x)
-            * moveSpeed;
+            (forward * moveInput.y + right * moveInput.x) * moveSpeed;
 
         rb.linearVelocity = new Vector3(
             moveDirection.x,
@@ -265,7 +276,14 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
             moveDirection.z
         );
 
-        // Update animation blend tree.
+        if (moveInput.sqrMagnitude > 0.001f)
+        {
+            Debug.Log(
+                $"[PlayerMovement] {name} HandleMovement | moveInput={moveInput}, " +
+                $"rb.isKinematic={rb.isKinematic}, vel={rb.linearVelocity}"
+            );
+        }
+
         if (_anim != null)
         {
             _anim.SetFloat(
@@ -283,4 +301,4 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
             );
         }
     }
-}
+    }

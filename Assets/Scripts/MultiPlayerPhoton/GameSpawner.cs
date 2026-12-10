@@ -9,7 +9,7 @@ using Hashtable = ExitGames.Client.Photon.Hashtable;
 public class GameSpawner : MonoBehaviourPunCallbacks
 {
     [Header("Spawn Locations")]
-    [Tooltip("Element 0 = Player 1, Element 1 = Player 2")]
+    [Tooltip("Element 0 = Actor 1, Element 1 = Actor 2")]
     [SerializeField] private Transform[] spawnPoints;
 
     private const string SelectedPrefabKey = "SelectedPrefab";
@@ -31,7 +31,7 @@ public class GameSpawner : MonoBehaviourPunCallbacks
         Player targetPlayer,
         Hashtable changedProps)
     {
-        if (targetPlayer.IsLocal &&
+        if (targetPlayer.ActorNumber == PhotonNetwork.LocalPlayer.ActorNumber &&
             changedProps.ContainsKey(SelectedPrefabKey))
         {
             TrySpawnPlayer();
@@ -48,7 +48,7 @@ public class GameSpawner : MonoBehaviourPunCallbacks
 
     private IEnumerator TrySpawnWithRetry()
     {
-        float timeout = 15f;
+        float timeout = 30f;
         float timer = 0f;
 
         while (!hasSpawned && timer < timeout)
@@ -65,7 +65,9 @@ public class GameSpawner : MonoBehaviourPunCallbacks
         if (!hasSpawned)
         {
             Debug.LogError(
-                "Could not spawn player. Check room connection and class selection."
+                $"[GameSpawner] Failed to spawn Actor " +
+                $"{PhotonNetwork.LocalPlayer.ActorNumber}. " +
+                "Check room connection and class selection."
             );
         }
 
@@ -81,7 +83,10 @@ public class GameSpawner : MonoBehaviourPunCallbacks
             !PhotonNetwork.InRoom)
             return;
 
-        if (!PhotonNetwork.LocalPlayer.CustomProperties.TryGetValue(
+        Player localPlayer = PhotonNetwork.LocalPlayer;
+
+        // Make sure this player has selected a prefab.
+        if (!localPlayer.CustomProperties.TryGetValue(
                 SelectedPrefabKey, out object prefabValue))
             return;
 
@@ -89,39 +94,70 @@ public class GameSpawner : MonoBehaviourPunCallbacks
 
         if (string.IsNullOrEmpty(prefabName))
         {
-            Debug.LogError("Selected prefab name is empty.");
-            return;
-        }
-
-        // Verify the selected prefab exists in Resources.
-        GameObject prefabCheck = Resources.Load<GameObject>(prefabName);
-
-        if (prefabCheck == null)
-        {
             Debug.LogError(
-                $"Could not find prefab '{prefabName}' in a Resources folder."
+                "[GameSpawner] Selected prefab name is empty."
             );
             return;
         }
 
+        // Prevent duplicate spawning if another GameSpawner
+        // instance has already spawned this actor's character.
+        if (LocalPlayerAlreadyExists(localPlayer.ActorNumber))
+        {
+            hasSpawned = true;
+
+            Debug.Log(
+                $"[GameSpawner] Actor {localPlayer.ActorNumber} " +
+                "already has a player. Skipping spawn."
+            );
+
+            return;
+        }
+
+        // Verify prefab exists in Resources.
+        GameObject prefabCheck =
+            Resources.Load<GameObject>(prefabName);
+
+        if (prefabCheck == null)
+        {
+            Debug.LogError(
+                $"[GameSpawner] Could not find '{prefabName}' " +
+                "inside a Resources folder."
+            );
+            return;
+        }
+
+        // Determine spawn location using Actor Number.
         Vector3 spawnPosition = Vector3.zero;
         Quaternion spawnRotation = Quaternion.identity;
 
-        int actorNumber = PhotonNetwork.LocalPlayer.ActorNumber;
-        int spawnIndex = actorNumber - 1;
+        int actorNumber = localPlayer.ActorNumber;
 
         if (spawnPoints != null && spawnPoints.Length > 0)
         {
-            spawnIndex %= spawnPoints.Length;
+            int spawnIndex = (actorNumber - 1) % spawnPoints.Length;
 
             if (spawnPoints[spawnIndex] != null)
             {
                 spawnPosition = spawnPoints[spawnIndex].position;
                 spawnRotation = spawnPoints[spawnIndex].rotation;
             }
+            else
+            {
+                Debug.LogWarning(
+                    $"[GameSpawner] Spawn point {spawnIndex} is empty."
+                );
+            }
+        }
+        else
+        {
+            Debug.LogWarning(
+                "[GameSpawner] No spawn points assigned. " +
+                "Spawning at world origin."
+            );
         }
 
-        // This client spawns its own selected character.
+        // Each client spawns its own selected character.
         GameObject playerObject = PhotonNetwork.Instantiate(
             prefabName,
             spawnPosition,
@@ -130,15 +166,59 @@ public class GameSpawner : MonoBehaviourPunCallbacks
 
         if (playerObject == null)
         {
-            Debug.LogError("Photon failed to instantiate the player.");
+            Debug.LogError(
+                "[GameSpawner] Photon failed to instantiate player."
+            );
             return;
         }
 
         hasSpawned = true;
 
-        Debug.Log(
-            $"Spawned {prefabName} for Actor {actorNumber}. " +
-            $"Local ownership: {playerObject.GetComponent<PhotonView>().IsMine}"
-        );
+        PhotonView playerView =
+            playerObject.GetComponent<PhotonView>();
+
+        if (playerView != null)
+        {
+            Debug.Log(
+                $"[GameSpawner] SPAWNED SUCCESSFULLY\n" +
+                $"Prefab: {prefabName}\n" +
+                $"Actor: {actorNumber}\n" +
+                $"View ID: {playerView.ViewID}\n" +
+                $"Owner Actor: {playerView.OwnerActorNr}\n" +
+                $"IsMine: {playerView.IsMine}"
+            );
+        }
+        else
+        {
+            Debug.LogError(
+                "[GameSpawner] Spawned prefab has no root PhotonView."
+            );
+        }
+    }
+
+    private bool LocalPlayerAlreadyExists(int actorNumber)
+    {
+        PhotonView[] existingViews = FindObjectsOfType<PhotonView>();
+
+        foreach (PhotonView view in existingViews)
+        {
+            if (view == null)
+                continue;
+
+            if (view.OwnerActorNr != actorNumber)
+                continue;
+
+            // Both Warrior and Wizard should have PlayerMovement.
+            PlayerMovement movement =
+                view.GetComponent<PlayerMovement>();
+
+            if (movement == null)
+                movement = view.GetComponentInChildren<PlayerMovement>(true);
+
+            if (movement != null)
+                return true;
+        }
+
+        return false;
     }
 }

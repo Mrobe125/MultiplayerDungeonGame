@@ -19,13 +19,13 @@ public class LobbyManager : MonoBehaviourPunCallbacks
         PhotonNetwork.AutomaticallySyncScene = true;
     }
 
-    // Connect this method to the Warrior button.
+    // Connect to Warrior selection button.
     public void SelectWarrior()
     {
         SelectClass("Warrior", warriorPrefab);
     }
 
-    // Connect this method to the Wizard button.
+    // Connect to Wizard selection button.
     public void SelectWizard()
     {
         SelectClass("Wizard", wizardPrefab);
@@ -35,13 +35,29 @@ public class LobbyManager : MonoBehaviourPunCallbacks
     {
         if (!PhotonNetwork.InRoom)
         {
-            Debug.LogWarning("You must be in a Photon room to select a class.");
+            Debug.LogWarning(
+                "[LobbyManager] You must be in a Photon room to select a class."
+            );
             return;
         }
 
         if (prefab == null)
         {
-            Debug.LogError($"The {className} prefab has not been assigned!");
+            Debug.LogError(
+                $"[LobbyManager] The {className} prefab is not assigned."
+            );
+            return;
+        }
+
+        // Verify that the prefab can be loaded by Photon.
+        GameObject prefabCheck =
+            Resources.Load<GameObject>(prefab.name);
+
+        if (prefabCheck == null)
+        {
+            Debug.LogError(
+                $"[LobbyManager] {prefab.name} was not found in Resources."
+            );
             return;
         }
 
@@ -54,26 +70,34 @@ public class LobbyManager : MonoBehaviourPunCallbacks
         PhotonNetwork.LocalPlayer.SetCustomProperties(properties);
 
         Debug.Log(
-            $"Player {PhotonNetwork.LocalPlayer.ActorNumber} selected {className}."
+            $"[LobbyManager] Actor {PhotonNetwork.LocalPlayer.ActorNumber} " +
+            $"selected {className} ({prefab.name})."
         );
     }
 
-    // Connect this method to your Start Game button.
+    // Connect to Start Game button.
     public void StartGame(string gameSceneName)
     {
         if (!PhotonNetwork.IsMasterClient)
         {
-            Debug.LogWarning("Only the Master Client can start the game.");
+            Debug.LogWarning(
+                "[LobbyManager] Only the Master Client can start the game."
+            );
             return;
         }
 
         if (!AreAllPlayersAssigned())
         {
             Debug.LogWarning(
-                "Waiting for every player to select a class."
+                "[LobbyManager] Waiting for all players to select a class."
             );
             return;
         }
+
+        Debug.Log(
+            "[LobbyManager] All players selected their classes. " +
+            "Loading gameplay scene."
+        );
 
         PhotonNetwork.LoadLevel(gameSceneName);
     }
@@ -111,8 +135,8 @@ public class LobbyManager : MonoBehaviourPunCallbacks
         if (changedProps.ContainsKey(SelectedClassKey))
         {
             Debug.Log(
-                $"Player {targetPlayer.ActorNumber} selected: " +
-                targetPlayer.CustomProperties[SelectedClassKey]
+                $"[LobbyManager] Actor {targetPlayer.ActorNumber} " +
+                $"selected: {targetPlayer.CustomProperties[SelectedClassKey]}"
             );
         }
     }
