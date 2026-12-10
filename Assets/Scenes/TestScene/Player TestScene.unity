@@ -14591,7 +14591,7 @@ RectTransform:
   - {fileID: 13970722}
   - {fileID: 1332355007}
   - {fileID: 1552947592}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 7635853066318591668}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -14952,6 +14952,39 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 302984658487512886, guid: cf53aad34d4669f4188e07e570c2b09a, type: 3}
   m_PrefabInstance: {fileID: 1688676454}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1688676456 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7510696969414180849, guid: cf53aad34d4669f4188e07e570c2b09a, type: 3}
+  m_PrefabInstance: {fileID: 1688676454}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &1688676457 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7442127869335856813, guid: cf53aad34d4669f4188e07e570c2b09a, type: 3}
+  m_PrefabInstance: {fileID: 1688676454}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &1688676458 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4500742985288668317, guid: cf53aad34d4669f4188e07e570c2b09a, type: 3}
+  m_PrefabInstance: {fileID: 1688676454}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1692386859
 GameObject:
   m_ObjectHideFlags: 0
@@ -20939,7 +20972,7 @@ Transform:
   m_GameObject: {fileID: 1625190787768799955}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.4457397, z: -0, w: 0.8951626}
-  m_LocalPosition: {x: -3.35, y: 0.56999993, z: -8.38}
+  m_LocalPosition: {x: -3.35, y: 0.252, z: -8.38}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -22653,7 +22686,7 @@ Transform:
   m_GameObject: {fileID: 3343298713987460356}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.2728192, z: -0, w: 0.96206534}
-  m_LocalPosition: {x: -1.386, y: 0.5699998, z: -10.250999}
+  m_LocalPosition: {x: -1.386, y: 0.25199988, z: -10.250999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -24437,7 +24470,7 @@ Transform:
   m_GameObject: {fileID: 5062823932191650984}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.3621328, z: -0, w: 0.9321266}
-  m_LocalPosition: {x: -2.568, y: 0.5700002, z: -9.336}
+  m_LocalPosition: {x: -2.568, y: 0.25200024, z: -9.336}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -25929,7 +25962,19 @@ MonoBehaviour:
     m_ActionId: 6c2ab1b8-8984-453a-af3d-a3c78ae1679a
     m_ActionName: 'Player/Attack[/Mouse/leftButton,/Keyboard/enter]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8454124256238321660}
+        m_TargetAssemblyTypeName: DungeonGame.PlayerRaycastInteractor, Assembly-CSharp
+        m_MethodName: OnInteract
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 852140f2-7766-474d-8707-702459ba45f3
     m_ActionName: 'Player/Interact[/Keyboard/e]'
   - m_PersistentCalls:
@@ -26054,13 +26099,13 @@ MonoBehaviour:
     m_ActionName: 'Player/OnSpecialAbility[/Keyboard/c]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+      - m_Target: {fileID: 8454124256238321661}
+        m_TargetAssemblyTypeName: DungeonGame.PotionController, Assembly-CSharp
+        m_MethodName: OnHealthPotionUse
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -26070,13 +26115,13 @@ MonoBehaviour:
     m_ActionName: 'Player/OnHealthUse[/Keyboard/1]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+      - m_Target: {fileID: 8454124256238321661}
+        m_TargetAssemblyTypeName: DungeonGame.PotionController, Assembly-CSharp
+        m_MethodName: OnManaPotionUse
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -26086,13 +26131,13 @@ MonoBehaviour:
     m_ActionName: 'Player/OnManaUse[/Keyboard/2]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 8454124256238321659}
+        m_TargetAssemblyTypeName: DungeonGame.StatInventoryPanelUI, Assembly-CSharp
+        m_MethodName: TogglePanel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -26102,13 +26147,13 @@ MonoBehaviour:
     m_ActionName: 'Player/PlayerUI Panel[/Keyboard/tab]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+      - m_Target: {fileID: 8454124256238321657}
+        m_TargetAssemblyTypeName: DungeonGame.PlayerJewelReviveInput, Assembly-CSharp
+        m_MethodName: OnJewelUse
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -26728,6 +26773,7 @@ MonoBehaviour:
   abilityInput: {fileID: 7204328878978671603}
   weaponAttack: {fileID: 0}
   wizardAbilityBehavior: {fileID: 7204328878978671604}
+  warriorAbilityBehavior: {fileID: 0}
   playerNameText: {fileID: 0}
   playerClassText: {fileID: 1034999621}
   playerLevelText: {fileID: 1802805051}
@@ -27004,6 +27050,7 @@ GameObject:
   - component: {fileID: 8454124256238321659}
   - component: {fileID: 8454124256238321658}
   - component: {fileID: 8454124256238321657}
+  - component: {fileID: 8454124256238321663}
   m_Layer: 9
   m_Name: WarriorPlayer
   m_TagString: Untagged
@@ -27046,6 +27093,7 @@ Transform:
   - {fileID: 836500421436003087}
   - {fileID: 6169354867943343138}
   - {fileID: 8147859591443229159}
+  - {fileID: 1561562703}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7640637457947025019
@@ -27769,26 +27817,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d20106dd6b7e6749a056bf00212c765, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.PlayerHudUI
-  player: {fileID: 0}
-  inventory: {fileID: 0}
-  hpSlider: {fileID: 0}
-  hpText: {fileID: 0}
-  mpSlider: {fileID: 0}
-  mpText: {fileID: 0}
-  healthPotionIcon: {fileID: 0}
-  healthPotionCountText: {fileID: 0}
-  manaPotionIcon: {fileID: 0}
-  manaPotionCountText: {fileID: 0}
-  reviveJewelIcon: {fileID: 0}
-  reviveJewelCountText: {fileID: 0}
-  abilityZIcon: {fileID: 0}
-  abilityXIcon: {fileID: 0}
-  abilityCIcon: {fileID: 0}
+  player: {fileID: 8454124256238321653}
+  inventory: {fileID: 8454124256238321662}
+  hpSlider: {fileID: 1965349020}
+  hpText: {fileID: 1941298039}
+  mpSlider: {fileID: 633302084}
+  mpText: {fileID: 1354532155}
+  healthPotionIcon: {fileID: 966141598}
+  healthPotionCountText: {fileID: 1200462651}
+  manaPotionIcon: {fileID: 237983013}
+  manaPotionCountText: {fileID: 830961416}
+  reviveJewelIcon: {fileID: 176716925}
+  reviveJewelCountText: {fileID: 1337894297}
+  abilityZIcon: {fileID: 923106458}
+  abilityXIcon: {fileID: 1692386861}
+  abilityCIcon: {fileID: 1721492488}
   cooldownAlpha: 0.35
   readyAlpha: 1
-  weaponIcon: {fileID: 0}
-  weaponDamageText: {fileID: 0}
-  hideWeaponIconWhenNone: 1
+  weaponIcon: {fileID: 2021259402}
+  weaponDamageText: {fileID: 744467997}
+  hideWeaponIconWhenNone: 0
   refreshInterval: 0.05
 --- !u!114 &8454124256238321659
 MonoBehaviour:
@@ -27802,37 +27850,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9eff41032647fa498d30454ca55f129, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.StatInventoryPanelUI
-  player: {fileID: 0}
-  playerMovement: {fileID: 0}
+  player: {fileID: 8454124256238321653}
+  playerMovement: {fileID: 2250187836599531333}
   projectileShooter: {fileID: 0}
-  abilityInput: {fileID: 0}
-  weaponAttack: {fileID: 0}
+  abilityInput: {fileID: 8454124256238321655}
+  weaponAttack: {fileID: 8454124256238321654}
   wizardAbilityBehavior: {fileID: 0}
+  warriorAbilityBehavior: {fileID: 8454124256238321656}
   playerNameText: {fileID: 0}
-  playerClassText: {fileID: 0}
-  playerLevelText: {fileID: 0}
-  experienceText: {fileID: 0}
-  healthText: {fileID: 0}
-  manaText: {fileID: 0}
-  strengthText: {fileID: 0}
-  dexterityText: {fileID: 0}
-  intelligenceText: {fileID: 0}
-  constitutionText: {fileID: 0}
-  wisdomText: {fileID: 0}
-  availablePointsText: {fileID: 0}
-  strengthButton: {fileID: 0}
-  dexterityButton: {fileID: 0}
-  intelligenceButton: {fileID: 0}
-  constitutionButton: {fileID: 0}
-  wisdomButton: {fileID: 0}
-  weaponNameText: {fileID: 0}
-  weaponDescriptionText: {fileID: 0}
-  weaponDamageText: {fileID: 0}
-  healthPotionText: {fileID: 0}
-  manaPotionText: {fileID: 0}
-  keyText: {fileID: 0}
-  reviveCrystalText: {fileID: 0}
-  panel: {fileID: 0}
+  playerClassText: {fileID: 188475707}
+  playerLevelText: {fileID: 2107891368}
+  experienceText: {fileID: 1920594413}
+  healthText: {fileID: 789237029}
+  manaText: {fileID: 463322751}
+  strengthText: {fileID: 1242400775}
+  dexterityText: {fileID: 1341037592}
+  intelligenceText: {fileID: 933625291}
+  constitutionText: {fileID: 457453467}
+  wisdomText: {fileID: 538970353}
+  availablePointsText: {fileID: 1039553640}
+  strengthButton: {fileID: 1213365537}
+  dexterityButton: {fileID: 51390899}
+  intelligenceButton: {fileID: 1179263530}
+  constitutionButton: {fileID: 201852756}
+  wisdomButton: {fileID: 2131870179}
+  weaponNameText: {fileID: 1688676458}
+  weaponDescriptionText: {fileID: 1688676457}
+  weaponDamageText: {fileID: 1688676456}
+  healthPotionText: {fileID: 992774214}
+  manaPotionText: {fileID: 1731000585}
+  keyText: {fileID: 1082739141}
+  reviveCrystalText: {fileID: 27917933}
+  panel: {fileID: 1332355006}
   disableCombatScriptsWhenOpen: 1
 --- !u!114 &8454124256238321660
 MonoBehaviour:
@@ -27885,6 +27934,18 @@ MonoBehaviour:
   manaPotions: 0
   keys: 0
   reviveCrystals: 0
+--- !u!114 &8454124256238321663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7591780077297355333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8380e37e16b6b2049bd6011a1bf7c795, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.PlayerChestInteractor
 --- !u!1 &8462587182150919764
 GameObject:
   m_ObjectHideFlags: 0
@@ -28550,7 +28611,6 @@ SceneRoots:
   - {fileID: 93632577}
   - {fileID: 1633068137069391521}
   - {fileID: 7635853066318591668}
-  - {fileID: 1561562703}
   - {fileID: 1983319367}
   - {fileID: 599315398}
   - {fileID: 733551207}

@@ -15,6 +15,7 @@ namespace DungeonGame
         [SerializeField] private PlayerAbilityInput abilityInput;
         [SerializeField] private WeaponAttack weaponAttack;
         [SerializeField] private WizardAbilityBehavior wizardAbilityBehavior;
+        [SerializeField] private WarriorAbilityBehavior warriorAbilityBehavior;
 
         [Header("Player Information")]
         [SerializeField] private TMP_Text playerNameText;
@@ -99,6 +100,10 @@ namespace DungeonGame
                 if (wizardAbilityBehavior == null)
                     wizardAbilityBehavior =
                         player.GetComponent<WizardAbilityBehavior>();
+
+                if (warriorAbilityBehavior == null)
+                    warriorAbilityBehavior =
+                        player.GetComponent<WarriorAbilityBehavior>();
             }
 
             if (panel != null)
@@ -180,6 +185,8 @@ namespace DungeonGame
 
             if (wizardAbilityBehavior != null)
                 wizardAbilityBehavior.enabled = !locked;
+            if (warriorAbilityBehavior != null)
+                warriorAbilityBehavior.enabled = !locked;
         }
 
         // --------------------------------------------------
@@ -455,6 +462,8 @@ namespace DungeonGame
             weaponAttack = player.GetComponent<WeaponAttack>();
             wizardAbilityBehavior =
                 player.GetComponent<WizardAbilityBehavior>();
+            warriorAbilityBehavior =
+    player.GetComponent<WarriorAbilityBehavior>();
 
             RefreshUI();
         }

@@ -33,9 +33,11 @@ namespace DungeonGame
                 return false;
 
             bool successful;
+            bool destroyPickup = false;
 
             switch (itemDefinition.itemType)
             {
+                // Weapons stay in the world.
                 case InventoryItemType.WarriorWeapon:
                 case InventoryItemType.WizardWeapon:
 
@@ -49,27 +51,41 @@ namespace DungeonGame
                         return false;
                     }
 
-                    // Swap the player's currently equipped weapon.
                     successful = player.EquipWeapon(itemDefinition.weapon);
-
                     break;
 
-                default:
+                // Consumables and keys are collected and removed.
+                case InventoryItemType.HealthPotion:
+                case InventoryItemType.ManaPotion:
+                case InventoryItemType.Key:
+                case InventoryItemType.ReviveCrystal:
 
                     if (player.Inventory == null)
                         return false;
 
                     successful = player.Inventory.TryAddItem(itemDefinition);
-
+                    destroyPickup = true;
                     break;
+
+                default:
+                    Debug.LogWarning(
+                        $"Unsupported item type: {itemDefinition.itemType}",
+                        this
+                    );
+
+                    return false;
             }
 
             if (!successful)
                 return false;
 
-            Debug.Log($"Successfully interacted with {itemDefinition.itemName}!");
+            Debug.Log(
+                $"Successfully collected/equipped {itemDefinition.itemName}!"
+            );
 
-            // Do not destroy the pickup.
+            if (destroyPickup)
+                Destroy(gameObject);
+
             return true;
         }
     }
