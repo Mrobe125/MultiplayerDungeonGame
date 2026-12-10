@@ -2751,7 +2751,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.StatInventoryPanelUI
   player: {fileID: 3994650106470940213}
   playerMovement: {fileID: 6165126849519776148}
-  projectileShooter: {fileID: 0}
+  projectileShooter: {fileID: 4125282128053042693}
   abilityInput: {fileID: 7305361476300738574}
   weaponAttack: {fileID: 0}
   wizardAbilityBehavior: {fileID: 0}
@@ -2827,8 +2827,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d495624fef7590b4f9b7a92959deae01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.PlayerJewelReviveInput
-  player: {fileID: 0}
-  inventory: {fileID: 0}
+  player: {fileID: 3994650106470940213}
+  inventory: {fileID: 1963989167122265147}
   reviveRadius: 10
   reviveAllInRadius: 0
   playerSearchLayers:

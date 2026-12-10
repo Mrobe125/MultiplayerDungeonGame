@@ -31,86 +31,38 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
 
     private Animator _anim;
     private Rigidbody rb;
-
     private Vector2 moveInput;
     private Vector2 lookInput;
-
     private float cameraPitch = 0.0f;
     private bool isGrounded;
     private bool wasGrounded;
 
-    // Animator hashes
+    // Hashes for optimal parameter updates
     private static readonly int HorizontalHash = Animator.StringToHash("Horizontal");
     private static readonly int VerticalHash = Animator.StringToHash("Vertical");
     private static readonly int IsJumpHash = Animator.StringToHash("IsJump");
-
-    // =====================================================
-    // INITIALIZATION
-    // =====================================================
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
         _anim = GetComponent<Animator>();
-
-        if (playerCamera == null && cameraTransform != null)
-        {
-            playerCamera = cameraTransform.GetComponent<Camera>();
-        }
     }
 
     private void Start()
     {
-        SetupPlayer();
-    }
-
-    private void SetupPlayer()
-    {
-        bool isLocal = photonView.IsMine;
-
-        Debug.Log(
-            $"[PlayerMovement] {name} SetupPlayer | IsMine={isLocal}, " +
-            $"Actor={photonView.OwnerActorNr}, " +
-            $"cameraTransform={(cameraTransform != null ? cameraTransform.name : "NULL")}, " +
-            $"playerCamera={(playerCamera != null ? playerCamera.name : "NULL")}"
-        );
-
-        if (isLocal)
+        if (photonView.IsMine)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
 
-            rb.isKinematic = false;
-
-            if (playerCamera != null)
-            {
-                playerCamera.enabled = true;
-            }
+            if (playerCamera != null) playerCamera.enabled = true;
         }
         else
         {
-            // Remote player physics is synced by Photon; disable remote camera and input.
+            if (playerCamera != null) playerCamera.enabled = false;
             rb.isKinematic = true;
-
-            moveInput = Vector2.zero;
-            lookInput = Vector2.zero;
-
-            if (playerCamera != null)
-            {
-                playerCamera.enabled = false;
-            }
-
-            PlayerInput input = GetComponent<PlayerInput>();
-            if (input != null)
-            {
-                input.enabled = false;
-            }
         }
     }
-
-    // =====================================================
-    // NETWORK INITIALIZATION
-    // =====================================================
 
     [PunRPC]
     public void InitializePlayer(Player player)
@@ -119,33 +71,19 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
         id = player.ActorNumber;
     }
 
-    // =====================================================
-    // UPDATE
-    // =====================================================
-
     private void Update()
     {
-        if (!photonView.IsMine)
-            return;
+        if (!photonView.IsMine) return;
 
+        // Ground Check
         wasGrounded = isGrounded;
-
         if (groundCheck != null)
         {
-            isGrounded = Physics.CheckSphere(
-                groundCheck.position,
-                groundDistance,
-                groundLayer
-            );
+            isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundLayer);
         }
         else
         {
-            isGrounded = Physics.Raycast(
-                transform.position,
-                Vector3.down,
-                1.1f,
-                groundLayer
-            );
+            isGrounded = Physics.Raycast(transform.position, Vector3.down, 1.1f, groundLayer);
         }
 
         if (isGrounded && !wasGrounded && _anim != null)
@@ -158,50 +96,32 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
 
     private void FixedUpdate()
     {
-        if (!photonView.IsMine)
-            return;
+        if (!photonView.IsMine) return;
 
         HandleMovement();
     }
 
-    // =====================================================
-    // INPUT SYSTEM CALLBACKS
-    // =====================================================
-
+    #region Input System Callbacks
     public void OnMove(InputAction.CallbackContext context)
     {
-        if (!photonView.IsMine)
-            return;
-
+        if (!photonView.IsMine) return;
         moveInput = context.ReadValue<Vector2>();
-        Debug.Log($"[PlayerMovement] {name} OnMove | phase={context.phase}, moveInput={moveInput}");
     }
 
     public void OnLook(InputAction.CallbackContext context)
     {
-        if (!photonView.IsMine)
-            return;
-
+        if (!photonView.IsMine) return;
         lookInput = context.ReadValue<Vector2>();
     }
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (!photonView.IsMine)
-            return;
+        if (!photonView.IsMine) return;
 
         if (context.performed && isGrounded)
         {
-            rb.linearVelocity = new Vector3(
-                rb.linearVelocity.x,
-                0f,
-                rb.linearVelocity.z
-            );
-
-            rb.AddForce(
-                Vector3.up * jumpForce,
-                ForceMode.Impulse
-            );
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
 
             if (_anim != null)
             {
@@ -209,19 +129,12 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
             }
         }
     }
-
-    // =====================================================
-    // CAMERA LOOK & MOVEMENT
-    // =====================================================
+    #endregion
 
     private void HandleLook()
     {
-        int sensSetting = PlayerPrefs.GetInt("sens", 1);
-        if (sensSetting <= 0)
-            sensSetting = 1;
-
-        float mouseX = lookInput.x * mouseSensitivity * sensSetting;
-        float mouseY = lookInput.y * mouseSensitivity * sensSetting;
+        float mouseX = lookInput.x * mouseSensitivity;
+        float mouseY = lookInput.y * mouseSensitivity;
 
         transform.Rotate(Vector3.up * mouseX);
 
@@ -236,45 +149,24 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
 
     private void HandleMovement()
     {
-        if (cameraTransform == null)
-        {
-            Debug.LogWarning($"[PlayerMovement] {name} HandleMovement stopped: cameraTransform is NULL.");
-            return;
-        }
+        if (cameraTransform == null) return;
 
         Vector3 forward = cameraTransform.forward;
         Vector3 right = cameraTransform.right;
 
         forward.y = 0f;
         right.y = 0f;
-
         forward.Normalize();
         right.Normalize();
 
-        Vector3 moveDirection =
-            (forward * moveInput.y + right * moveInput.x) * moveSpeed;
+        Vector3 moveDirection = (forward * moveInput.y + right * moveInput.x) * moveSpeed;
+        rb.linearVelocity = new Vector3(moveDirection.x, rb.linearVelocity.y, moveDirection.z);
 
-        rb.linearVelocity = new Vector3(
-            moveDirection.x,
-            rb.linearVelocity.y,
-            moveDirection.z
-        );
-
+        // --- Update Blend Tree Animator Parameters ---
         if (_anim != null)
         {
-            _anim.SetFloat(
-                HorizontalHash,
-                moveInput.x,
-                animationDampTime,
-                Time.fixedDeltaTime
-            );
-
-            _anim.SetFloat(
-                VerticalHash,
-                moveInput.y,
-                animationDampTime,
-                Time.fixedDeltaTime
-            );
+            _anim.SetFloat(HorizontalHash, moveInput.x, animationDampTime, Time.fixedDeltaTime);
+            _anim.SetFloat(VerticalHash, moveInput.y, animationDampTime, Time.fixedDeltaTime);
         }
     }
 }

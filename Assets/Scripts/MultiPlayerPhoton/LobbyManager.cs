@@ -1,143 +1,104 @@
-
 using UnityEngine;
+using UnityEngine.UI;
 using Photon.Pun;
-using Photon.Realtime;
 using ExitGames.Client.Photon;
-using Hashtable = ExitGames.Client.Photon.Hashtable;
 
 public class LobbyManager : MonoBehaviourPunCallbacks
 {
-    [Header("Class Prefabs - Must Be Inside Resources")]
-    [SerializeField] private GameObject warriorPrefab;
+    [Header("Available Prefabs (Must be inside Resources/ folder)")]
+    [SerializeField] private GameObject warriorRoguePrefab;
     [SerializeField] private GameObject wizardPrefab;
 
-    private const string SelectedClassKey = "SelectedClass";
-    private const string SelectedPrefabKey = "SelectedPrefab";
+    [Header("Class Selection Buttons (Optional)")]
+    [SerializeField] private Button warriorRogueButton;
+    [SerializeField] private Button wizardButton;
+
+    private string selectedPrefabName;
 
     private void Awake()
     {
-        PhotonNetwork.AutomaticallySyncScene = true;
+        if (warriorRogueButton != null)
+            warriorRogueButton.onClick.AddListener(SelectWarriorRogueClass);
+
+        if (wizardButton != null)
+            wizardButton.onClick.AddListener(SelectWizardClass);
     }
 
-    // Connect to Warrior selection button.
-    public void SelectWarrior()
+    private void OnDestroy()
     {
-        SelectClass("Warrior", warriorPrefab);
+        if (warriorRogueButton != null)
+            warriorRogueButton.onClick.RemoveListener(SelectWarriorRogueClass);
+
+        if (wizardButton != null)
+            wizardButton.onClick.RemoveListener(SelectWizardClass);
     }
 
-    // Connect to Wizard selection button.
-    public void SelectWizard()
+    public override void OnJoinedRoom()
     {
-        SelectClass("Wizard", wizardPrefab);
+        // Assign a default prefab on room join so AssignedPrefab is always present,
+        // or apply an earlier selection if one was already chosen.
+        if (!string.IsNullOrEmpty(selectedPrefabName))
+        {
+            SetAssignedPrefabProperty(selectedPrefabName);
+            return;
+        }
+
+        GameObject defaultPrefab = warriorRoguePrefab != null ? warriorRoguePrefab : wizardPrefab;
+        if (defaultPrefab == null)
+        {
+            Debug.LogError("[LobbyManager] No Warrior/Rogue or Wizard prefab assigned in the Inspector!");
+            return;
+        }
+
+        SetAssignedPrefabProperty(defaultPrefab.name);
     }
 
-    private void SelectClass(string className, GameObject prefab)
+    public void SelectWarriorRogueClass()
     {
+        AssignPrefab(warriorRoguePrefab, "Warrior/Rogue");
+    }
+
+    public void SelectWizardClass()
+    {
+        AssignPrefab(wizardPrefab, "Wizard");
+    }
+
+    private void AssignPrefab(GameObject targetPrefab, string classLabel)
+    {
+        if (targetPrefab == null)
+        {
+            Debug.LogError($"[LobbyManager] {classLabel} prefab is not assigned in the Inspector!");
+            return;
+        }
+
+        selectedPrefabName = targetPrefab.name;
+
         if (!PhotonNetwork.InRoom)
         {
-            Debug.LogWarning(
-                "[LobbyManager] You must be in a Photon room to select a class."
-            );
+            Debug.LogWarning($"[LobbyManager] Selected {classLabel} ({selectedPrefabName}) before joining a room; will apply on room join.");
             return;
         }
 
-        if (prefab == null)
-        {
-            Debug.LogError(
-                $"[LobbyManager] The {className} prefab is not assigned."
-            );
-            return;
-        }
+        SetAssignedPrefabProperty(selectedPrefabName);
+    }
 
-        // Verify that the prefab can be loaded by Photon.
-        GameObject prefabCheck =
-            Resources.Load<GameObject>(prefab.name);
-
-        if (prefabCheck == null)
+    private void SetAssignedPrefabProperty(string prefabName)
+    {
+        Hashtable customProps = new Hashtable
         {
-            Debug.LogError(
-                $"[LobbyManager] {prefab.name} was not found in Resources."
-            );
-            return;
-        }
-
-        Hashtable properties = new Hashtable
-        {
-            { SelectedClassKey, className },
-            { SelectedPrefabKey, prefab.name }
+            { "AssignedPrefab", prefabName }
         };
 
-        PhotonNetwork.LocalPlayer.SetCustomProperties(properties);
-
-        Debug.Log(
-            $"[LobbyManager] Actor {PhotonNetwork.LocalPlayer.ActorNumber} " +
-            $"selected {className} ({prefab.name})."
-        );
+        PhotonNetwork.LocalPlayer.SetCustomProperties(customProps);
+        Debug.Log($"[Lobby] Local Actor {PhotonNetwork.LocalPlayer.ActorNumber} assigned prefab: {prefabName}");
     }
 
-    // Connect to Start Game button.
     public void StartGame(string gameSceneName)
     {
-        if (!PhotonNetwork.IsMasterClient)
+        if (PhotonNetwork.IsMasterClient)
         {
-            Debug.LogWarning(
-                "[LobbyManager] Only the Master Client can start the game."
-            );
-            return;
-        }
-
-        if (!AreAllPlayersAssigned())
-        {
-            Debug.LogWarning(
-                "[LobbyManager] Waiting for all players to select a class."
-            );
-            return;
-        }
-
-        Debug.Log(
-            "[LobbyManager] All players selected their classes. " +
-            "Loading gameplay scene."
-        );
-
-        PhotonNetwork.LoadLevel(gameSceneName);
-    }
-
-    private bool AreAllPlayersAssigned()
-    {
-        if (PhotonNetwork.CurrentRoom == null)
-            return false;
-
-        foreach (Player player in PhotonNetwork.CurrentRoom.Players.Values)
-        {
-            if (!player.CustomProperties.TryGetValue(
-                    SelectedClassKey, out object classValue))
-                return false;
-
-            if (!player.CustomProperties.TryGetValue(
-                    SelectedPrefabKey, out object prefabValue))
-                return false;
-
-            if (classValue == null || prefabValue == null)
-                return false;
-
-            if (string.IsNullOrEmpty(classValue.ToString()) ||
-                string.IsNullOrEmpty(prefabValue.ToString()))
-                return false;
-        }
-
-        return true;
-    }
-
-    public override void OnPlayerPropertiesUpdate(
-        Player targetPlayer,
-        Hashtable changedProps)
-    {
-        if (changedProps.ContainsKey(SelectedClassKey))
-        {
-            Debug.Log(
-                $"[LobbyManager] Actor {targetPlayer.ActorNumber} " +
-                $"selected: {targetPlayer.CustomProperties[SelectedClassKey]}"
-            );
+            PhotonNetwork.AutomaticallySyncScene = true;
+            PhotonNetwork.LoadLevel(gameSceneName);
         }
     }
 }

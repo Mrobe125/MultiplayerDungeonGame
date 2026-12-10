@@ -515,8 +515,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ae2d61e8df1dbf4bb50d32f255c43fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyManager
-  warriorPrefab: {fileID: 1861146188512957292, guid: d095ac08d961b8a419f2c1e041f609eb, type: 3}
+  warriorRoguePrefab: {fileID: 1861146188512957292, guid: d095ac08d961b8a419f2c1e041f609eb, type: 3}
   wizardPrefab: {fileID: 2654979761214453597, guid: 65d007971fa4ebe4a8f6b17b3890a282, type: 3}
+  warriorRogueButton: {fileID: 6624858}
+  wizardButton: {fileID: 1807541643}
 --- !u!1 &21423413
 GameObject:
   m_ObjectHideFlags: 0
@@ -2446,14 +2448,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MenuUI
   mainScreen: {fileID: 146741198}
   lobbyScreen: {fileID: 2047390759}
-  settingsScreen: {fileID: 1693051070}
   createRoomButton: {fileID: 362943303}
   joinRoomButton: {fileID: 617029159}
-  warningAnim: {fileID: 562132646}
-  warning: {fileID: 562132644}
   playerListText: {fileID: 1569298043}
   startGameButton: {fileID: 1581201558}
-  lobbyNameText: {fileID: 1671769022}
 --- !u!1 &469421834
 GameObject:
   m_ObjectHideFlags: 0

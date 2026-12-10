@@ -1,13 +1,9 @@
-
-using Photon.Pun;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using Photon.Pun;
 
 public class NetworkManager : MonoBehaviourPunCallbacks
 {
     public static NetworkManager instance;
-
-    private bool isLoadingScene;
 
     private void Awake()
     {
@@ -16,7 +12,11 @@ public class NetworkManager : MonoBehaviourPunCallbacks
             instance = this;
             DontDestroyOnLoad(gameObject);
 
-            PhotonNetwork.AutomaticallySyncScene = true;
+            PhotonView view = GetComponent<PhotonView>();
+            if (view != null && view.ViewID == 0)
+            {
+                view.ViewID = 7;
+            }
         }
         else if (instance != this)
         {
@@ -26,84 +26,41 @@ public class NetworkManager : MonoBehaviourPunCallbacks
 
     private void Start()
     {
-        if (!PhotonNetwork.IsConnected)
-        {
-            PhotonNetwork.ConnectUsingSettings();
-        }
+        PhotonNetwork.ConnectUsingSettings(); //connect to the server
+        Debug.Log("Connecting to Photon server...");
     }
 
     public void CreateRoom(string roomName)
     {
-        if (PhotonNetwork.IsConnectedAndReady)
-        {
-            PhotonNetwork.CreateRoom(roomName);
-        }
+        PhotonNetwork.CreateRoom(roomName);
+        Debug.Log("Room Created: " + roomName);
     }
 
     public void JoinRoom(string roomName)
     {
-        if (PhotonNetwork.IsConnectedAndReady)
-        {
-            PhotonNetwork.JoinRoom(roomName);
-        }
+        PhotonNetwork.JoinRoom(roomName);
+        Debug.Log("Joined Room: " + roomName);
     }
 
-    // =====================================================
-    // NETWORK SCENE LOADING
-    // =====================================================
-
+    [PunRPC]
     public void ChangeScene(string sceneName)
     {
-        if (!PhotonNetwork.InRoom)
-        {
-            LoadOfflineScene(sceneName);
-            return;
-        }
-
-        if (!PhotonNetwork.IsMasterClient)
-        {
-            Debug.LogWarning(
-                "Only the Master Client can change the network scene."
-            );
-            return;
-        }
-
-        if (isLoadingScene)
-        {
-            Debug.LogWarning(
-                "A scene transition is already in progress."
-            );
-            return;
-        }
-
-        isLoadingScene = true;
-
-        Debug.Log("Photon loading scene: " + sceneName);
-
         PhotonNetwork.LoadLevel(sceneName);
     }
 
-    public void LoadOfflineScene(string sceneName)
+
+
+    //test methods
+    /*public override void OnConnectedToMaster()
     {
-        if (isLoadingScene)
-            return;
-
-        isLoadingScene = true;
-
-        SceneManager.LoadScene(sceneName);
+        Debug.Log("Connected to Master server.");
+        CreateRoom("TestRoom");
     }
 
-    // =====================================================
-    // RESET SCENE LOADING STATE
-    // =====================================================
-
-    public override void OnJoinedRoom()
+    public override void OnCreatedRoom()
     {
-        isLoadingScene = false;
-    }
+        Debug.Log("Created Room: " + PhotonNetwork.CurrentRoom.Name);
+    }*/
 
-    public override void OnLeftRoom()
-    {
-        isLoadingScene = false;
-    }
+
 }
