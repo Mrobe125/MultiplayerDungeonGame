@@ -46,22 +46,46 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
     {
         rb = GetComponent<Rigidbody>();
         _anim = GetComponent<Animator>();
+
+        if (playerCamera == null && cameraTransform != null)
+            playerCamera = cameraTransform.GetComponent<Camera>();
+
+        // Disable remote camera & AudioListener immediately so it cannot take over after spawn
+        bool isLocal = !PhotonNetwork.InRoom || photonView.IsMine;
+        ApplyCameraState(isLocal);
     }
 
     private void Start()
     {
-        if (photonView.IsMine)
+        bool isLocal = !PhotonNetwork.InRoom || photonView.IsMine;
+        ApplyCameraState(isLocal);
+
+        if (isLocal)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
-
-            if (playerCamera != null) playerCamera.enabled = true;
         }
         else
         {
-            if (playerCamera != null) playerCamera.enabled = false;
             rb.isKinematic = true;
         }
+    }
+
+    private void ApplyCameraState(bool isLocal)
+    {
+        if (playerCamera == null) return;
+
+        playerCamera.enabled = isLocal;
+
+        AudioListener listener = playerCamera.GetComponent<AudioListener>();
+        if (listener != null)
+            listener.enabled = isLocal;
+
+        // Only tag the local player's camera as MainCamera to avoid Camera.main conflicts
+        if (isLocal)
+            playerCamera.tag = "MainCamera";
+        else if (playerCamera.CompareTag("MainCamera"))
+            playerCamera.tag = "Untagged";
     }
 
     [PunRPC]
