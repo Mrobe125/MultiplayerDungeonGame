@@ -2128,7 +2128,6 @@ GameObject:
   - component: {fileID: 2606011372957109964}
   - component: {fileID: 1683076605549602010}
   - component: {fileID: 1449225608153766306}
-  - component: {fileID: 7609492627737398247}
   - component: {fileID: 1452433918259836250}
   m_Layer: 9
   m_Name: Rouge Player
@@ -2523,6 +2522,7 @@ MonoBehaviour:
   moveSpeed: 5
   jumpForce: 5
   cameraTransform: {fileID: 6640593006745878914}
+  playerCamera: {fileID: 0}
   mouseSensitivity: 0.1
   maxPitch: 80
   minPitch: -80
@@ -2847,21 +2847,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8380e37e16b6b2049bd6011a1bf7c795, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.PlayerChestInteractor
---- !u!114 &7609492627737398247
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1861146188512957292}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2478a2bee5f543b45a4d9b5bd6e63bce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.PhotonPlayerCameraInput
-  playerInput: {fileID: 1165980321005127595}
-  cameraRig: {fileID: 5452668460928046794}
-  playerCamera: {fileID: 1485871139491166834}
 --- !u!114 &1452433918259836250
 MonoBehaviour:
   m_ObjectHideFlags: 0
