@@ -1,4 +1,5 @@
 
+using Photon.Pun;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,6 +10,7 @@ namespace DungeonGame
         [Header("References")]
         [SerializeField] private DungeonPlayer player;
         [SerializeField] private PlayerInventory inventory;
+        private PhotonView _photonView;
 
         [Header("Potion Values")]
         [SerializeField, Min(1)] private int healthRestoreAmount = 50;
@@ -21,6 +23,22 @@ namespace DungeonGame
 
             if (inventory == null)
                 inventory = GetComponent<PlayerInventory>();
+
+            if (player != null)
+                _photonView = player.photonView;
+            if (_photonView == null)
+                _photonView = GetComponentInParent<PhotonView>();
+        }
+
+        private bool CanUsePotion(InputAction.CallbackContext context)
+        {
+            if (!context.performed || player == null || inventory == null)
+                return false;
+
+            if (PhotonNetwork.InRoom && (_photonView == null || !_photonView.IsMine))
+                return false;
+
+            return true;
         }
 
         public void OnHealthPotionUse(

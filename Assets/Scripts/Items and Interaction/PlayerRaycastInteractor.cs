@@ -1,7 +1,8 @@
 
+using Photon.Pun;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using TMPro;
 
 namespace DungeonGame
 {
@@ -11,6 +12,7 @@ namespace DungeonGame
         [SerializeField] private DungeonPlayer player;
         [SerializeField] private Camera playerCamera;
         [SerializeField] private TMP_Text interactionPrompt;
+        private PhotonView _photonView;
 
         [Header("Raycast Settings")]
         [SerializeField] private float interactDistance = 3f;
@@ -25,6 +27,11 @@ namespace DungeonGame
 
             if (playerCamera == null)
                 playerCamera = Camera.main;
+
+            if (player != null)
+                _photonView = player.photonView;
+            if (_photonView == null)
+                _photonView = GetComponentInParent<PhotonView>();
 
             UpdatePrompt("");
         }
@@ -85,7 +92,11 @@ namespace DungeonGame
         {
             Debug.Log($"Interact event received: {context.phase}");
 
+
             if (!context.performed)
+                return;
+
+            if (PhotonNetwork.InRoom && (_photonView == null || !_photonView.IsMine))
                 return;
 
             Debug.Log("Interact button performed!");
@@ -103,6 +114,7 @@ namespace DungeonGame
             Debug.Log($"Interaction result: {success}");
 
             CheckForInteractable();
+
         }
 
         private void UpdatePrompt(string message)

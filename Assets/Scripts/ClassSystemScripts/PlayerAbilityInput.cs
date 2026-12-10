@@ -7,6 +7,7 @@ namespace DungeonGame
     public class PlayerAbilityInput : MonoBehaviour
     {
         [SerializeField] private DungeonPlayer player;
+
         private PhotonView _photonView;
 
         private void Awake()
@@ -16,20 +17,26 @@ namespace DungeonGame
 
             if (player != null)
                 _photonView = player.photonView;
+
+            if (_photonView == null)
+                _photonView = GetComponentInParent<PhotonView>();
         }
 
-        private bool CanProcessLocalInput()
+        private bool CanProcessLocalInput(InputAction.CallbackContext context)
         {
-            if (player == null) return false;
-            if (PhotonNetwork.InRoom && _photonView != null && !_photonView.IsMine) return false;
+            if (!context.performed || player == null)
+                return false;
+
+            if (PhotonNetwork.InRoom && (_photonView == null || !_photonView.IsMine))
+                return false;
+
             return true;
         }
 
         // Bind to Z input action (Invoke Unity Events)
         public void OnMainAbilityOne(InputAction.CallbackContext context)
         {
-            CanProcessLocalInput();
-            if (!context.performed || player == null) return;
+            if (!CanProcessLocalInput(context)) return;
             player.UseMainAbility(0);
             Debug.Log($"[{player.name}] Main Ability One used!", this);
         }
@@ -37,21 +44,17 @@ namespace DungeonGame
         // Bind to X input action (Invoke Unity Events)
         public void OnMainAbilityTwo(InputAction.CallbackContext context)
         {
-            CanProcessLocalInput();
-            if (!context.performed || player == null) return;
+            if (!CanProcessLocalInput(context)) return;
             player.UseMainAbility(1);
             Debug.Log($"[{player.name}] Main Ability Two used!", this);
-
         }
 
         // Bind to C input action (Invoke Unity Events)
         public void OnSpecialAbility(InputAction.CallbackContext context)
         {
-            CanProcessLocalInput();
-            if (!context.performed || player == null) return;
+            if (!CanProcessLocalInput(context)) return;
             player.UseSpecialAbility();
             Debug.Log($"[{player.name}] Special Ability used!", this);
-
         }
     }
 }

@@ -10,6 +10,9 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
     [HideInInspector] public int id;
     public Player photonPlayer;
 
+    [Header("Input")]
+    [SerializeField] private PlayerInput playerInput;
+
     [Header("Movement Settings")]
     [SerializeField] private float moveSpeed = 5.0f;
     [SerializeField] private float jumpForce = 5.0f;
@@ -47,18 +50,22 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
         rb = GetComponent<Rigidbody>();
         _anim = GetComponent<Animator>();
 
+        if (playerInput == null)
+            playerInput = GetComponent<PlayerInput>();
+
         if (playerCamera == null && cameraTransform != null)
             playerCamera = cameraTransform.GetComponent<Camera>();
 
-        // Disable remote camera & AudioListener immediately so it cannot take over after spawn
         bool isLocal = !PhotonNetwork.InRoom || photonView.IsMine;
         ApplyCameraState(isLocal);
+        ApplyInputState(isLocal);
     }
 
     private void Start()
     {
         bool isLocal = !PhotonNetwork.InRoom || photonView.IsMine;
         ApplyCameraState(isLocal);
+        ApplyInputState(isLocal);
 
         if (isLocal)
         {
@@ -81,11 +88,16 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
         if (listener != null)
             listener.enabled = isLocal;
 
-        // Only tag the local player's camera as MainCamera to avoid Camera.main conflicts
         if (isLocal)
             playerCamera.tag = "MainCamera";
         else if (playerCamera.CompareTag("MainCamera"))
             playerCamera.tag = "Untagged";
+    }
+
+    private void ApplyInputState(bool isLocal)
+    {
+        if (playerInput != null)
+            playerInput.enabled = isLocal;
     }
 
     [PunRPC]
@@ -99,7 +111,6 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
     {
         if (!photonView.IsMine) return;
 
-        // Ground Check
         wasGrounded = isGrounded;
         if (groundCheck != null)
         {
@@ -186,7 +197,6 @@ public class PlayerMovement : MonoBehaviourPunCallbacks
         Vector3 moveDirection = (forward * moveInput.y + right * moveInput.x) * moveSpeed;
         rb.linearVelocity = new Vector3(moveDirection.x, rb.linearVelocity.y, moveDirection.z);
 
-        // --- Update Blend Tree Animator Parameters ---
         if (_anim != null)
         {
             _anim.SetFloat(HorizontalHash, moveInput.x, animationDampTime, Time.fixedDeltaTime);
