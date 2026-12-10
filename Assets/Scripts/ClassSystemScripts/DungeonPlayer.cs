@@ -59,7 +59,7 @@ namespace DungeonGame
         public PlayerClass Class =>
             classDefinition != null
                 ? classDefinition.playerClass
-                : PlayerClass.Warrior;
+                : PlayerClass.Rouge;
 
         public int Level => level;
         public int CurrentHP => currentHP;
@@ -497,7 +497,7 @@ namespace DungeonGame
             currentMP -= ability.manaCost;
             cooldownRemaining[slot] = ability.cooldownSeconds;
 
-            if (ability.requiredClass == PlayerClass.Warrior &&
+            if (ability.requiredClass == PlayerClass.Rouge &&
                 warriorAbilities != null)
             {
                 warriorAbilities.Execute(ability);

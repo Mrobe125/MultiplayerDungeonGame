@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace DungeonGame
 {
-    public enum PlayerClass { Warrior, Wizard }
+    public enum PlayerClass { Rouge, Wizard }
 
     public enum DamageType
     {
