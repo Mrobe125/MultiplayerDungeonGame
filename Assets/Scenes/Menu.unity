@@ -515,7 +515,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ae2d61e8df1dbf4bb50d32f255c43fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyManager
-  warriorPrefab: {fileID: 48502067697118437, guid: 993e56f25651d014a9af8a939b595ee8, type: 3}
+  warriorPrefab: {fileID: 1861146188512957292, guid: d095ac08d961b8a419f2c1e041f609eb, type: 3}
   wizardPrefab: {fileID: 2654979761214453597, guid: 65d007971fa4ebe4a8f6b17b3890a282, type: 3}
 --- !u!1 &21423413
 GameObject:
@@ -3745,7 +3745,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Warrior
+  m_text: Rouge
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 49715084dd1599745bd144a0c94a6242, type: 2}
   m_sharedMaterial: {fileID: -5570975785997076061, guid: 49715084dd1599745bd144a0c94a6242, type: 2}
