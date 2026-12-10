@@ -7,15 +7,29 @@ public class NetworkDungeonManager : MonoBehaviourPunCallbacks
     [SerializeField] private DungeonGenerator dungeonGenerator;
 
     private const string SEED_KEY = "DungeonSeed";
+    private int _lastAppliedSeed;
+    private bool _hasGenerated;
 
     private void Start()
     {
         if (dungeonGenerator == null)
             dungeonGenerator = GetComponent<DungeonGenerator>();
 
+        if (dungeonGenerator == null)
+        {
+            Debug.LogError("[NetworkDungeonManager] Missing DungeonGenerator reference.", this);
+            return;
+        }
+
+        if (!PhotonNetwork.InRoom || PhotonNetwork.CurrentRoom == null)
+        {
+            int offlineSeed = Random.Range(int.MinValue, int.MaxValue);
+            ApplySeed(offlineSeed);
+            return;
+        }
+
         if (PhotonNetwork.IsMasterClient)
         {
-            // MasterClient generates a random seed and shares it via Room Custom Properties
             int seed = Random.Range(int.MinValue, int.MaxValue);
 
             Hashtable props = new Hashtable
@@ -24,27 +38,32 @@ public class NetworkDungeonManager : MonoBehaviourPunCallbacks
             };
 
             PhotonNetwork.CurrentRoom.SetCustomProperties(props);
-
-            // Generate locally on MasterClient
-            dungeonGenerator.GenerateDungeon(seed);
+            ApplySeed(seed);
         }
-        else
+        else if (PhotonNetwork.CurrentRoom.CustomProperties.TryGetValue(SEED_KEY, out object seedObj))
         {
-            // Client checks if the seed was already set before loading into the room
-            if (PhotonNetwork.CurrentRoom.CustomProperties.TryGetValue(SEED_KEY, out object seedObj))
-            {
-                dungeonGenerator.GenerateDungeon((int)seedObj);
-            }
+            ApplySeed((int)seedObj);
         }
     }
 
-    // Handles late-joining clients or property synchronization events
     public override void OnRoomPropertiesUpdate(Hashtable propertiesThatChanged)
     {
-        if (!PhotonNetwork.IsMasterClient && propertiesThatChanged.ContainsKey(SEED_KEY))
+        if (PhotonNetwork.IsMasterClient || dungeonGenerator == null)
+            return;
+
+        if (propertiesThatChanged.TryGetValue(SEED_KEY, out object seedObj))
         {
-            int seed = (int)propertiesThatChanged[SEED_KEY];
-            dungeonGenerator.GenerateDungeon(seed);
+            ApplySeed((int)seedObj);
         }
+    }
+
+    private void ApplySeed(int seed)
+    {
+        if (_hasGenerated && _lastAppliedSeed == seed)
+            return;
+
+        _hasGenerated = true;
+        _lastAppliedSeed = seed;
+        dungeonGenerator.GenerateDungeon(seed);
     }
 }

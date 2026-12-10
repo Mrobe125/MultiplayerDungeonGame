@@ -1,11 +1,15 @@
 using System.Collections.Generic;
+using ExitGames.Client.Photon;
+using Photon.Pun;
 using UnityEngine;
 
-public class ResourceSpawner : MonoBehaviour
+public class ResourceSpawner : MonoBehaviourPunCallbacks
 {
+    private const string DungeonSeedKey = "DungeonSeed";
+
     [Header("Resource Settings")]
     [SerializeField] private List<GameObject> resourcePrefabs = new List<GameObject>();
-    [SerializeField] private int resourceCount;
+    [SerializeField, Range(0, 100)] private int resourceCount;
 
     [Header("Spawn Area Settings")]
     [SerializeField] private float _distanceBewteenCheck;
@@ -25,11 +29,76 @@ public class ResourceSpawner : MonoBehaviour
     [SerializeField] private LayerMask resourceLayer;
 
     private Bounds roomBounds;
+    private bool _hasSpawned;
 
     private void Start()
     {
         CalculateBounds();
-        SpawnResource();
+
+        if (!PhotonNetwork.InRoom || PhotonNetwork.CurrentRoom == null)
+        {
+            TrySpawnWithSeed(0);
+            return;
+        }
+
+        if (PhotonNetwork.CurrentRoom.CustomProperties != null &&
+            PhotonNetwork.CurrentRoom.CustomProperties.TryGetValue(DungeonSeedKey, out object seedObj) &&
+            seedObj is int roomSeed)
+        {
+            TrySpawnWithSeed(roomSeed);
+        }
+    }
+
+    public override void OnRoomPropertiesUpdate(Hashtable propertiesThatChanged)
+    {
+        if (_hasSpawned || propertiesThatChanged == null)
+            return;
+
+        if (propertiesThatChanged.TryGetValue(DungeonSeedKey, out object seedObj) &&
+            seedObj is int roomSeed)
+        {
+            TrySpawnWithSeed(roomSeed);
+        }
+    }
+
+    private void TrySpawnWithSeed(int dungeonSeed)
+    {
+        if (_hasSpawned)
+            return;
+
+        _hasSpawned = true;
+
+        int combinedSeed = ComputeSpawnerSeed(dungeonSeed);
+        Random.State previousState = Random.state;
+
+        try
+        {
+            Random.InitState(combinedSeed);
+            SpawnResource();
+        }
+        finally
+        {
+            Random.state = previousState;
+        }
+    }
+
+    private int ComputeSpawnerSeed(int dungeonSeed)
+    {
+        Vector3 pos = transform.position;
+        int posX = Mathf.RoundToInt(pos.x * 100f);
+        int posY = Mathf.RoundToInt(pos.y * 100f);
+        int posZ = Mathf.RoundToInt(pos.z * 100f);
+        int nameHash = gameObject.name.GetHashCode();
+
+        unchecked
+        {
+            int hash = dungeonSeed;
+            hash = hash * 31 + nameHash;
+            hash = hash * 31 + posX;
+            hash = hash * 31 + posY;
+            hash = hash * 31 + posZ;
+            return hash;
+        }
     }
 
     private void CalculateBounds()
@@ -102,6 +171,9 @@ public class ResourceSpawner : MonoBehaviour
                     int randomIndex = Random.Range(0, resourcePrefabs.Count);
                     GameObject selectedPrefab = resourcePrefabs[randomIndex];
 
+                    if (selectedPrefab == null)
+                        continue;
+
                     Quaternion rotation = GetWallFacingRotation(hit.point);
 
                     Instantiate(
@@ -130,21 +202,14 @@ public class ResourceSpawner : MonoBehaviour
         );
 
         if (closestDistance == distanceToNorthWall)
-        {
             return Quaternion.Euler(0f, 180f, 0f);
-        }
 
         if (closestDistance == distanceToSouthWall)
-        {
             return Quaternion.Euler(0f, 0f, 0f);
-        }
 
         if (closestDistance == distanceToEastWall)
-        {
             return Quaternion.Euler(0f, -90f, 0f);
-        }
 
         return Quaternion.Euler(0f, 90f, 0f);
     }
 }
-

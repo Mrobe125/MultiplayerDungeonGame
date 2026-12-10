@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using ExitGames.Client.Photon;
 using Photon.Pun;
@@ -15,7 +14,7 @@ namespace DungeonGame
         private const byte PlayerExitedEvent = 72;
 
         [Header("Exit Settings")]
-        [SerializeField] private string nextSceneName = "MainMenu";
+        [SerializeField] private string nextSceneName = "Menu";
         [SerializeField] private float exitDelay = 2f;
 
         [Header("Testing")]
@@ -32,6 +31,7 @@ namespace DungeonGame
 
         private BoxCollider exitTrigger;
         private bool exitStarted;
+        private bool sceneLoadRequested;
 
         private void Awake()
         {
@@ -260,17 +260,33 @@ namespace DungeonGame
         // LOAD MENU
         // =====================================================
 
-        private bool sceneLoadRequested;
-
         private void LoadNextScene()
         {
-            if (NetworkManager.instance == null)
+            if (sceneLoadRequested)
+                return;
+
+            if (!PhotonNetwork.InRoom)
             {
-                Debug.LogError("NetworkManager instance was not found!");
+                sceneLoadRequested = true;
+                SceneManager.LoadScene(nextSceneName);
                 return;
             }
 
-            NetworkManager.instance.ChangeScene(nextSceneName);
+            if (!PhotonNetwork.IsMasterClient)
+                return;
+
+            if (NetworkManager.instance == null || NetworkManager.instance.photonView == null)
+            {
+                Debug.LogError("NetworkManager instance or PhotonView was not found!");
+                return;
+            }
+
+            sceneLoadRequested = true;
+            NetworkManager.instance.photonView.RPC(
+                nameof(NetworkManager.ChangeScene),
+                RpcTarget.All,
+                nextSceneName
+            );
         }
 
         // =====================================================
