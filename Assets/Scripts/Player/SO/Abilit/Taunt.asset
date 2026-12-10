@@ -15,8 +15,8 @@ MonoBehaviour:
   displayName: Taunt
   requiredClass: 0
   effect: 5
-  manaCost: 5
-  cooldownSeconds: 3.5
+  manaCost: 15
+  cooldownSeconds: 5
   durationSeconds: 0
   powerMultiplier: 2
   description: 

@@ -872,8 +872,8 @@ Transform:
   m_GameObject: {fileID: 2323384519705852954}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.7335901, y: 2.32, z: -7.1915703}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -2.7335901, y: 2.32, z: -7.1946}
+  m_LocalScale: {x: 1, y: 1, z: 1.118}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3177946778134495915}
@@ -1125,6 +1125,10 @@ MonoBehaviour:
   - {fileID: 7099188382148274332}
   - {fileID: 4024447664619242331}
   footprint: {fileID: 2411630472865169450}
+  enemySpawnPoint: {fileID: 0}
+  patrolPoints: []
+  enemyTypes: []
+  maxEnemySpawn: 0
 --- !u!65 &2411630472865169450
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1287,7 +1291,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 2.5, y: 0, z: 2.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1.1522}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1299973059901349735}

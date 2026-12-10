@@ -247,6 +247,10 @@ MonoBehaviour:
   doors:
   - {fileID: 4489931089244920847}
   footprint: {fileID: 152005630219902456}
+  enemySpawnPoint: {fileID: 0}
+  patrolPoints: []
+  enemyTypes: []
+  maxEnemySpawn: 0
 --- !u!65 &152005630219902456
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -492,7 +496,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 408112, guid: c6cb56b5c70f4f14ebf96689fda29f2c, type: 3}
       propertyPath: m_LocalScale.y
-      value: -1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 408112, guid: c6cb56b5c70f4f14ebf96689fda29f2c, type: 3}
       propertyPath: m_LocalPosition.x

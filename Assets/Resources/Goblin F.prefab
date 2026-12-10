@@ -3801,6 +3801,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyHealthTest
   maxHealth: 100
   experienceReward: 50
+  damageParticlePrefab: {fileID: 4668317558890012974, guid: 4f2b6c764a80ea649bb5c0d598927f3c, type: 3}
+  damageEffectLifetime: 1
 --- !u!114 &4420843683224232778
 MonoBehaviour:
   m_ObjectHideFlags: 0

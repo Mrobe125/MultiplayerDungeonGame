@@ -119,7 +119,9 @@ public class WeaponAttack : MonoBehaviour
                 {
                     enemy.TakeDamage(
                         damageDealt,
-                        player.gameObject
+                        player.gameObject,
+                        hit.point,
+                        hit.normal
                     );
                 }
                 else

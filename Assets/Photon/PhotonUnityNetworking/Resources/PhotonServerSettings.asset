@@ -51,6 +51,8 @@ MonoBehaviour:
   - RpcApplyExperience
   - RpcDestroySceneEnemy
   - RpcReceiveEnemyDamage
+  - RpcPlayDamageEffect
+  - RpcSyncHealth
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 0
