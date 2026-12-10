@@ -1,11 +1,12 @@
 
-using Photon.Pun;
 using UnityEngine;
+using Photon.Pun;
 
 namespace DungeonGame
 {
     [RequireComponent(typeof(PhotonView))]
-    public class PhotonLocalPlayerSetup : MonoBehaviour
+    public class PhotonLocalPlayerSetup : MonoBehaviour,
+        IPunInstantiateMagicCallback
     {
         [Header("Local Player Camera")]
         [SerializeField] private Camera[] playerCameras;
@@ -16,6 +17,7 @@ namespace DungeonGame
         [SerializeField] private Behaviour[] localOnlyBehaviours;
 
         private PhotonView photonView;
+        private bool setupComplete;
 
         private void Awake()
         {
@@ -24,31 +26,68 @@ namespace DungeonGame
 
         private void Start()
         {
+            SetupLocalPlayer();
+        }
+
+        // Called by Photon after network instantiation.
+        public void OnPhotonInstantiate(PhotonMessageInfo info)
+        {
+            SetupLocalPlayer();
+        }
+
+        private void SetupLocalPlayer()
+        {
+            if (setupComplete)
+                return;
+
+            if (photonView == null)
+                photonView = GetComponent<PhotonView>();
+
+            if (photonView == null)
+            {
+                Debug.LogError(
+                    $"{name}: PhotonView was not found!",
+                    this
+                );
+                return;
+            }
+
             bool isLocalPlayer = photonView.IsMine;
 
-            // Only the owning player can use this camera.
+            // CAMERA
             foreach (Camera playerCamera in playerCameras)
             {
                 if (playerCamera != null)
                     playerCamera.enabled = isLocalPlayer;
             }
 
-            // Only the owning player can hear through this AudioListener.
+            // AUDIO
             foreach (AudioListener listener in audioListeners)
             {
                 if (listener != null)
                     listener.enabled = isLocalPlayer;
             }
 
-            // Only the owning player gets gameplay controls.
+            // LOCAL PLAYER CONTROLS
             foreach (Behaviour behaviour in localOnlyBehaviours)
             {
                 if (behaviour != null)
+                {
                     behaviour.enabled = isLocalPlayer;
+
+                    Debug.Log(
+                        $"{name}: {behaviour.GetType().Name} " +
+                        $"Enabled = {isLocalPlayer}"
+                    );
+                }
             }
 
+            setupComplete = true;
+
             Debug.Log(
-                $"{gameObject.name}: Local Player = {isLocalPlayer}"
+                $"{name}: Local Player = {isLocalPlayer}, " +
+                $"Actor Number = {photonView.OwnerActorNr}, " +
+                $"Photon View ID = {photonView.ViewID}"
             );
         }
     }

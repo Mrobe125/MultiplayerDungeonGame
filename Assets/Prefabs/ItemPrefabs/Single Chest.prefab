@@ -272,7 +272,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 670e4368a4a159d43b4b01a1b7875fa3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChestInteract
-  requiresKey: 1
+  requiresKey: 0
   opened: 0
   possibleItemPrefabs:
   - {fileID: 4377127011301127160, guid: e4237fbd3e80dca4d8df598764370a8b, type: 3}
