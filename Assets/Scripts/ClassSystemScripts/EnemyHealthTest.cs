@@ -19,6 +19,7 @@ namespace DungeonGame
 
         private float currentHealth;
         private bool isDead;
+        private bool deathProcessed;
 
         private PhotonView enemyPhotonView;
 
@@ -36,29 +37,16 @@ namespace DungeonGame
         // DAMAGE ENTRY POINTS
         // =====================================================
 
-        // IDamageable implementation.
         public void TakeDamage(float amount)
         {
-            TakeDamage(
-                amount,
-                null,
-                transform.position,
-                Vector3.up
-            );
+            TakeDamage(amount, null, transform.position, Vector3.up);
         }
 
-        // Used by projectiles or attacks that know the attacker.
         public void TakeDamage(float amount, GameObject attacker)
         {
-            TakeDamage(
-                amount,
-                attacker,
-                transform.position,
-                Vector3.up
-            );
+            TakeDamage(amount, attacker, transform.position, Vector3.up);
         }
 
-        // Used by melee attacks that know the exact hit location.
         public void TakeDamage(
             float amount,
             GameObject attacker,
@@ -83,15 +71,11 @@ namespace DungeonGame
                     attacker.GetComponent<PhotonView>();
 
                 if (attackerView == null)
-                {
-                    attackerView =
-                        attacker.GetComponentInParent<PhotonView>();
-                }
+                    attackerView = attacker.GetComponentInParent<PhotonView>();
 
                 if (attackerView == null || !attackerView.IsMine)
                     return;
 
-                // Send the damage request to the Master Client.
                 enemyPhotonView.RPC(
                     nameof(RpcApplyDamage),
                     RpcTarget.MasterClient,
@@ -103,7 +87,6 @@ namespace DungeonGame
             }
             else
             {
-                // Offline damage.
                 ApplyDamageInternal(
                     amount,
                     attacker,
@@ -125,18 +108,14 @@ namespace DungeonGame
             Vector3 hitNormal,
             PhotonMessageInfo info)
         {
-            // Only the Master Client controls enemy health.
             if (!PhotonNetwork.IsMasterClient || isDead || amount <= 0f)
                 return;
 
-            PhotonView attackerView =
-                PhotonView.Find(attackerViewID);
+            PhotonView attackerView = PhotonView.Find(attackerViewID);
 
             if (attackerView == null)
                 return;
 
-            // Verify that the damage request came from
-            // the owner of the attacking player's PhotonView.
             if (attackerView.OwnerActorNr != info.Sender.ActorNumber)
                 return;
 
@@ -161,11 +140,7 @@ namespace DungeonGame
             if (isDead || amount <= 0f)
                 return;
 
-            // Update health on the authoritative client.
-            currentHealth = Mathf.Max(
-                0f,
-                currentHealth - amount
-            );
+            currentHealth = Mathf.Max(0f, currentHealth - amount);
 
             Debug.Log(
                 $"[{name}] Took {amount} damage. " +
@@ -175,7 +150,6 @@ namespace DungeonGame
 
             if (PhotonNetwork.InRoom)
             {
-                // Synchronize enemy health to every player.
                 enemyPhotonView.RPC(
                     nameof(RpcSyncHealth),
                     RpcTarget.All,
@@ -183,7 +157,6 @@ namespace DungeonGame
                     currentHealth <= 0f
                 );
 
-                // Show the damage particle effect on every player.
                 enemyPhotonView.RPC(
                     nameof(RpcPlayDamageEffect),
                     RpcTarget.All,
@@ -193,10 +166,12 @@ namespace DungeonGame
             }
             else
             {
-                // Offline feedback.
                 PlayDamageEffect(hitPoint, hitNormal);
             }
 
+            // Process death after synchronizing health.
+            // deathProcessed prevents the synchronization RPC
+            // from blocking the actual death logic.
             if (currentHealth <= 0f)
                 Die(attacker);
         }
@@ -206,17 +181,14 @@ namespace DungeonGame
         // =====================================================
 
         [PunRPC]
-        private void RpcSyncHealth(
-            float syncedHealth,
-            bool dead)
+        private void RpcSyncHealth(float syncedHealth, bool dead)
         {
-            currentHealth = Mathf.Clamp(
-                syncedHealth,
-                0f,
-                maxHealth
-            );
+            currentHealth = Mathf.Clamp(syncedHealth, 0f, maxHealth);
 
-            isDead = dead;
+            // This can set isDead on the Master Client too.
+            // It must NOT prevent Die() from processing death.
+            if (dead)
+                isDead = true;
         }
 
         // =====================================================
@@ -243,11 +215,8 @@ namespace DungeonGame
                 ? hitNormal.normalized
                 : Vector3.up;
 
-            Quaternion rotation =
-                Quaternion.LookRotation(direction);
+            Quaternion rotation = Quaternion.LookRotation(direction);
 
-            // Instantiate locally on each client.
-            // The RPC ensures every player sees the effect.
             ParticleSystem effect = Instantiate(
                 damageParticlePrefab,
                 hitPoint,
@@ -256,8 +225,7 @@ namespace DungeonGame
 
             effect.Play(true);
 
-            ParticleSystem.MainModule main =
-                effect.main;
+            ParticleSystem.MainModule main = effect.main;
 
             float particleLifetime =
                 main.duration + main.startLifetime.constantMax;
@@ -276,18 +244,20 @@ namespace DungeonGame
 
         private void Die(GameObject attacker)
         {
-            if (isDead)
+            // Separate from isDead because RpcSyncHealth can
+            // already have set isDead on the Master Client.
+            if (deathProcessed)
                 return;
 
+            deathProcessed = true;
             isDead = true;
 
             Debug.Log($"[{name}] Defeated!", this);
 
             AwardKillExperience(attacker);
 
-            // Only the Master Client creates the item drop.
-            EnemyDeathDrop drop =
-                GetComponent<EnemyDeathDrop>();
+            // Only the Master Client processes this death.
+            EnemyDeathDrop drop = GetComponent<EnemyDeathDrop>();
 
             if (drop != null)
                 drop.DropItem();
@@ -308,10 +278,7 @@ namespace DungeonGame
                 attacker.GetComponent<PhotonView>();
 
             if (attackerView == null)
-            {
-                attackerView =
-                    attacker.GetComponentInParent<PhotonView>();
-            }
+                attackerView = attacker.GetComponentInParent<PhotonView>();
 
             if (attackerView == null)
                 return;
@@ -320,17 +287,13 @@ namespace DungeonGame
                 attackerView.GetComponent<DungeonPlayer>();
 
             if (player == null)
-            {
-                player =
-                    attackerView.GetComponentInParent<DungeonPlayer>();
-            }
+                player = attackerView.GetComponentInParent<DungeonPlayer>();
 
             if (player == null)
                 return;
 
             if (PhotonNetwork.InRoom)
             {
-                // Award XP to the player who landed the killing blow.
                 attackerView.RPC(
                     nameof(DungeonPlayer.RpcApplyExperience),
                     RpcTarget.All,
@@ -356,14 +319,12 @@ namespace DungeonGame
         {
             if (PhotonNetwork.InRoom)
             {
-                // Network-instantiated enemy.
                 if (enemyPhotonView.InstantiationId != 0)
                 {
                     PhotonNetwork.Destroy(gameObject);
                 }
                 else
                 {
-                    // Scene-placed enemy.
                     enemyPhotonView.RPC(
                         nameof(RpcDestroySceneEnemy),
                         RpcTarget.AllViaServer

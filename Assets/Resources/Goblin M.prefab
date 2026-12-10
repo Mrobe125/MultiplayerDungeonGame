@@ -2101,6 +2101,37 @@ Transform:
   - {fileID: 9060829792728138073}
   m_Father: {fileID: 648839282059135973}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4362789720401626192
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7844236737605077145}
+  m_Layer: 3
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7844236737605077145
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4362789720401626192}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6297142206542824663}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4390115734532067163
 GameObject:
   m_ObjectHideFlags: 0
@@ -3559,6 +3590,7 @@ GameObject:
   - component: {fileID: 8340446625902791821}
   - component: {fileID: 5603152577186582728}
   - component: {fileID: -994786967436991708}
+  - component: {fileID: -2796881563219697892}
   m_Layer: 3
   m_Name: Goblin M
   m_TagString: Enemy
@@ -3596,6 +3628,7 @@ Transform:
   - {fileID: 5281296562613344047}
   - {fileID: 1316851523546722280}
   - {fileID: 8220801041636022266}
+  - {fileID: 7844236737605077145}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &437375500071815124
@@ -3639,6 +3672,9 @@ MonoBehaviour:
   attackCooldown: 1.5
   detectionRange: 8
   loseTargetRange: 10
+  navMeshSearchRadius: 5
+  navMeshRetryInterval: 0.5
+  navMeshWaitTime: 10
   patrolPoints:
   - {fileID: 0}
   - {fileID: 0}
@@ -3801,6 +3837,25 @@ MonoBehaviour:
   experienceReward: 50
   damageParticlePrefab: {fileID: 4668317558890012974, guid: 4f2b6c764a80ea649bb5c0d598927f3c, type: 3}
   damageEffectLifetime: 1
+--- !u!114 &-2796881563219697892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6629187007846852645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9db56abcf8a192540b563f57dce2f917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyDeathDrop
+  possibleDropPrefabs:
+  - {fileID: 4377127011301127160, guid: e4237fbd3e80dca4d8df598764370a8b, type: 3}
+  - {fileID: 3288836585025788516, guid: 0aeb97f1f31ca55409865f88165c5639, type: 3}
+  - {fileID: 2083031738773091366, guid: 48e3117df5b6a6b43ac428dceeb5d6ba, type: 3}
+  - {fileID: 4680648327125279973, guid: c0176647e12cb5f4c901167d48251549, type: 3}
+  dropChance: 0.74
+  dropPoint: {fileID: 7844236737605077145}
 --- !u!1 &6730196650427596184
 GameObject:
   m_ObjectHideFlags: 0

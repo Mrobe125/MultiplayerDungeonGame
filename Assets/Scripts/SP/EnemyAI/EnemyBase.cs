@@ -1,4 +1,5 @@
 
+using System.Collections;
 using Photon.Pun;
 using UnityEngine;
 using UnityEngine.AI;
@@ -6,6 +7,7 @@ using UnityEngine.AI;
 namespace DungeonGame
 {
     [RequireComponent(typeof(PhotonView))]
+    [RequireComponent(typeof(NavMeshAgent))]
     public class EnemyBase : MonoBehaviour
     {
         public enum State
@@ -29,6 +31,11 @@ namespace DungeonGame
         public float detectionRange = 10f;
         public float loseTargetRange = 15f;
 
+        [Header("NavMesh Settings")]
+        [SerializeField] private float navMeshSearchRadius = 5f;
+        [SerializeField] private float navMeshRetryInterval = 0.5f;
+        [SerializeField] private float navMeshWaitTime = 10f;
+
         [Header("Patrol")]
         public Transform[] patrolPoints;
 
@@ -47,8 +54,19 @@ namespace DungeonGame
 
         private int _lastPatrolPoint = -1;
         private bool _patrolDestinationSet;
+        private bool _agentReady;
+        private bool _initializationStarted;
 
-        private void Start()
+        private bool CanUseAgent =>
+            _agent != null &&
+            _agent.enabled &&
+            _agent.isOnNavMesh;
+
+        // =====================================================
+        // INITIALIZATION
+        // =====================================================
+
+        private void Awake()
         {
             _agent = GetComponent<NavMeshAgent>();
             _anim = GetComponentInChildren<Animator>();
@@ -56,9 +74,13 @@ namespace DungeonGame
 
             if (_agent != null)
                 _agent.speed = speed;
+        }
 
+        private void Start()
+        {
             // Only the Master Client controls enemy AI.
-            if (PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient)
+            if (PhotonNetwork.InRoom &&
+                !PhotonNetwork.IsMasterClient)
             {
                 if (_agent != null)
                     _agent.enabled = false;
@@ -66,16 +88,100 @@ namespace DungeonGame
                 return;
             }
 
-            StartIdle();
+            StartCoroutine(InitializeEnemy());
         }
+
+        private IEnumerator InitializeEnemy()
+        {
+            if (_initializationStarted)
+                yield break;
+
+            _initializationStarted = true;
+
+            float elapsed = 0f;
+
+            // Wait for the NavMesh to become available.
+            while (elapsed < navMeshWaitTime)
+            {
+                if (TryPlaceOnNavMesh())
+                {
+                    _agentReady = true;
+
+                    Debug.Log(
+                        $"[{name}] Successfully placed on NavMesh.",
+                        this
+                    );
+
+                    StartIdle();
+                    yield break;
+                }
+
+                elapsed += navMeshRetryInterval;
+
+                yield return new WaitForSeconds(
+                    navMeshRetryInterval
+                );
+            }
+
+            Debug.LogError(
+                $"[{name}] Could not find a NavMesh within " +
+                $"{navMeshWaitTime} seconds. Check the enemy spawn " +
+                "position and make sure the dungeon NavMesh is generated.",
+                this
+            );
+        }
+
+        private bool TryPlaceOnNavMesh()
+        {
+            if (_agent == null)
+                return false;
+
+            // Search for the nearest NavMesh position.
+            if (!NavMesh.SamplePosition(
+                transform.position,
+                out NavMeshHit hit,
+                navMeshSearchRadius,
+                NavMesh.AllAreas))
+            {
+                return false;
+            }
+
+            // Disable before moving the agent to a valid position.
+            _agent.enabled = false;
+
+            transform.position = hit.position;
+
+            _agent.enabled = true;
+
+            if (!_agent.isOnNavMesh)
+            {
+                Debug.LogWarning(
+                    $"[{name}] Agent could not attach to NavMesh.",
+                    this
+                );
+
+                _agent.enabled = false;
+
+                return false;
+            }
+
+            _agent.speed = speed;
+
+            return true;
+        }
+
+        // =====================================================
+        // UPDATE
+        // =====================================================
 
         private void Update()
         {
-            // Enemy AI is controlled by the Master Client.
-            if (PhotonNetwork.InRoom && !PhotonNetwork.IsMasterClient)
+            // Only the Master Client controls enemy AI.
+            if (PhotonNetwork.InRoom &&
+                !PhotonNetwork.IsMasterClient)
                 return;
 
-            if (_agent == null || !_agent.enabled)
+            if (!_agentReady || !CanUseAgent)
                 return;
 
             if (_targetPlayer == null)
@@ -120,7 +226,7 @@ namespace DungeonGame
             _idleTimer = idleTime;
             _patrolDestinationSet = false;
 
-            if (_agent != null && _agent.enabled)
+            if (CanUseAgent)
             {
                 _agent.isStopped = true;
                 _agent.ResetPath();
@@ -135,15 +241,17 @@ namespace DungeonGame
 
         private void UpdatePatrol()
         {
+            if (!CanUseAgent)
+                return;
+
             UpdateMovementAnimation();
 
             if (!_patrolDestinationSet)
                 return;
 
             if (!_agent.pathPending &&
-                (_agent.pathStatus == NavMeshPathStatus.PathComplete ||
-                 _agent.remainingDistance <= _agent.stoppingDistance) &&
-                _agent.remainingDistance <= _agent.stoppingDistance + 0.1f)
+                _agent.remainingDistance <=
+                _agent.stoppingDistance + 0.1f)
             {
                 StartIdle();
             }
@@ -151,6 +259,9 @@ namespace DungeonGame
 
         private void StartPatrol()
         {
+            if (!CanUseAgent)
+                return;
+
             currentState = State.Patrol;
 
             _agent.isStopped = false;
@@ -160,7 +271,11 @@ namespace DungeonGame
 
         private void SetRandomPatrolPoint()
         {
-            if (patrolPoints == null || patrolPoints.Length == 0)
+            if (!CanUseAgent)
+                return;
+
+            if (patrolPoints == null ||
+                patrolPoints.Length == 0)
             {
                 StartIdle();
                 return;
@@ -170,7 +285,10 @@ namespace DungeonGame
 
             do
             {
-                randomIndex = Random.Range(0, patrolPoints.Length);
+                randomIndex = Random.Range(
+                    0,
+                    patrolPoints.Length
+                );
             }
             while (patrolPoints.Length > 1 &&
                    randomIndex == _lastPatrolPoint);
@@ -185,14 +303,29 @@ namespace DungeonGame
                 return;
             }
 
+            // Make sure the patrol point is on the NavMesh.
+            if (!NavMesh.SamplePosition(
+                point.position,
+                out NavMeshHit hit,
+                navMeshSearchRadius,
+                NavMesh.AllAreas))
+            {
+                Debug.LogWarning(
+                    $"[{name}] Patrol point {point.name} " +
+                    "is not near the NavMesh.",
+                    point
+                );
+
+                StartIdle();
+                return;
+            }
+
             _agent.isStopped = false;
 
-            bool destinationSet =
-                _agent.SetDestination(point.position);
+            _patrolDestinationSet =
+                _agent.SetDestination(hit.position);
 
-            _patrolDestinationSet = destinationSet;
-
-            if (!destinationSet)
+            if (!_patrolDestinationSet)
                 StartIdle();
         }
 
@@ -225,6 +358,7 @@ namespace DungeonGame
                 if (distance < closestDistance)
                 {
                     closestDistance = distance;
+
                     _targetPlayer = player;
                     _player = player.transform;
                 }
@@ -240,9 +374,13 @@ namespace DungeonGame
 
         private void StartPursuit()
         {
+            if (!CanUseAgent)
+                return;
+
             currentState = State.Pursuit;
 
             _patrolDestinationSet = false;
+
             _agent.isStopped = false;
 
             if (_player != null)
@@ -275,6 +413,7 @@ namespace DungeonGame
             else
             {
                 _agent.isStopped = false;
+
                 _agent.SetDestination(_player.position);
 
                 UpdateMovementAnimation();
@@ -287,6 +426,9 @@ namespace DungeonGame
 
         private void StartAttack()
         {
+            if (!CanUseAgent)
+                return;
+
             currentState = State.Attack;
 
             _patrolDestinationSet = false;
@@ -327,7 +469,9 @@ namespace DungeonGame
             }
 
             // Face the player while attacking.
-            Vector3 direction = _player.position - transform.position;
+            Vector3 direction =
+                _player.position - transform.position;
+
             direction.y = 0f;
 
             if (direction.sqrMagnitude > 0.01f)
@@ -356,7 +500,10 @@ namespace DungeonGame
 
             _anim?.Play("Attack");
 
-            int damage = Mathf.Max(0, Mathf.RoundToInt(atk));
+            int damage = Mathf.Max(
+                0,
+                Mathf.RoundToInt(atk)
+            );
 
             if (damage <= 0)
                 return;
@@ -377,7 +524,6 @@ namespace DungeonGame
             }
             else
             {
-                // Offline damage.
                 _targetPlayer.TryReceiveDamage(damage);
             }
 
@@ -386,6 +532,10 @@ namespace DungeonGame
                 $"for {damage} damage."
             );
         }
+
+        // =====================================================
+        // TARGET VALIDATION
+        // =====================================================
 
         private bool IsTargetValid()
         {
@@ -406,14 +556,25 @@ namespace DungeonGame
 
         private void UpdateMovementAnimation()
         {
-            if (_anim == null || speed <= 0f || _agent == null)
+            if (_anim == null ||
+                speed <= 0f ||
+                !CanUseAgent)
                 return;
 
             Vector3 localVelocity =
-                transform.InverseTransformDirection(_agent.velocity);
+                transform.InverseTransformDirection(
+                    _agent.velocity
+                );
 
-            _anim.SetFloat("Horizontal", localVelocity.x / speed);
-            _anim.SetFloat("Vertical", localVelocity.z / speed);
+            _anim.SetFloat(
+                "Horizontal",
+                localVelocity.x / speed
+            );
+
+            _anim.SetFloat(
+                "Vertical",
+                localVelocity.z / speed
+            );
         }
 
         private void ResetMovementAnimation()
@@ -432,13 +593,32 @@ namespace DungeonGame
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(transform.position, detectionRange);
+
+            Gizmos.DrawWireSphere(
+                transform.position,
+                detectionRange
+            );
 
             Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, attackRange);
+
+            Gizmos.DrawWireSphere(
+                transform.position,
+                attackRange
+            );
 
             Gizmos.color = Color.gray;
-            Gizmos.DrawWireSphere(transform.position, loseTargetRange);
+
+            Gizmos.DrawWireSphere(
+                transform.position,
+                loseTargetRange
+            );
+
+            Gizmos.color = Color.green;
+
+            Gizmos.DrawWireSphere(
+                transform.position,
+                navMeshSearchRadius
+            );
         }
     }
 }
