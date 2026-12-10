@@ -1,4 +1,6 @@
+
 using DungeonGame;
+using Photon.Pun;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -38,48 +40,119 @@ public class WeaponAttack : MonoBehaviour
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
 
-        _isAttackingHash = Animator.StringToHash(isAttackingBoolName);
+        _isAttackingHash =
+            Animator.StringToHash(isAttackingBoolName);
     }
 
     private void OnDisable()
     {
+        if (_attackRoutine != null)
+        {
+            StopCoroutine(_attackRoutine);
+            _attackRoutine = null;
+        }
+
         SetAttacking(false);
     }
 
-    public void OnAttackPerformed(InputAction.CallbackContext context)
+    public void OnAttackPerformed(
+        InputAction.CallbackContext context)
     {
-        if (!context.performed) return;
-        if (player == null || rayOrigin == null || IsAttacking) return;
+        if (!context.performed)
+            return;
 
+        if (player == null || rayOrigin == null || IsAttacking)
+            return;
+
+        // Only allow the owning player to attack.
+        PhotonView playerView =
+            player.GetComponent<PhotonView>();
+
+        if (PhotonNetwork.InRoom)
+        {
+            if (playerView == null || !playerView.IsMine)
+                return;
+        }
+
+        // Start the attack animation.
         StartAttackAnimation();
 
+        // Calculate damage using the player's equipped weapon.
         int damageDealt = player.BasicAttack();
+
+        if (damageDealt <= 0)
+            return;
+
         float range = GetCurrentAttackRange();
 
-        Ray ray = new Ray(rayOrigin.position, rayOrigin.forward);
-        if (Physics.Raycast(ray, out RaycastHit hit, range, hitLayers, QueryTriggerInteraction.Ignore))
+        // Perform the melee raycast.
+        Ray ray = new Ray(
+            rayOrigin.position,
+            rayOrigin.forward
+        );
+
+        if (Physics.Raycast(
+            ray,
+            out RaycastHit hit,
+            range,
+            hitLayers,
+            QueryTriggerInteraction.Ignore))
         {
             _hasLastHit = true;
             _lastHitPoint = hit.point;
             _lastHitNormal = hit.normal;
 
-            IDamageable damageable = hit.collider.GetComponent<IDamageable>()
+            // Find an IDamageable component on the hit object
+            // or one of its parents.
+            IDamageable damageable =
+                hit.collider.GetComponent<IDamageable>()
                 ?? hit.collider.GetComponentInParent<IDamageable>();
 
             if (damageable != null)
             {
-                damageable.TakeDamage(damageDealt);
+                // EnemyHealthTest needs the attacking player
+                // for Photon ownership validation.
+                EnemyHealthTest enemy =
+                    damageable as EnemyHealthTest;
+
+                if (enemy != null)
+                {
+                    enemy.TakeDamage(
+                        damageDealt,
+                        player.gameObject
+                    );
+                }
+                else
+                {
+                    // Other damageable objects use IDamageable.
+                    damageable.TakeDamage(damageDealt);
+                }
+
+                Debug.Log(
+                    $"Melee attack hit {hit.collider.name} " +
+                    $"for {damageDealt} damage."
+                );
+            }
+            else
+            {
+                Debug.Log(
+                    $"Melee attack hit {hit.collider.name}, " +
+                    "but it has no IDamageable component."
+                );
             }
         }
         else
         {
             _hasLastHit = false;
+
+            Debug.Log("Melee attack missed.");
         }
     }
 
     private float GetCurrentAttackRange()
     {
-        // Add `public float range = 2.5f;` on WeaponDefinition if you want per-weapon range.
+        // Uses fallbackRange for all weapons.
+        // A per-weapon range can be added to WeaponDefinition later.
         return fallbackRange;
     }
 
@@ -88,23 +161,34 @@ public class WeaponAttack : MonoBehaviour
         if (_attackRoutine != null)
             StopCoroutine(_attackRoutine);
 
-        _attackRoutine = StartCoroutine(AttackBoolRoutine());
+        _attackRoutine = StartCoroutine(
+            AttackBoolRoutine()
+        );
     }
 
     private IEnumerator AttackBoolRoutine()
     {
         SetAttacking(true);
-        yield return new WaitForSeconds(attackAnimationDuration);
+
+        yield return new WaitForSeconds(
+            attackAnimationDuration
+        );
+
         SetAttacking(false);
+
         _attackRoutine = null;
     }
 
     private void SetAttacking(bool value)
     {
         IsAttacking = value;
+
         if (animator != null && animator.isActiveAndEnabled)
         {
-            animator.SetBool(_isAttackingHash, value);
+            animator.SetBool(
+                _isAttackingHash,
+                value
+            );
         }
     }
 
@@ -122,21 +206,31 @@ public class WeaponAttack : MonoBehaviour
 
     private void DrawRaycastGizmo()
     {
-        if (rayOrigin == null) return;
+        if (rayOrigin == null)
+            return;
 
         float range = GetCurrentAttackRange();
+
         Vector3 origin = rayOrigin.position;
-        Vector3 end = origin + rayOrigin.forward * range;
+
+        Vector3 end =
+            origin + rayOrigin.forward * range;
 
         Gizmos.color = rayColor;
+
         Gizmos.DrawLine(origin, end);
         Gizmos.DrawSphere(origin, 0.04f);
 
         if (_hasLastHit)
         {
             Gizmos.color = hitColor;
+
             Gizmos.DrawSphere(_lastHitPoint, 0.07f);
-            Gizmos.DrawLine(_lastHitPoint, _lastHitPoint + _lastHitNormal * 0.25f);
+
+            Gizmos.DrawLine(
+                _lastHitPoint,
+                _lastHitPoint + _lastHitNormal * 0.25f
+            );
         }
     }
 }

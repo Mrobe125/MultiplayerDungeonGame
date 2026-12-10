@@ -3558,6 +3558,8 @@ GameObject:
   - component: {fileID: 6650645776730993223}
   - component: {fileID: 8340446625902791821}
   - component: {fileID: 8699032911261425904}
+  - component: {fileID: 2921358471272921202}
+  - component: {fileID: 4420843683224232778}
   m_Layer: 3
   m_Name: Goblin F
   m_TagString: Enemy
@@ -3595,6 +3597,7 @@ Transform:
   - {fileID: 5281296562613344047}
   - {fileID: 1316851523546722280}
   - {fileID: 8220801041636022266}
+  - {fileID: 6969322713315895892}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &437375500071815124
@@ -3632,8 +3635,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBase
   currentState: 0
-  maxHP: 100
-  hp: 100
   atk: 10
   speed: 2
   attackRange: 2
@@ -3786,6 +3787,39 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.5, y: 2, z: 0.5}
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &2921358471272921202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6629187007846852645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51c6ab4203e50584d90e607ff887854a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyHealthTest
+  maxHealth: 100
+  experienceReward: 50
+--- !u!114 &4420843683224232778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6629187007846852645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9db56abcf8a192540b563f57dce2f917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyDeathDrop
+  possibleDropPrefabs:
+  - {fileID: 4377127011301127160, guid: e4237fbd3e80dca4d8df598764370a8b, type: 3}
+  - {fileID: 3288836585025788516, guid: 0aeb97f1f31ca55409865f88165c5639, type: 3}
+  - {fileID: 2083031738773091366, guid: 48e3117df5b6a6b43ac428dceeb5d6ba, type: 3}
+  - {fileID: 4680648327125279973, guid: c0176647e12cb5f4c901167d48251549, type: 3}
+  dropChance: 0.74
+  dropPoint: {fileID: 6969322713315895892}
 --- !u!1 &6730196650427596184
 GameObject:
   m_ObjectHideFlags: 0
@@ -4823,6 +4857,37 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.000050127506, y: 0.90531373, z: -0.08750671}
     m_Extent: {x: 1.0212538, y: 1.0144906, z: 0.2932807}
   m_DirtyAABB: 0
+--- !u!1 &8895013925690860715
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6969322713315895892}
+  m_Layer: 3
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6969322713315895892
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8895013925690860715}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.192, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6297142206542824663}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8921893236672037909
 GameObject:
   m_ObjectHideFlags: 0
