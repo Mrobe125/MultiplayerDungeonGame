@@ -3,6 +3,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Photon.Pun;
 
 namespace DungeonGame
 {
@@ -11,6 +12,9 @@ namespace DungeonGame
         [Header("Player References")]
         [SerializeField] private DungeonPlayer player;
         [SerializeField] private PlayerInventory inventory;
+
+        private PhotonView playerPhotonView;
+        private bool isLocalPlayer;
 
         [Header("HP & MP (Top-Left)")]
         [SerializeField] private Slider hpSlider;
@@ -50,34 +54,136 @@ namespace DungeonGame
 
         private float refreshTimer;
 
+        // --------------------------------------------------
+        // INITIALIZATION
+        // --------------------------------------------------
+
         private void Awake()
         {
+            // Find the player belonging to this Canvas.
             if (player == null)
                 player = GetComponentInParent<DungeonPlayer>();
 
+            // Fallback: Find the locally owned player only.
             if (player == null)
-                player = FindFirstObjectByType<DungeonPlayer>();
+            {
+                DungeonPlayer[] players =
+                    FindObjectsByType<DungeonPlayer>(
+                        FindObjectsSortMode.None);
 
-            if (inventory == null && player != null)
+                foreach (DungeonPlayer foundPlayer in players)
+                {
+                    PhotonView view =
+                        foundPlayer.GetComponent<PhotonView>();
+
+                    if (view != null && view.IsMine)
+                    {
+                        player = foundPlayer;
+                        break;
+                    }
+                }
+            }
+
+            if (player == null)
+            {
+                Debug.LogWarning(
+                    "[PlayerHudUI] No player assigned or found.",
+                    this
+                );
+
+                SetPlayerCanvasVisible(false);
+                enabled = false;
+                return;
+            }
+
+            // Get the PhotonView belonging to this player.
+            playerPhotonView = player.GetComponent<PhotonView>();
+
+            if (playerPhotonView == null)
+            {
+                Debug.LogError(
+                    "[PlayerHudUI] Player prefab is missing PhotonView.",
+                    player
+                );
+
+                SetPlayerCanvasVisible(false);
+                enabled = false;
+                return;
+            }
+
+            // Determine whether this is the local player's prefab.
+            isLocalPlayer = playerPhotonView.IsMine;
+
+            // Only the owning client sees this player's Canvas.
+            SetPlayerCanvasVisible(isLocalPlayer);
+
+            if (!isLocalPlayer)
+            {
+                // Remote HUD does not need to run.
+                enabled = false;
+                return;
+            }
+
+            // Assign the local player's inventory.
+            if (inventory == null)
                 inventory = player.GetComponent<PlayerInventory>();
+
+            Debug.Log(
+                $"[PlayerHudUI] HUD initialized. Local Player: {isLocalPlayer}",
+                this
+            );
         }
+
+        private void SetPlayerCanvasVisible(bool visible)
+        {
+            // Find all Canvases belonging to this player prefab.
+            Canvas[] canvases =
+                player != null
+                    ? player.GetComponentsInChildren<Canvas>(true)
+                    : GetComponentsInChildren<Canvas>(true);
+
+            foreach (Canvas canvas in canvases)
+            {
+                canvas.enabled = visible;
+            }
+
+            // Only the local player should interact with their HUD.
+            GraphicRaycaster[] raycasters =
+                player != null
+                    ? player.GetComponentsInChildren<GraphicRaycaster>(true)
+                    : GetComponentsInChildren<GraphicRaycaster>(true);
+
+            foreach (GraphicRaycaster raycaster in raycasters)
+            {
+                raycaster.enabled = visible;
+            }
+        }
+
+        // --------------------------------------------------
+        // ENABLE / DISABLE
+        // --------------------------------------------------
 
         private void OnEnable()
         {
-            if (player != null)
-                player.CombatLog += HandleCombatLog;
+            if (!isLocalPlayer || player == null)
+                return;
+
+            player.CombatLog += HandleCombatLog;
 
             RefreshAll();
         }
 
         private void OnDisable()
         {
-            if (player != null)
+            if (player != null && isLocalPlayer)
                 player.CombatLog -= HandleCombatLog;
         }
 
         private void Update()
         {
+            if (!isLocalPlayer || player == null)
+                return;
+
             refreshTimer += Time.deltaTime;
 
             if (refreshTimer >= Mathf.Max(0.01f, refreshInterval))
@@ -87,15 +193,24 @@ namespace DungeonGame
             }
         }
 
+        // --------------------------------------------------
+        // REFRESH ALL
+        // --------------------------------------------------
+
         public void RefreshAll()
         {
-            if (player == null) return;
+            if (!isLocalPlayer || player == null)
+                return;
 
             RefreshVitals();
             RefreshConsumables();
             RefreshAbilities();
             RefreshWeapon();
         }
+
+        // --------------------------------------------------
+        // HEALTH & MANA
+        // --------------------------------------------------
 
         private void RefreshVitals()
         {
@@ -126,40 +241,48 @@ namespace DungeonGame
                 mpText.text = $"{mp}/{maxMp}";
         }
 
+        // --------------------------------------------------
+        // CONSUMABLES
+        // --------------------------------------------------
+
         private void RefreshConsumables()
         {
             if (inventory == null && player != null)
                 inventory = player.GetComponent<PlayerInventory>();
 
-            if (inventory == null) return;
+            if (inventory == null)
+                return;
 
-            // Health Potions
             if (healthPotionCountText != null)
                 healthPotionCountText.text =
                     inventory.HealthPotions.ToString();
 
-            // Mana Potions
             if (manaPotionCountText != null)
                 manaPotionCountText.text =
                     inventory.ManaPotions.ToString();
 
-            // Revive Jewels / Crystals
             if (reviveJewelCountText != null)
                 reviveJewelCountText.text =
                     inventory.ReviveCrystals.ToString();
         }
+
+        // --------------------------------------------------
+        // ABILITIES
+        // --------------------------------------------------
 
         private void RefreshAbilities()
         {
             AbilityDefinition main0 =
                 player.MainAbilities != null &&
                 player.MainAbilities.Count > 0
-                    ? player.MainAbilities[0] : null;
+                    ? player.MainAbilities[0]
+                    : null;
 
             AbilityDefinition main1 =
                 player.MainAbilities != null &&
                 player.MainAbilities.Count > 1
-                    ? player.MainAbilities[1] : null;
+                    ? player.MainAbilities[1]
+                    : null;
 
             AbilityDefinition special = player.SpecialAbility;
 
@@ -172,17 +295,20 @@ namespace DungeonGame
 
         private void RefreshCooldownsOnly()
         {
-            if (player == null) return;
+            if (player == null || !isLocalPlayer)
+                return;
 
             AbilityDefinition main0 =
                 player.MainAbilities != null &&
                 player.MainAbilities.Count > 0
-                    ? player.MainAbilities[0] : null;
+                    ? player.MainAbilities[0]
+                    : null;
 
             AbilityDefinition main1 =
                 player.MainAbilities != null &&
                 player.MainAbilities.Count > 1
-                    ? player.MainAbilities[1] : null;
+                    ? player.MainAbilities[1]
+                    : null;
 
             AbilityDefinition special = player.SpecialAbility;
 
@@ -195,7 +321,8 @@ namespace DungeonGame
             Image iconImage,
             AbilityDefinition ability)
         {
-            if (iconImage == null) return;
+            if (iconImage == null)
+                return;
 
             iconImage.enabled = ability != null;
         }
@@ -205,7 +332,8 @@ namespace DungeonGame
             AbilityDefinition ability,
             Image iconImage)
         {
-            if (iconImage == null) return;
+            if (iconImage == null)
+                return;
 
             float remaining = player.GetCooldownRemaining(slot);
 
@@ -236,8 +364,15 @@ namespace DungeonGame
             iconImage.color = color;
         }
 
+        // --------------------------------------------------
+        // WEAPON
+        // --------------------------------------------------
+
         private void RefreshWeapon()
         {
+            if (player == null || !isLocalPlayer)
+                return;
+
             WeaponDefinition weapon = player.EquippedWeapon;
 
             if (weaponIcon != null)
@@ -300,10 +435,55 @@ namespace DungeonGame
             return sb.ToString();
         }
 
+        // --------------------------------------------------
+        // COMBAT LOG
+        // --------------------------------------------------
+
         private void HandleCombatLog(string message)
         {
-            if (isActiveAndEnabled)
+            if (isActiveAndEnabled && isLocalPlayer)
                 RefreshAll();
+        }
+
+        // --------------------------------------------------
+        // PLAYER ASSIGNMENT
+        // --------------------------------------------------
+
+        public void SetPlayer(DungeonPlayer newPlayer)
+        {
+            if (player != null && isLocalPlayer)
+                player.CombatLog -= HandleCombatLog;
+
+            player = newPlayer;
+
+            if (player == null)
+            {
+                isLocalPlayer = false;
+                SetPlayerCanvasVisible(false);
+                return;
+            }
+
+            playerPhotonView = player.GetComponent<PhotonView>();
+
+            isLocalPlayer =
+                playerPhotonView != null && playerPhotonView.IsMine;
+
+            SetPlayerCanvasVisible(isLocalPlayer);
+
+            if (!isLocalPlayer)
+            {
+                enabled = false;
+                return;
+            }
+
+            inventory = player.GetComponent<PlayerInventory>();
+
+            enabled = true;
+
+            if (isActiveAndEnabled)
+                player.CombatLog += HandleCombatLog;
+
+            RefreshAll();
         }
     }
 }

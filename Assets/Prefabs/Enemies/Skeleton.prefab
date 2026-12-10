@@ -3558,6 +3558,7 @@ GameObject:
   - component: {fileID: 6650645776730993223}
   - component: {fileID: 8340446625902791821}
   - component: {fileID: 1406278997028456642}
+  - component: {fileID: -3018983135299954238}
   m_Layer: 3
   m_Name: Skeleton
   m_TagString: Enemy
@@ -3632,8 +3633,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBase
   currentState: 0
-  maxHP: 50
-  hp: 50
   atk: 50
   speed: 4
   attackRange: 1
@@ -3786,6 +3785,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.5, y: 2, z: 0.5}
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &-3018983135299954238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6629187007846852645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51c6ab4203e50584d90e607ff887854a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.EnemyHealthTest
+  maxHealth: 100
+  experienceReward: 50
 --- !u!1 &6730196650427596184
 GameObject:
   m_ObjectHideFlags: 0

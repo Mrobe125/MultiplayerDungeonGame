@@ -269,7 +269,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6624859}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 14273438}
+        m_TargetAssemblyTypeName: LobbyManager, Assembly-CSharp
+        m_MethodName: SelectWarrior
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6624859
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -503,8 +515,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ae2d61e8df1dbf4bb50d32f255c43fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyManager
-  player1Prefab: {fileID: 3231065740911776895, guid: 70ec3846442a9ff4c82d461c281e2bc0, type: 3}
-  player2Prefab: {fileID: 3231065740911776895, guid: 695eda9000cc9f24e82132ebee578b1b, type: 3}
+  warriorPrefab: {fileID: 8002013182016096878, guid: 6a21c77472c194748b570fc839a1fd02, type: 3}
+  wizardPrefab: {fileID: 2654979761214453597, guid: 65d007971fa4ebe4a8f6b17b3890a282, type: 3}
 --- !u!1 &21423413
 GameObject:
   m_ObjectHideFlags: 0
@@ -12398,7 +12410,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1807541644}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 14273438}
+        m_TargetAssemblyTypeName: LobbyManager, Assembly-CSharp
+        m_MethodName: SelectWizard
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1807541644
 MonoBehaviour:
   m_ObjectHideFlags: 0

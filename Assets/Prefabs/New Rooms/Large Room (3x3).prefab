@@ -191,10 +191,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceSpawner
   resourcePrefabs:
-  - {fileID: 133660, guid: 971412afe90b27640b1c78c0641deec9, type: 3}
-  - {fileID: 149244, guid: 2835e173a7421ca499f76d4b7867306f, type: 3}
-  - {fileID: 144976, guid: 045cc9e875b3f1f48b4774837b97b949, type: 3}
-  - {fileID: 176990, guid: 6a57b9f39fb08014aabf0466d55fedb9, type: 3}
+  - {fileID: 4349947308181612462, guid: 4ed88262ab8347240b67cdf29f5940a3, type: 3}
+  - {fileID: 263378599807701722, guid: 514d89f4c760aae4a85bb460c5a07a00, type: 3}
   resourceCount: 3
   _distanceBewteenCheck: 1
   heightOfCheck: 10

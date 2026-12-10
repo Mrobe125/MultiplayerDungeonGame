@@ -192,10 +192,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceSpawner
   resourcePrefabs:
-  - {fileID: 133660, guid: 971412afe90b27640b1c78c0641deec9, type: 3}
-  - {fileID: 149244, guid: 2835e173a7421ca499f76d4b7867306f, type: 3}
-  - {fileID: 144976, guid: 045cc9e875b3f1f48b4774837b97b949, type: 3}
-  - {fileID: 176990, guid: 6a57b9f39fb08014aabf0466d55fedb9, type: 3}
+  - {fileID: 4349947308181612462, guid: 4ed88262ab8347240b67cdf29f5940a3, type: 3}
+  - {fileID: 9047106385199525950, guid: e65a005598f0a4047a9d1299a721f1bc, type: 3}
   resourceCount: 10
   _distanceBewteenCheck: 1
   heightOfCheck: 10
@@ -230,6 +228,10 @@ MonoBehaviour:
   - {fileID: 655833003192867996}
   - {fileID: 4705213911982260517}
   footprint: {fileID: 7566952194115334310}
+  enemySpawnPoint: {fileID: 0}
+  patrolPoints: []
+  enemyTypes: []
+  maxEnemySpawn: 0
 --- !u!65 &7566952194115334310
 BoxCollider:
   m_ObjectHideFlags: 0

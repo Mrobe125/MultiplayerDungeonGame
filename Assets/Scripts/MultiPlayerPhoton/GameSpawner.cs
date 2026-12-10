@@ -1,3 +1,4 @@
+
 using System.Collections;
 using UnityEngine;
 using Photon.Pun;
@@ -11,31 +12,38 @@ public class GameSpawner : MonoBehaviourPunCallbacks
     [Tooltip("Element 0 = Player 1, Element 1 = Player 2")]
     [SerializeField] private Transform[] spawnPoints;
 
-    private bool hasSpawned = false;
+    private const string SelectedPrefabKey = "SelectedPrefab";
+
+    private bool hasSpawned;
+    private Coroutine spawnRoutine;
 
     private void Start()
     {
-        StartCoroutine(TrySpawnWithRetry());
-    }
-
-    public override void OnEnable()
-    {
-        base.OnEnable();
-        TrySpawnPlayer();
+        BeginSpawnRetry();
     }
 
     public override void OnJoinedRoom()
     {
-        TrySpawnPlayer();
+        BeginSpawnRetry();
     }
 
-    // Listens for custom property updates when scene loads or properties sync
-    public override void OnPlayerPropertiesUpdate(Player targetPlayer, Hashtable changedProps)
+    public override void OnPlayerPropertiesUpdate(
+        Player targetPlayer,
+        Hashtable changedProps)
     {
-        if (targetPlayer.IsLocal && changedProps.ContainsKey("AssignedPrefab"))
+        if (targetPlayer.IsLocal &&
+            changedProps.ContainsKey(SelectedPrefabKey))
         {
             TrySpawnPlayer();
         }
+    }
+
+    private void BeginSpawnRetry()
+    {
+        if (hasSpawned || spawnRoutine != null)
+            return;
+
+        spawnRoutine = StartCoroutine(TrySpawnWithRetry());
     }
 
     private IEnumerator TrySpawnWithRetry()
@@ -47,7 +55,8 @@ public class GameSpawner : MonoBehaviourPunCallbacks
         {
             TrySpawnPlayer();
 
-            if (hasSpawned) break;
+            if (hasSpawned)
+                break;
 
             yield return new WaitForSeconds(0.2f);
             timer += 0.2f;
@@ -55,44 +64,55 @@ public class GameSpawner : MonoBehaviourPunCallbacks
 
         if (!hasSpawned)
         {
-            Debug.LogError($"[GameSpawner] Failed to spawn Actor {PhotonNetwork.LocalPlayer.ActorNumber}. 'AssignedPrefab' property was not set in CustomProperties.");
+            Debug.LogError(
+                "Could not spawn player. Check room connection and class selection."
+            );
         }
+
+        spawnRoutine = null;
     }
 
     private void TrySpawnPlayer()
     {
-        if (hasSpawned) return;
+        if (hasSpawned)
+            return;
 
-        if (!PhotonNetwork.IsConnectedAndReady || !PhotonNetwork.InRoom) return;
+        if (!PhotonNetwork.IsConnectedAndReady ||
+            !PhotonNetwork.InRoom)
+            return;
 
-        // Strictly retrieve assigned prefab name from local player CustomProperties
-        if (!PhotonNetwork.LocalPlayer.CustomProperties.TryGetValue("AssignedPrefab", out object prefabObj) || prefabObj == null)
+        if (!PhotonNetwork.LocalPlayer.CustomProperties.TryGetValue(
+                SelectedPrefabKey, out object prefabValue))
+            return;
+
+        string prefabName = prefabValue as string;
+
+        if (string.IsNullOrEmpty(prefabName))
         {
-            Debug.LogWarning($"[GameSpawner] Waiting for 'AssignedPrefab' custom property for Actor {PhotonNetwork.LocalPlayer.ActorNumber}...");
+            Debug.LogError("Selected prefab name is empty.");
             return;
         }
 
-        string prefabToSpawn = (string)prefabObj;
+        // Verify the selected prefab exists in Resources.
+        GameObject prefabCheck = Resources.Load<GameObject>(prefabName);
 
-        if (string.IsNullOrEmpty(prefabToSpawn))
+        if (prefabCheck == null)
         {
-            Debug.LogError($"[GameSpawner] 'AssignedPrefab' property is empty for Actor {PhotonNetwork.LocalPlayer.ActorNumber}!");
+            Debug.LogError(
+                $"Could not find prefab '{prefabName}' in a Resources folder."
+            );
             return;
         }
 
-        // Determine Spawn Point: Master/Player 1 -> Index 0 | Player 2 -> Index 1
         Vector3 spawnPosition = Vector3.zero;
         Quaternion spawnRotation = Quaternion.identity;
 
+        int actorNumber = PhotonNetwork.LocalPlayer.ActorNumber;
+        int spawnIndex = actorNumber - 1;
+
         if (spawnPoints != null && spawnPoints.Length > 0)
         {
-            bool isPlayer1 = PhotonNetwork.IsMasterClient || PhotonNetwork.LocalPlayer.ActorNumber == 1;
-            int spawnIndex = isPlayer1 ? 0 : 1;
-
-            if (spawnIndex >= spawnPoints.Length)
-            {
-                spawnIndex = (PhotonNetwork.LocalPlayer.ActorNumber - 1) % spawnPoints.Length;
-            }
+            spawnIndex %= spawnPoints.Length;
 
             if (spawnPoints[spawnIndex] != null)
             {
@@ -101,21 +121,24 @@ public class GameSpawner : MonoBehaviourPunCallbacks
             }
         }
 
-        hasSpawned = true;
-
-        // Instantiate player prefab from Resources folder across the network
-        GameObject playerObj = PhotonNetwork.Instantiate(
-            prefabToSpawn,
+        // This client spawns its own selected character.
+        GameObject playerObject = PhotonNetwork.Instantiate(
+            prefabName,
             spawnPosition,
             spawnRotation
         );
 
-        PlayerMovement movementScript = playerObj.GetComponent<PlayerMovement>();
-        if (movementScript != null)
+        if (playerObject == null)
         {
-            movementScript.InitializePlayer(PhotonNetwork.LocalPlayer);
+            Debug.LogError("Photon failed to instantiate the player.");
+            return;
         }
 
-        Debug.Log($"[GameSpawner] Successfully spawned strictly assigned prefab '{prefabToSpawn}' for Actor {PhotonNetwork.LocalPlayer.ActorNumber}");
+        hasSpawned = true;
+
+        Debug.Log(
+            $"Spawned {prefabName} for Actor {actorNumber}. " +
+            $"Local ownership: {playerObject.GetComponent<PhotonView>().IsMine}"
+        );
     }
 }
