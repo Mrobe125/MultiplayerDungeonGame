@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DungeonGame.AbilityDefinition
   displayName: Taunt
   requiredClass: 0
-  effect: 1
+  effect: 5
   manaCost: 5
   cooldownSeconds: 3.5
   durationSeconds: 0
-  powerMultiplier: 1
+  powerMultiplier: 2
   description: 
